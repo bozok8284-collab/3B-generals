@@ -1,0 +1,8 @@
+// node yu.js <ülke> <çıktı> <zoom> : bütün araçlar yakından
+const{chromium}=require('playwright');const fs=require('fs');const D='/tmp/claude-0/s/687444794038/scratchpad/';const[,,F,OUT,Z]=process.argv;
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});const p=await(await b.newContext({viewport:{width:745,height:395},deviceScaleFactor:2,hasTouch:true,isMobile:true})).newPage();
+await p.route('**/three.min.js',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(D+'npm/package/build/three.min.js')}));await p.route('**/fonts.g*/**',r=>r.abort());p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,500)));
+await p.addInitScript(()=>{window.__lockQ=1;window.requestAnimationFrame=()=>1;localStorage.setItem('ko4-th','cay')});
+await p.goto('http://localhost:8123/index.html');await p.waitForSelector('#start');await p.waitForFunction(()=>window.__doku,null,{polling:200});
+await p.evaluate(([F,Z])=>{riv=1;newGame(F,1,7,48,1);live=true;G.ai=[null,null];document.querySelector('#veil').hidden=true;document.querySelector('aside').style.display='none';size();const h=G.e.find(e=>e.k=='hq'&&!e.o);G.e=G.e.filter(e=>isB(e)&&e.o==0);const X=h.x+7,Y=h.y-7;['tan','obu','oz','ek','cip','sav','hel','jet','doz','kam','er','rok'].forEach((k,i)=>{try{const u=addU(0,k,X+(i%4)*1.9-2.8,Y+(i/4|0)*1.9-1.9);if(u){u.a=u.ta=.7+i*.25}}catch(e){console.log(k,e.message)}});G.map=G.map.map?G.map.map(()=>'0'):G.map.replace(/[123]/g,'0');cam.yaw=0;cam.x=X;cam.y=Y;cam.z=+Z;step(1/60);fog();for(let i=0;i<8;i++)fogStep(.4);draw(.03);draw(.03)},[F,Z]);
+await p.screenshot({path:D+OUT,timeout:60000});await b.close()})()

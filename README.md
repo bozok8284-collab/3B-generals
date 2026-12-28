@@ -1,1 +1,34 @@
 # 3B-generals
+
+**Kızıl Ova 3B**: tarayıcıda çalışan, C&C Generals tarzında 3 boyutlu strateji oyunu. Çizimler, modeller ve isimler özgündür; EA dosyası içermez.
+
+## Çalıştırma
+
+Derleme gerekmez. Klasörde bir sunucu açıp tarayıcıdan gir:
+
+```
+python3 -m http.server 8123
+```
+
+Adres: http://localhost:8123 (three.js internetten yüklenir; `index.html` doğrudan dosya olarak açılırsa fotoğraf dokuları gelmez.)
+
+## Dosyalar
+
+| Dosya | İçerik |
+|---|---|
+| `index.html` | Sayfa ve arayüz görünümü |
+| `sim.js` | Oyun kuralları, birlikler, rakip zekâsı |
+| `gfx.js` | Çizim: modeller, zemin, efektler |
+| `ui.js` | Menü, dokunma, komutlar, kayıt |
+| `bolum.js` | Bölümler ve seviyeler |
+| `ses.js`, `ses-kayit.js`, `muzik.js` | Sesler ve müzik |
+| `doku/` | Zemin, kaya ve bina dokuları |
+| `goruntuler/` | Ekran görüntüleri |
+| `araclar/` | Doku ve ses üreten betikler, testler |
+| `onceki-oyunlar/` | Daha önceki iki 2B deneme |
+
+`araclar/` içindeki betikler ilk yazıldıkları geçici klasörün yollarını kullanır. Başka bir makinede çalıştırmadan önce yolları düzeltmek ve kaynak dokuları, sesleri yeniden indirmek gerekir.
+
+## Kaynaklar
+
+Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının kaynakları `ses-kayit.js` dosyasının başında yazar.

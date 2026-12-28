@@ -20,6 +20,7 @@ import java.io.IOException;
 public class Oyun extends Activity {
     static final String ALAN = "oyun.kizilova.invalid", KOK = "https://" + ALAN + "/";
     WebView w;
+    int hz = 60;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -43,6 +44,7 @@ public class Oyun extends Activity {
         for (android.view.Display.Mode m : e.getSupportedModes())
             if (m.getPhysicalWidth() == s.getPhysicalWidth() && m.getPhysicalHeight() == s.getPhysicalHeight() && m.getRefreshRate() > en.getRefreshRate()) en = m;
         WindowManager.LayoutParams p = getWindow().getAttributes();
+        hz = Math.round(en.getRefreshRate());
         p.preferredDisplayModeId = en.getModeId();
         getWindow().setAttributes(p);
     }
@@ -61,7 +63,7 @@ public class Oyun extends Activity {
         w.setWebViewClient(new Istemci());
         setContentView(w);
         tamEkran();
-        w.loadUrl(KOK + "index.html");
+        w.loadUrl(KOK + "index.html?hz=" + hz);
     }
 
     class Istemci extends WebViewClient {

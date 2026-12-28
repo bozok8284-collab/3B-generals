@@ -10,7 +10,7 @@ const M=[
 ['Taş köprü',48,'2',2,0,14,70],['Kum denizi',72,'g2',1,0,20,95],['Çember',72,'12',1,10,0,80],['Yıldırım',48,'1',2,0,13,75],['Demir dağ',72,'12',1,0,20,105],
 ['Sessiz şehir',72,'g1',2,0,20,110],['Uzun gece',72,'2',2,12,0,90],['Kırık kalkan',72,'g2',2,0,20,110],['Son geçit',72,'12',2,0,22,120],['Kızıl Ova',96,'g12',2,0,28,160]];
 /* hangi araç kaçıncı bölüm bitince açılır */
-const UNL={tar:1,tic:2,obu:3,hav:4,hel:4,fuz:5,jet:6,oz:8,ek:10,top:12,laz:14,sup:16};
+const UNL={kes:2,sih:2,zpt:3,onr:4,hsv:5,hvn:5,alv:7,kmk:7,emp:11,tar:1,tic:2,obu:3,hav:4,hel:4,fuz:5,jet:6,oz:8,ek:10,top:12,laz:14,sup:16};
 const TRK=[['er','Piyade'],['rok','Roketçi'],['cip','Zırhlı araç'],['tan','Tank'],['obu','Obüs'],['kam','Kamyon ve dozer'],['hel','Helikopter'],['jet','Savaş uçağı'],['oz',''],['ek',''],['sav','Savunma','tar'],['hq','Binalar','hq']];
 let P={v:1,s:[],m:0,l:{}};try{const q=JSON.parse(localStorage.getItem('ko4-ilr'));if(q&&q.v==1&&Array.isArray(q.s)&&q.l)P={v:1,s:q.s.map(n=>clamp(n|0,0,3)).slice(0,M.length),m:Math.max(0,q.m|0),l:Object.fromEntries(TRK.map(t=>[t[0],clamp(q.l[t[0]]|0,1,10)]))}}catch{}
 for(const t of TRK)P.l[t[0]]=P.l[t[0]]||1;

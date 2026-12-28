@@ -39,3 +39,9 @@ Hazır paket: [`apk/KizilOva3B.apk`](apk/KizilOva3B.apk). İnternetsiz çalış�
 Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının kaynakları `ses-kayit.js` dosyasının başında yazar.
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
+
+## 1.2 sürümü
+
+- Dokuz yeni birlik: keskin nişancı, havancı, alevci, sıhhiyeci, zırhlı muharebe aracı, uçaksavar, elektronik harp aracı, kurtarma aracı, kamikaze dron
+- Görüntüdeki dalgalanma, kumlanma ve gölge titremesi kaldırıldı; hareketler ekran hızında ara karelerle çizilir
+- APK içindeki zemin ve bina dokuları 2048 piksel ASTC biçiminde (tarayıcı sürümü JPEG kullanır)

@@ -37,6 +37,16 @@ const U={
  doz:{n:'Dozer',c:600,t:7,hp:320,v:2.1,from:'hq',q:'veh',z:.46},
  oz:{n:'Özel',c:1400,t:15,hp:420,v:2,r:6,dm:60,ra:.8,w:'las',from:'fab',q:'veh',z:.52,req:['hav']}};
 /* ek: ülkenin ikinci özel silahı */
+Object.assign(U,{
+ kes:{n:'Nişancı',c:450,t:7,hp:48,v:1.5,r:7.6,dm:88,ra:.36,w:'snp',from:'kis',q:'inf',z:.26,hid:1,i:'Gizlenir, çok uzaktan tek kurşunla piyade indirir'},
+ hvn:{n:'Havancı',c:400,t:7,hp:58,v:1.25,r:7.2,dm:40,ra:.42,w:'hvn',from:'kis',q:'inf',z:.26,req:['fab'],i:'Duvarın arkasına mermi düşürür, bina ve kalabalığa karşı'},
+ alv:{n:'Alevci',c:350,t:6,hp:95,v:1.6,r:2.5,dm:9,ra:6,w:'alv',from:'kis',q:'inf',z:.27,req:['fab'],i:'Yakından alev püskürtür, evleri ve piyadeyi yakar'},
+ sih:{n:'Sıhhiyeci',c:300,t:6,hp:70,v:1.7,r:3,dm:3,ra:1.6,w:'mg',from:'kis',q:'inf',z:.26,heal:'inf',hl:7,i:'Yakınındaki piyadeyi iyileştirir'},
+ zpt:{n:'Muharebe aracı',c:650,t:8,hp:290,v:2.4,r:5.2,dm:17,ra:2.3,w:'ot',from:'fab',q:'veh',z:.45,i:'Otomatik top: piyadeye, hafif araca ve helikoptere karşı'},
+ hsv:{n:'Uçaksavar',c:700,t:9,hp:210,v:2.2,r:9.5,dm:46,ra:.8,w:'sam',from:'fab',q:'veh',z:.45,see:9,i:'Yalnız havayı vurur, en uzun menzilli uçaksavar'},
+ emp:{n:'Elektronik harp',c:1100,t:13,hp:200,v:1.9,r:6.8,dm:26,ra:.17,w:'emp',from:'fab',q:'veh',z:.46,req:['hav'],i:'Aracı, helikopteri ve savunmayı 3 saniye kilitler'},
+ onr:{n:'Kurtarma aracı',c:600,t:9,hp:340,v:1.9,r:3,dm:4,ra:2,w:'mg',from:'fab',q:'veh',z:.46,heal:'veh',hl:11,i:'Yakınındaki araçları savaş içinde onarır'},
+ kmk:{n:'Kamikaze dron',c:350,t:5,hp:45,v:4.2,r:.75,dm:150,ra:1,w:'kmz',from:'hav',q:'air',z:.3,i:'Hedefe dalar ve patlar, tek kullanımlık'}});
 U.ek={n:'Özel',c:1500,t:16,hp:220,v:1.7,r:11,dm:42,ra:.12,w:'him',from:'fab',q:'veh',z:.48,req:['hav']};
 const MOD={
  turk:{er:{n:'Mehmetçik',hp:70},rok:{n:'Karaok',dm:36},cip:{n:'Kirpi',c:450,hp:250,v:2.9,dm:10},tan:{n:'Altay',hp:410,v:2.05,dm:40},obu:{n:'Fırtına',ra:.31,r:9.5},hel:{n:'Atak',c:1000,dm:30,v:3.3},jet:{n:'KAAN',c:1100},
@@ -45,15 +55,20 @@ const MOD={
  demir:{er:{n:'Muhafız',c:80},rok:{n:'Kornet'},cip:{n:'BTR',c:450,hp:230,v:2.8,dm:11},tan:{n:'T-90',c:600,hp:450},obu:{n:'Msta'},hel:{n:'Ka-52',hp:270},jet:{n:'Su-57'},oz:{n:'Terminatör',c:1700,hp:1050,v:1.2,r:4.8,dm:95,ra:.55,w:'sh',z:.62,i:'En ağır zırh, çift namlu'},ek:{n:'TOS-1',c:1400,hp:480,v:1.4,r:6.8,dm:40,ra:.11,w:'ter',vol:8,z:.5,i:'Sekiz termobarik roket, düştüğü yeri yakar'}},
  golge:{jet:{c:1000},oz:{n:'Hayalet',c:900,hp:220,v:3,r:4.4,dm:85,ra:.5,w:'rkt',hid:1,z:.42},er:{c:75},cip:{c:300},obu:{n:'Roketatar'}}};
 MOD.bozkir={tan:MOD.demir.tan,oz:MOD.demir.oz};
-const UD={};for(const f in F){UD[f]={};for(const k in U){if(k=='ek'&&!MOD[f].ek)continue;const u=UD[f][k]={...U[k],...(MOD[f][k]||{}),see:6};if(f=='atlas')u.see=8;if(k=='ek')u.see=8;if(f=='golge')u.v*=1.2}}
+/* yeni birliklerin ülke adları ve farkları */
+{const Y={turk:{kes:{n:'Komando',dm:96},hvn:{n:'Havancı'},alv:{n:'Alevci'},sih:{n:'Sıhhiyeci'},zpt:{n:'Kaplan',v:2.6},hsv:{n:'Hisar-A',ra:.9},emp:{n:'Koral',r:7.6},onr:{n:'Kurtaran'},kmk:{n:'Kargu',c:300}},
+ atlas:{kes:{n:'Ranger',r:8.2},zpt:{n:'Bradley',hp:320},hsv:{n:'Avenger',c:600,v:2.6},emp:{n:'Growler'},onr:{n:'Hercules',hl:13},kmk:{n:'Coyote',v:4.8}},
+ demir:{kes:{n:'Spetsnaz',hp:58},alv:{n:'Alevci',dm:11,hp:115},zpt:{n:'BMP-3',dm:20},hsv:{n:'Pantsir',c:800,hp:250,ra:1},emp:{n:'Krasuha'},onr:{n:'BREM'},kmk:{n:'Lancet',dm:180,c:400}},
+ golge:{kes:{n:'Çöl avcısı',c:380},zpt:{n:'Toplu pikap',c:450,hp:200,v:2.7},hsv:{n:'Füzeli pikap',c:550,hp:160},emp:{n:'Karıştırıcı'},onr:{n:'Çekici'},kmk:{n:'Eşek arısı',c:250,dm:120}},bozkir:{}};for(const f in Y)Object.assign(MOD[f],Y[f])}
+const UD={};for(const f in F){UD[f]={};for(const k in U){if(k=='ek'&&!MOD[f].ek)continue;const u=UD[f][k]={...U[k],...(MOD[f][k]||{})};u.see=U[k].see||6;if(f=='atlas')u.see=8;if(k=='ek')u.see=8;if(f=='golge')u.v*=1.2}}
 /* ülkeye özel savunma */
 const BM_={turk:{fuz:{n:'Hisar',ra:1.25,i:'Seri ateşli hava savunma füzesi'},laz:{n:'Gökberk',ra:2.5,dm:30,i:'Hızlı atan lazer, SİHA ve helikopter avcısı'},mak:{n:'Sarp kulesi',r:6.2}},
  atlas:{fuz:{n:'Patriot',dm:62,i:'Uçağa ve tanka karşı güçlü füze'},laz:{n:'Lazer kulesi',r:7.6}},
  demir:{fuz:{n:'S-400',r:10.5,ra:.8,dm:52,i:'En uzun menzilli hava savunması'},top:{n:'Malka topu',dm:115},laz:{n:'Peresvet',dm:42,ra:1.7}}},BD={};
 for(const f in F){BD[f]={};for(const k in B)BD[f][k]={...B[k],...(BM_[f]?.[k]||{})}}
 /* mermi türleri: dik atış ve roket */
-const ARC={art:1,him:1,ter:1},RK={rkt:1,tur:1,him:1,ter:1,mam:1},SPL={art:1.4,him:1.25,ter:1.55,mam:.8};
-const W={mg:{inf:1,veh:.35,bld:.25,air:.5},rkt:{inf:.35,veh:1,bld:.8,air:1.2},sh:{inf:.55,veh:1,bld:1,air:0},art:{inf:1,veh:.8,bld:1.7,air:0},las:{inf:1,veh:1.1,bld:.8,air:1},flak:{inf:1.1,veh:.55,bld:.35,air:1.9},mam:{inf:.7,veh:1.35,bld:.9,air:0},him:{inf:.9,veh:1,bld:1.4,air:0},ter:{inf:1.7,veh:.85,bld:1.3,air:0},tur:{inf:.8,veh:1,bld:.5,air:1.1}};
+const ARC={art:1,him:1,ter:1,hvn:1},RK={rkt:1,tur:1,him:1,ter:1,mam:1,sam:1},SPL={hvn:1.1,art:1.4,him:1.25,ter:1.55,mam:.8};
+const W={snp:{inf:1,veh:.12,bld:.05,air:.1},hvn:{inf:1.1,veh:.5,bld:1.25,air:0},alv:{inf:1.6,veh:.6,bld:1.3,air:0},ot:{inf:.8,veh:.85,bld:.45,air:.8},sam:{inf:0,veh:0,bld:0,air:1.5},emp:{inf:.05,veh:1,bld:.5,air:1},kmz:{inf:1,veh:1.5,bld:1.3,air:0},mg:{inf:1,veh:.35,bld:.25,air:.5},rkt:{inf:.35,veh:1,bld:.8,air:1.2},sh:{inf:.55,veh:1,bld:1,air:0},art:{inf:1,veh:.8,bld:1.7,air:0},las:{inf:1,veh:1.1,bld:.8,air:1},flak:{inf:1.1,veh:.55,bld:.35,air:1.9},mam:{inf:.7,veh:1.35,bld:.9,air:0},him:{inf:.9,veh:1,bld:1.4,air:0},ter:{inf:1.7,veh:.85,bld:1.3,air:0},tur:{inf:.8,veh:1,bld:.5,air:1.1}};
 const SV={kam:1,doz:1},dfn=k=>!!(B[k]&&B[k].w);
 const UP={yelek:{n:'Çelik yelek',c:1000,t:20,from:'kis',i:'er',d:'Piyade %25 az hasar alır'},yuk:{n:'Hızlı yükleme',c:1000,t:18,from:'ikm',i:'kam',d:'Kamyonlar %20 fazla getirir'},zirh:{n:'Kompozit zırh',c:1500,t:26,from:'fab',i:'tan',d:'Araçlar %20 az hasar alır'},mermi:{n:'Delici mermi',c:1500,t:26,from:'fab',i:'obu',d:'Tank ve obüs %25 güçlü'},gudum:{n:'Lazer güdüm',c:1500,t:24,from:'hav',i:'jet',d:'Roketler %25 güçlü'}};
 const PW={bom:{n:'Bombardıman',cd:90,d:'Seçtiğin noktayı bombalar'},par:{n:'Paraşütçü',cd:110,d:'4 tüfekçi, 2 roketçi indirir'},tam:{n:'Saha onarımı',cd:70,d:'Alandaki birlikleri iyileştirir'}};
@@ -101,7 +116,7 @@ function addB(o,k,x,y,done){const s=B[k].s,e={id:G.id++,o,k,b:1,x:x+s/2,y:y+s/2,
  for(const u of G.e)if(!isB(u)&&blk[ix(u.x,u.y)]>0&&ud(u).q!='air'){const p=freeNear(u.x,u.y);u.x=p[0];u.y=p[1]}return e}
 function addU(o,k,x,y){const e={id:G.id++,o,k,x,y,hp:UD[G.p[o].f][k].hp,a:o?2.4:-.7,ta:o?2.4:-.7,cd:0,ord:null,tg:0,sc:Math.random()*.4,kl:0,car:0,shot:0,st:0};e.hp=maxhp(e);if(k=='jet'){e.am=2;e.ld=1;e.alt=0}G.e.push(e);I.set(e.id,e);return e}
 /* kalıcı seviyeler: yalnız bölümlerde oyuncuda lv bulunur, serbest savaşta herkes 1. seviyedir */
-const lvKey=e=>e.b?e.k=='ev'||e.k=='oil'?'':B[e.k].w?'sav':'hq':e.k=='doz'?'kam':e.k,lvOf=e=>{const l=G.p[e.o]?.lv;return l?l['*']||l[lvKey(e)]||1:1},LH=n=>1+.08*(n-1),LD_=n=>1+.06*(n-1),tierOf=n=>n>8?3:n>5?2:n>2?1:0,lck=(o,k)=>!!G.p[o].kl?.includes(k);
+const lvKey=e=>e.b?e.k=='ev'||e.k=='oil'?'':B[e.k].w?'sav':'hq':e.k=='doz'?'kam':LVK[e.k]||e.k,LVK={kes:'er',sih:'er',alv:'er',hvn:'rok',zpt:'cip',hsv:'cip',emp:'obu',onr:'kam',kmk:'hel'},lvOf=e=>{const l=G.p[e.o]?.lv;return l?l['*']||l[lvKey(e)]||1:1},LH=n=>1+.08*(n-1),LD_=n=>1+.06*(n-1),tierOf=n=>n>8?3:n>5?2:n>2?1:0,lck=(o,k)=>!!G.p[o].kl?.includes(k);
 const maxhp=e=>(isB(e)?B[e.k].hp*(G.p[e.o]?.f=='golge'&&e.k!='ev'?.85:1):ud(e).hp)*(e.k=='ev'?1:LH(lvOf(e)));
 const has=(o,k)=>G.e.some(e=>e.o==o&&e.k==k&&e.pr>=1),cnt=(o,k)=>G.e.reduce((n,e)=>n+(e.o==o&&e.k==k),0);
 const reqOk=(o,d)=>(d.req||[]).every(k=>has(o,k));
@@ -130,15 +145,19 @@ function hurt(t,d,src){if(t.dead||t.o>=NU)return;if(!t.o&&!isB(t)&&G.t-(G.wa||-9
   if(big){reblockSoon=true}}}
 let reblockSoon=false;
 function splash(x,y,R,d,w,src,o){for(const t of G.e){if(t.o==o||t.o>=NU)continue;const q=dist({x,y},t);if(q<=R)hurt(t,d*(W[w][kind(t)]||0)*(1-.5*q/R),src)}}
-function shoot(e,t){const D=ud(e),u_=G.p[e.o].up,m=(e.kl>=3?1.3:1)*LD_(lvOf(e))*D.dm*((D.w=='sh'||D.w=='art'||D.w=='flak')&&u_.mermi||RK[D.w]&&u_.gudum?1.25:1);e.cd=1/D.ra;e.shot=2.5;e.rec=1;const inf=D.q=='inf',gv=D.q=='veh',l=inf?.38:D.w=='mam'?.1:D.w=='art'?.85:gv&&D.w=='mg'?.42:.7,a=e.ta||0,mx=e.x+Math.cos(a)*l,my=e.y+Math.sin(a)*l,h=e.hi?1.15:isB(e)?D.mh||.5:e.k=='jet'?JALT-.1:D.q=='air'?ALT-.1:inf?.34:D.w=='art'?.62:D.vol?.6:gv?(e.k=='tan'?.31:e.k=='oz'?.42:.42):.42,g=hAt(mx,my);
- if(D.w!='las'){const tw=e.k=='oz'&&(D.w=='sh'||D.w=='flak')?.12:0,gr=!isB(e)&&!inf&&D.q!='air';for(const q of tw?[-tw,tw]:[0])muz(D.w,mx-Math.sin(a)*q,my+Math.cos(a)*q,g+h,a,gr)}
- if(D.w=='mg'||D.w=='las'||D.w=='flak'){const x2=t.x+(Math.random()-.5)*.3,y2=t.y+(Math.random()-.5)*.3;fx.push({k:D.w,x:mx,y:my,h:g+h,x2,y2,h2:hAt(x2,y2)+ehgt(t),t:0,d:D.w=='las'?.25:D.w=='flak'?.13:.09});if(D.w=='flak'&&ud(t).q=='air'){part('b',x2,y2,hAt(x2,y2)+ehgt(t),.5,.9);part('m',x2,y2,hAt(x2,y2)+ehgt(t),.8,.08)}else if(D.w!='las')spk(x2,y2,hAt(x2,y2)+(kind(t)=='inf'?.08:ehgt(t)),kind(t)!='inf');else part('g',x2,y2,hAt(x2,y2)+ehgt(t),.8,.2);hurt(t,m*W[D.w][kind(t)],e);sfx(D.w=='las'?'las':D.w=='flak'?'flak':inf?'tuf':'mgv',e);if(D.w=='mg'&&kind(t)!='inf'&&Math.random()<.16)sfx('sek',t)}
- else{const d=Math.max(.12,hyp(t.x-mx,t.y-my)/(ARC[D.w]?6.5:D.w=='sh'?16:9));for(let i=0;i<(D.vol||1);i++){const z=D.vol?(D.w=='ter'?1.5:.75):0,rx=(Math.random()-.5)*2*z,ry=(Math.random()-.5)*2*z;G.sh.push({w:D.w,x0:mx,y0:my,h0:h,h1:D.vol?.1:ehgt(t),x:t.x+rx,y:t.y+ry,id:t.id,t:-i*(D.w=='ter'?.17:.24),d,m,o:e.o,s:e.id,...(i?{vl:a}:{})})}if(D.vol)e.shot=3.5;sfx(D.w=='sh'?'tank':D.w=='art'?'obus':'rok',e,D.vol?1.3:inf?.8:1,D.w=='sh'&&e.k=='oz'?.86:D.vol?.8:D.w=='mam'?1.15:1)}}
+/* kısa süreli kilit: araçta motor ve silah durur, binada atış gecikir */
+function stun(t){if(isB(t)){if(dfn(t.k))t.cd=Math.max(t.cd||0,3)}else if(ud(t).q!='inf'&&t.k!='jet')t.stn=3;const h=hAt(t.x,t.y)+ehgt(t);for(let i=0;i<8;i++){const a=i*TAU/8;part('E',t.x+Math.cos(a)*.35,t.y+Math.sin(a)*.35,h,.3,.4,Math.cos(a),Math.sin(a),.3)}}
+function shoot(e,t){const D=ud(e),u_=G.p[e.o].up,m=(e.kl>=3?1.3:1)*LD_(lvOf(e))*D.dm*((D.w=='sh'||D.w=='art'||D.w=='flak'||D.w=='ot')&&u_.mermi||RK[D.w]&&u_.gudum?1.25:1);if(D.w=='kmz'){e.shot=2.5;splash(t.x,t.y,1.15,m,'kmz',e,e.o);boom(t.x,t.y,.75,ehgt(t)-.15);e.dead=1;sel=sel.filter(i=>i!=e.id);return}e.cd=1/D.ra;e.shot=2.5;e.rec=1;const inf=D.q=='inf',gv=D.q=='veh',l=inf?.38:D.w=='mam'?.1:D.w=='art'?.85:gv&&D.w=='mg'?.42:.7,a=e.ta||0,mx=e.x+Math.cos(a)*l,my=e.y+Math.sin(a)*l,h=e.hi?1.15:isB(e)?D.mh||.5:e.k=='jet'?JALT-.1:D.q=='air'?ALT-.1:inf?.34:D.w=='art'?.62:D.vol?.6:gv?(e.k=='tan'?.31:e.k=='oz'?.42:.42):.42,g=hAt(mx,my);
+ if(D.w!='las'&&D.w!='emp'&&D.w!='alv'){const tw=e.k=='oz'&&(D.w=='sh'||D.w=='flak')?.12:0,gr=!isB(e)&&!inf&&D.q!='air';for(const q of tw?[-tw,tw]:[0])muz(D.w,mx-Math.sin(a)*q,my+Math.cos(a)*q,g+h,a,gr)}
+ if(D.w=='alv'){const q=Math.random,n=dist(e,t)+.4;for(let i=0;i<3;i++){const b=a+(q()-.5)*.3,v=n*(1.5+q()*.8);part('y',mx+Math.cos(b)*.1*i,my+Math.sin(b)*.1*i,g+h,.2+i*.09,.4+q()*.25,Math.cos(b)*v,Math.sin(b)*v,.12)}hurt(t,m*W.alv[kind(t)],e);t.yan=G.t+.6;if(q()<.05)burn(t.x,t.y);if(q()<.2)sfx('rok',e,.3,.55);return}
+ if(D.w=='emp'){const h2=hAt(t.x,t.y)+ehgt(t);fx.push({k:'emp',x:mx,y:my,h:g+h+.2,x2:t.x,y2:t.y,h2,t:0,d:.4});stun(t);hurt(t,m*W.emp[kind(t)],e);sfx('las',e,1,.55);return}
+ if(D.w=='mg'||D.w=='las'||D.w=='flak'||D.w=='snp'||D.w=='ot'){const x2=t.x+(Math.random()-.5)*.3,y2=t.y+(Math.random()-.5)*.3;fx.push({k:D.w,x:mx,y:my,h:g+h,x2,y2,h2:hAt(x2,y2)+ehgt(t),t:0,d:D.w=='las'?.25:D.w=='snp'?.22:D.w=='flak'||D.w=='ot'?.13:.09});if(D.w=='flak'&&ud(t).q=='air'){part('b',x2,y2,hAt(x2,y2)+ehgt(t),.5,.9);part('m',x2,y2,hAt(x2,y2)+ehgt(t),.8,.08)}else if(D.w!='las')spk(x2,y2,hAt(x2,y2)+(kind(t)=='inf'?.08:ehgt(t)),kind(t)!='inf');else part('g',x2,y2,hAt(x2,y2)+ehgt(t),.8,.2);hurt(t,m*W[D.w][kind(t)],e);sfx(D.w=='las'?'las':D.w=='flak'||D.w=='ot'?'flak':inf?'tuf':'mgv',e,D.w=='snp'?1.5:D.w=='ot'?.9:1,D.w=='snp'?.62:D.w=='ot'?.8:1);if(D.w=='mg'&&kind(t)!='inf'&&Math.random()<.16)sfx('sek',t)}
+ else{const d=Math.max(.12,hyp(t.x-mx,t.y-my)/(ARC[D.w]?6.5:D.w=='sh'?16:9));for(let i=0;i<(D.vol||1);i++){const z=D.vol?(D.w=='ter'?1.5:.75):0,rx=(Math.random()-.5)*2*z,ry=(Math.random()-.5)*2*z;G.sh.push({w:D.w,x0:mx,y0:my,h0:h,h1:D.vol?.1:ehgt(t),x:t.x+rx,y:t.y+ry,id:t.id,t:-i*(D.w=='ter'?.17:.24),d,m,o:e.o,s:e.id,...(i?{vl:a}:{})})}if(D.vol)e.shot=3.5;sfx(D.w=='sh'?'tank':D.w=='art'||D.w=='hvn'?'obus':'rok',e,D.vol?1.3:inf?.8:1,D.w=='hvn'?1.5:D.w=='sh'&&e.k=='oz'?.86:D.vol?.8:D.w=='mam'?1.15:1)}}
 let fx=[],marks=[];
 /* para sandıkları: haritaya dağılır, üstünden geçen kara birliği alır */
 const crN=()=>Math.round(6*(N/48)**2);function crate1(){for(let i=0;i<40;i++){const x=2+Math.random()*(N-4),y=2+Math.random()*(N-4);if(blk[ix(x,y)]||hyp(x-8,y-N+9)<11||hyp(x-N+9,y-8)<11||G.crates.some(c=>hyp(c.x-x,c.y-y)<6))continue;G.crates.push({x,y,a:200+(Math.random()*5|0)*100});return}}
 function crates(dt){if(!G.crates){G.crates=[];for(let i=crN();i--;)crate1()}G.ct=(G.ct||0)+dt;if(G.ct>30){G.ct=0;if(G.crates.length<crN())crate1()}G.cc=(G.cc||0)+dt;if(G.cc<.2)return;G.cc=0;let got=false;for(const c of G.crates)for(const u of G.e){if(isB(u)||u.o>=NU||u.dead||Math.abs(u.x-c.x)>.9||Math.abs(u.y-c.y)>.9||ud(u).q=='air')continue;pay(u.o,c.a,'san',c.x,c.y);if(!u.o){tell('Para sandığı bulundu, '+c.a+' dolar');sfx('para')}c.x9=got=true;break}if(got)G.crates=G.crates.filter(c=>!c.x9)}
-function unit(u,dt){const D=ud(u);u.cd-=dt;u.shot=Math.max(0,u.shot-dt);u.rec=Math.max(0,(u.rec||0)-dt*5);u.sc-=dt;u.mv=0;
+function unit(u,dt){const D=ud(u);u.cd-=dt;u.shot=Math.max(0,u.shot-dt);u.rec=Math.max(0,(u.rec||0)-dt*5);u.sc-=dt;u.mv=0;if(u.stn>0){u.stn-=dt;return}if(D.heal){u.hw=(u.hw||0)-dt;if(u.hw<=0){u.hw=.5;for(const t of G.e)if(t.o==u.o&&t!=u&&!isB(t)&&!t.dead&&ud(t).q==D.heal&&t.hp<maxhp(t)&&hyp(t.x-u.x,t.y-u.y)<3.4){t.hp=Math.min(maxhp(t),t.hp+D.hl*.5);t.iy=G.t+.6}}}
  if(D.hid&&u.sc<=0)u.spot=G.e.some(t=>foe(u,t)&&dist(u,t)<(dfn(t.k)?4:1.6));
  if(u.k=='kam')return truck(u,dt);if(u.k=='doz')return dozer(u,dt);if(u.k=='jet')return jet(u,dt);
  if(u.ord&&u.ord.en){const b=I.get(u.ord.en);if(!b||b.dead||(b.o!=NU&&b.o!=u.o)||b.g.length>=5){u.ord=null;return}if(dist(u,b)<.8){b.o=u.o;b.seen=1;b.g.push({k:u.k,cd:0});u.dead=1;sel=sel.filter(i=>i!=u.id);if(!u.o)sfx('tik')}else go(u,clamp(u.x,b.x-1,b.x+1),clamp(u.y,b.y-1,b.y+1),dt,b);return}
@@ -188,7 +207,7 @@ const exit=e=>freeNear(e.x+(Math.random()-.5),e.y+B[e.k].s/2+.5);
 function step(dt){if(G.over)return;G.t+=dt;if(G.bol?.day&&G.t>=G.bol.day){G.over=1;finish();return}crates(dt);G.rs=(G.rs||0)+dt;if(G.rs>=1){G.rs=0;for(const p of G.p){p.rt=(p.rt||0)+((p.ac||0)*60-(p.rt||0))*.03;p.ac=0}}const low=ALLP().map(o=>{const p=power(o);return p[1]>p[0]});G.low=low;
  for(let i=0;i<G.e.length;i++){const e=G.e[i];if(!e.dead)isB(e)?bld(e,dt,low[e.o]):unit(e,dt)}
  const us=G.e.filter(e=>!isB(e)&&!e.dead&&e.k!='jet');for(let i=0;i<us.length;i++){const a=us[i],A=ud(a);for(let j=i+1;j<us.length;j++){const b=us[j],dx=b.x-a.x;if(dx>1.2||dx<-1.2)continue;const dy=b.y-a.y;if(dy>1.2||dy<-1.2)continue;const Bd=ud(b);if((A.q=='air')!=(Bd.q=='air'))continue;let m=A.z+Bd.z;if(SV[a.k]||SV[b.k])m*=.55;const d=hyp(dx,dy)||.01;if(d<m){const f=(m-d)*.5*Math.min(1,dt*10),x=dx/d*f||.01,y=dy/d*f;const wa=a.mv&&!b.mv&&a.o==b.o?.4:1;shift(a,-x*wa,-y*wa,A.q=='air');shift(b,x*(2-wa),y*(2-wa),A.q=='air')}}}
- for(const s of G.sh){const t=I.get(s.id);if(t&&!t.dead&&!ARC[s.w]){s.x=t.x;s.y=t.y}s.t+=dt;if(s.t>=s.d){s.x9=1;const src=I.get(s.s)||{x:s.x0,y:s.y0,o:s.o};if(SPL[s.w]){splash(s.x,s.y,SPL[s.w],s.m,s.w,src,s.o);boom(s.x,s.y,s.w=='mam'?.5:s.w=='him'?.6:.7);if(s.w=='ter')burn(s.x,s.y)}else{if(t&&!t.dead)hurt(t,s.m*W[s.w][kind(t)],src);boom(s.x,s.y,.24,s.h1-.15)}}}
+ for(const s of G.sh){const t=I.get(s.id);if(t&&!t.dead&&!ARC[s.w]){s.x=t.x;s.y=t.y}s.t+=dt;if(s.t>=s.d){s.x9=1;const src=I.get(s.s)||{x:s.x0,y:s.y0,o:s.o};if(SPL[s.w]){splash(s.x,s.y,SPL[s.w],s.m,s.w,src,s.o);boom(s.x,s.y,s.w=='mam'?.5:s.w=='him'?.6:s.w=='hvn'?.42:.7);if(s.w=='ter')burn(s.x,s.y)}else{if(t&&!t.dead)hurt(t,s.m*W[s.w][kind(t)],src);boom(s.x,s.y,.24,s.h1-.15)}}}
  G.sh=G.sh.filter(s=>!s.x9);
  for(const s of G.strikes){s.t+=dt;while(s.h.length&&s.h[0].t<=s.t){const h=s.h.shift(),src={x:h.x,y:h.y,o:s.o,id:0};splash(h.x,h.y,h.r,h.d,'art',src,s.o);boom(h.x,h.y,h.r*.75)}}G.strikes=G.strikes.filter(s=>s.h.length||s.t<s.d);
  for(const p of G.p)for(const k in p.pw)p.pw[k]=Math.max(0,p.pw[k]-dt);
@@ -228,7 +247,7 @@ function think(o,a){const p=G.p[o],agg=LV[G.lv][3],own=G.e.filter(e=>e.o==o&&e.k
  if(trucks<2+cnt(o,'ikm')+(G.lv>0)&&has(o,'ikm'))train(o,'kam');
  if(!a.up&&G.t>240&&Math.random()<.025*agg){const k=Object.keys(UP).filter(k=>!p.up[k]&&has(o,UP[k].from));a.up=k[Math.random()*k.length|0]}if(a.up&&(p.up[a.up]||research(o,a.up)))a.up=null;
  const res=(a.up?UP[a.up].c:0)+(want&&army.length>=4+G.t/60*agg?B[want].c*.8:0);
- if(p.m>res+100&&(G.lv||Math.random()<.55)){const f=p.f,w={er:G.t<200?4:2,rok:2.5,cip:1.5,tan:f=='demir'?7:4,obu:G.t>300?1.5:0,hel:f=='atlas'?3:1.5,jet:f=='atlas'?3:1.2,oz:3,ek:f=='turk'?3.5:2};let ks=Object.keys(w).filter(k=>UD[f][k]&&!lck(o,k)&&UD[f][k].c<=p.m-res&&has(o,UD[f][k].from)&&reqOk(o,UD[f][k]));let s=ks.reduce((n,k)=>n+w[k],0)*Math.random();for(const k of ks)if((s-=w[k])<=0){const b=blds.filter(e=>e.k==UD[f][k].from);if(b.some(e=>e.q.length<2))train(o,k);break}}
+ if(p.m>res+100&&(G.lv||Math.random()<.55)){const f=p.f,w={er:G.t<200?4:2,rok:2.5,cip:1.5,tan:f=='demir'?7:4,obu:G.t>300?1.5:0,hel:f=='atlas'?3:1.5,jet:f=='atlas'?3:1.2,oz:3,ek:f=='turk'?3.5:2,kes:.8,hvn:1,alv:G.t>200?.9:.4,sih:cnt(o,'sih')<2?.7:0,zpt:2.4,hsv:cnt(o,'hsv')<4&&G.e.some(e=>e.o!=o&&!isB(e)&&e.o<NU&&ud(e).q=='air')?2.2:.2,emp:cnt(o,'emp')<3?.8:0,onr:cnt(o,'onr')<2?.6:0,kmk:1.6};let ks=Object.keys(w).filter(k=>UD[f][k]&&!lck(o,k)&&UD[f][k].c<=p.m-res&&has(o,UD[f][k].from)&&reqOk(o,UD[f][k]));let s=ks.reduce((n,k)=>n+w[k],0)*Math.random();for(const k of ks)if((s-=w[k])<=0){const b=blds.filter(e=>e.k==UD[f][k].from);if(b.some(e=>e.q.length<2))train(o,k);break}}
  for(const b of blds)if(b.pr>=1&&b.hp<maxhp(b)*.7&&p.m>300)b.rep=1;
   const en=G.e.filter(e=>e.o!=o&&e.o<NU&&isB(e)&&e.k!='ev');if(!en.length)return;const h=blds[0];
  const home=army.filter(u=>!u.atk&&!(u.ord&&u.ord.en));

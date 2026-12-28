@@ -12,6 +12,10 @@ python3 -m http.server 8123
 
 Adres: http://localhost:8123 (three.js internetten yüklenir; `index.html` doğrudan dosya olarak açılırsa fotoğraf dokuları gelmez.)
 
+## Android (APK)
+
+Hazır paket: [`apk/KizilOva3B.apk`](apk/KizilOva3B.apk). İnternetsiz çalışır, Android 7.0 ve üstü gerekir. Yeniden üretmek için `android/yap.sh` (gerekenler dosyanın başında yazar). İmza anahtarı depoda tutulmaz.
+
 ## Dosyalar
 
 | Dosya | İçerik |
@@ -23,6 +27,7 @@ Adres: http://localhost:8123 (three.js internetten yüklenir; `index.html` doğr
 | `bolum.js` | Bölümler ve seviyeler |
 | `ses.js`, `ses-kayit.js`, `muzik.js` | Sesler ve müzik |
 | `doku/` | Zemin, kaya ve bina dokuları |
+| `android/`, `apk/` | Android uygulaması ve hazır paket |
 | `goruntuler/` | Ekran görüntüleri |
 | `araclar/` | Doku ve ses üreten betikler, testler |
 | `onceki-oyunlar/` | Daha önceki iki 2B deneme |
@@ -32,3 +37,5 @@ Adres: http://localhost:8123 (three.js internetten yüklenir; `index.html` doğr
 ## Kaynaklar
 
 Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının kaynakları `ses-kayit.js` dosyasının başında yazar.
+
+APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.

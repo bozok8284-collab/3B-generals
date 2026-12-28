@@ -1,0 +1,110 @@
+package com.kizilova.oyun;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.WindowManager;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+
+/** Oyunu APK içindeki dosyalardan tam ekran açar; internet gerekmez. */
+public class Oyun extends Activity {
+    static final String ALAN = "oyun.kizilova.invalid", KOK = "https://" + ALAN + "/";
+    WebView w;
+
+    @Override
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if (Build.VERSION.SDK_INT >= 28) {
+            try { // çentiğin yanını da kullan (alan API 28 ile geldi)
+                WindowManager.LayoutParams p = getWindow().getAttributes();
+                WindowManager.LayoutParams.class.getField("layoutInDisplayCutoutMode").setInt(p, 1);
+                getWindow().setAttributes(p);
+            } catch (Exception e) { }
+        }
+        kur();
+    }
+
+    void kur() {
+        w = new WebView(this);
+        w.setBackgroundColor(0xff1a1610);
+        w.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        WebSettings s = w.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        s.setTextZoom(100);
+        w.setWebViewClient(new Istemci());
+        setContentView(w);
+        tamEkran();
+        w.loadUrl(KOK + "index.html");
+    }
+
+    class Istemci extends WebViewClient {
+        @Override
+        public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+            Uri u = r.getUrl();
+            if (!ALAN.equals(u.getHost())) return null;
+            String y = u.getPath() == null ? "" : u.getPath().replaceFirst("^/+", "");
+            try {
+                return new WebResourceResponse(tur(y), tur(y).startsWith("text") ? "utf-8" : null, getAssets().open("oyun/" + y));
+            } catch (IOException e) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Yok", null, new ByteArrayInputStream(new byte[0]));
+            }
+        }
+
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView v, String url) {
+            if (url.startsWith(KOK)) return false;
+            try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception e) { }
+            return true;
+        }
+
+        /** Bellek yetmeyip çizim süreci ölürse uygulama kapanmaz, oyun yeniden açılır (API 26+). */
+        public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+            if (v == w) { v.destroy(); kur(); }
+            return true;
+        }
+    }
+
+    static String tur(String y) {
+        if (y.endsWith(".html")) return "text/html";
+        if (y.endsWith(".js")) return "text/javascript";
+        if (y.endsWith(".css")) return "text/css";
+        if (y.endsWith(".jpg")) return "image/jpeg";
+        if (y.endsWith(".woff2")) return "font/woff2";
+        return "application/octet-stream";
+    }
+
+    void tamEkran() {
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+            | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+    }
+
+    @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) tamEkran(); }
+    @Override protected void onPause() { w.onPause(); w.pauseTimers(); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); w.resumeTimers(); w.onResume(); tamEkran(); }
+    @Override protected void onDestroy() { w.destroy(); super.onDestroy(); }
+
+    /** Geri tuşu: savaştayken menüyü açar, menüdeyken uygulamayı arkaya alır. */
+    @Override
+    public void onBackPressed() {
+        w.evaluateJavascript("(function(){var v=document.getElementById('veil'),m=document.getElementById('menu');if(v&&v.hidden&&m){m.click();return 1}return 0})()",
+            new android.webkit.ValueCallback<String>() {
+                public void onReceiveValue(String s) { if (!"1".equals(s)) moveTaskToBack(true); }
+            });
+    }
+}

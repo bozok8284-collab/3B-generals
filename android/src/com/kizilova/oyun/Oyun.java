@@ -32,7 +32,19 @@ public class Oyun extends Activity {
                 getWindow().setAttributes(p);
             } catch (Exception e) { }
         }
+        hizliEkran();
         kur();
+    }
+
+    /** Ekranın en yüksek yenileme hızını ister (120 Hz telefonlarda sistem yoksa 60'ta bırakabilir). */
+    void hizliEkran() {
+        android.view.Display e = getWindowManager().getDefaultDisplay();
+        android.view.Display.Mode s = e.getMode(), en = s;
+        for (android.view.Display.Mode m : e.getSupportedModes())
+            if (m.getPhysicalWidth() == s.getPhysicalWidth() && m.getPhysicalHeight() == s.getPhysicalHeight() && m.getRefreshRate() > en.getRefreshRate()) en = m;
+        WindowManager.LayoutParams p = getWindow().getAttributes();
+        p.preferredDisplayModeId = en.getModeId();
+        getWindow().setAttributes(p);
     }
 
     void kur() {

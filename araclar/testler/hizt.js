@@ -1,0 +1,6 @@
+// ayar bekçisi: sahte süre ile (ms = a + b*piksel)
+const{chromium}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});const p=await(await b.newContext({viewport:{width:745,height:395},deviceScaleFactor:3,hasTouch:true,isMobile:true})).newPage();
+await p.route('**/three.min.js',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync('/home/user/3b-generals/android/ek/three.min.js')}));await p.route('**/fonts.g*/**',r=>r.abort());p.on('pageerror',e=>console.log('ERR',e.message));await p.addInitScript(()=>{window.requestAnimationFrame=()=>1});
+await p.goto('http://localhost:8126/index.html');await p.waitForSelector('#start');
+console.log(JSON.stringify(await p.evaluate(()=>{const o={};for(const[n,a,k,V]of[['120hz 22ms piksel',2,2.2,8.33],['120hz islemci',21.4,.05,8.33],['120hz hizli',2,.6,8.33],['60hz 22ms',4,2,16.66],['60hz hizli',4,.8,16.66],['cok yavas',10,4,8.33]]){applyQ();gr=0;const iz=[];for(let t=0;t<40;){const x=R3.getPixelRatio();const ms=Math.max(V,a+k*x*x);quality(ms/1000);t+=ms/1000;if(iz[iz.length-1]!=x.toFixed(2))iz.push(x.toFixed(2))}const x=R3.getPixelRatio();o[n]=[iz.join('>'),'fps '+Math.round(1000/Math.max(V,a+k*x*x)),lvl,PO?PO[0].samples:0]}return o})));await b.close()})()

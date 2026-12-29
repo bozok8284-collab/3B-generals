@@ -49,6 +49,10 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.16
+
+- Ağır mermilerin düşeceği yeri gösteren kırmızı halkalar kaldırıldı.
+
 ## 1.15
 
 - Duran araçlar yerinden oynamaz: giden araç ve asker çarpıp itmez, etrafından dolanır.

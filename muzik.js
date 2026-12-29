@@ -20,12 +20,23 @@ const SONG={
   D:'A4 4 G4 2 F4 2 E4 3 F4 1 G4 4 F4 2 E4 2 D4 2 B3 2 A3 8',
   B:'E4 2 E4 2 A4 4 G4 3 F4 1 E4 4 F4 2 A4 2 G4 2 F4 2 E4 4 G#4 4'},
   H:{A:'Am Am Dm E C Dm E E',D:'F F C G Dm E Am Am',B:'Am Am C C Dm G E E'},F:'- A D B D A D'}};
+/* yeni ülkeler. st çalgı düzeni, tr perde, z zurna ya da gayda eklenir */
+const DZ={atlas:'- - A A D B B A D',demir:'- A D B D A D',turk:'- - A A B B C A'};
+Object.assign(SONG,{
+ cin:{st:'atlas',bpm:118,P:{A:'Bb4 2 C5 1 D5 1 F5 3 G5 1 F5 2 D5 2 C5 4 D5 2 F5 1 G5 1 Bb5 3 G5 1 F5 2 D5 2 F5 4',D:'Bb4 2 C5 1 D5 1 F5 3 G5 1 F5 2 D5 2 C5 4 D5 2 C5 2 Bb4 2 G4 2 Bb4 8',B:'G5 4 F5 2 D5 2 F5 3 D5 1 C5 4 D5 2 D5 1 F5 1 G5 4 F5 2 D5 2 C5 4'},H:{A:'Bb Bb Gm F Bb Gm Bb F',D:'Bb Bb Gm F Bb Eb Bb Bb',B:'Gm Bb Bb F Gm Eb Bb F'}},
+ kore:{st:'demir',bpm:98,P:{A:'A3 3 C4 1 D4 4 E4 3 D4 1 C4 4 D4 2 E4 2 G4 3 E4 1 D4 8',D:'A4 3 G4 1 E4 4 G4 3 E4 1 D4 4 E4 2 D4 2 C4 2 D4 2 A3 8',B:'C5 4 A4 4 G4 3 A4 1 E4 4 G4 2 A4 2 G4 2 E4 2 D4 4 E4 4'},H:{A:'Am Dm Em Am Dm C Dm Dm',D:'Am Em C Dm Em Dm Am Am',B:'F Am C Am C G Dm E'}},
+ alman:{st:'atlas',tr:-3,bpm:112,P:{A:'F4 2 Bb4 2 D5 2 Bb4 2 F5 3 Eb5 1 D5 4 C5 2 D5 1 Eb5 1 F5 2 Eb5 2 D5 2 C5 2 F4 4',D:'F4 2 Bb4 2 D5 2 Bb4 2 F5 3 Eb5 1 D5 4 C5 2 Eb5 2 A4 2 C5 2 Bb4 8',B:'G5 3 F5 1 Eb5 4 F5 3 Eb5 1 D5 4 C5 2 D5 2 Eb5 2 C5 2 F5 8'},H:{A:'Bb Bb F Bb F F Bb F',D:'Bb Bb F Bb F F Bb Bb',B:'Eb Eb Bb Bb F F F F'}},
+ ingiliz:{st:'atlas',tr:2,z:1,bpm:106,P:{A:'Bb4 3 C5 1 D5 2 F5 2 G5 1 F5 1 D5 2 F5 4 G5 3 F5 1 D5 2 C5 2 Bb4 2 D5 2 C5 4',D:'Bb4 3 C5 1 D5 2 F5 2 G5 1 F5 1 D5 2 F5 4 G5 2 F5 1 D5 1 C5 2 D5 2 Bb4 8',B:'F5 2 Bb5 2 Bb5 3 G5 1 F5 2 D5 2 F5 4 F5 2 G5 2 Bb5 2 G5 2 F5 2 D5 2 C5 4'},H:{A:'Bb Bb Bb Bb Eb Bb Bb F',D:'Bb Bb Bb Bb Eb F Bb Bb',B:'Bb Eb Bb Bb Bb Eb Bb F'}},
+ fransiz:{st:'atlas',tr:3,bpm:122,P:{A:'F4 1 F4 1 Bb4 2 D5 2 F5 2 Eb5 1 D5 1 C5 2 D5 4 G5 2 F5 1 Eb5 1 D5 2 Eb5 1 D5 1 C5 4 F4 4',D:'F4 1 F4 1 Bb4 2 D5 2 F5 2 Eb5 1 D5 1 C5 2 D5 4 C5 1 D5 1 Eb5 2 D5 2 C5 2 Bb4 8',B:'Bb4 4 Db5 4 C5 3 Bb4 1 F4 4 Eb5 4 Db5 2 C5 2 F5 8'},H:{A:'Bb Bb F Bb Eb Bb F F',D:'Bb Bb F Bb F F Bb Bb',B:'Bbm Bbm F F Ebm Bbm F F'}},
+ pakistan:{st:'atlas',z:1,bpm:102,P:{A:'Bb4 2 D5 2 F5 3 G5 1 Ab5 2 G5 1 F5 1 D5 4 Eb5 2 F5 1 Eb5 1 D5 2 C5 2 D5 4 Bb4 4',D:'Bb4 2 D5 2 F5 3 G5 1 Ab5 2 G5 1 F5 1 D5 4 C5 2 D5 1 C5 1 Ab4 2 C5 2 Bb4 8',B:'F5 4 G5 2 Ab5 2 Bb5 4 Ab5 2 G5 2 F5 3 G5 1 F5 2 Eb5 2 D5 4 F5 4'},H:{A:'Bb Bb Ab Bb Eb F Bb Bb',D:'Bb Bb Ab Bb F Ab Bb Bb',B:'Bb Eb Bb Eb Bb Eb Bb Bb'}},
+ azer:{st:'turk',bpm:106,P:{A:'D5 2 C5 1 Bb4 1 A4 2 Bb4 1 A4 1 G4 2 A4 1 G4 1 F4 4 G4 2 A4 1 Bb4 1 A4 1 G4 1 F4 2 Eb4 1 F4 1 G4 1 Eb4 1 D4 4',B:'A4 3 Bb4 1 C5 2 D5 2 C5 1 Bb4 1 A4 1 Bb4 1 A4 4 G4 2 A4 1 G4 1 F4 2 G4 2 F4 1 G4 1 F4 1 Eb4 1 D4 4',C:'D4 2 F4 1 G4 1 A4 4 C5 1 Bb4 1 A4 1 G4 1 A4 4 Bb4 2 A4 1 G4 1 F4 2 G4 2 F4 2 Eb4 2 D4 4'}}});
+for(const k in SONG)SONG[k].F=SONG[k].F||DZ[SONG[k].st];
 const CH=c=>{const m=c.endsWith('m'),r=NT[m?c.slice(0,-1):c]+48;return[r,r+(m?3:4),r+7]};
 async function render(id){const S=SONG[id],bar=240/S.bpm,F=S.F.split(' ');let out=null,sr=0,at=0,bars=0;for(const p of F)bars+=p=='-'?1:4;const L=bars*bar,seen={},mem={};
  /* bölüm bölüm üretilir: kısa parçalar çok daha çabuk biter, aynı bölüm ikinci kez üretilmez */
  for(let i=0;i<F.length;i++){const p=F[i];seen[p]=(seen[p]||0)+1;const key=p+Math.min(2,seen[p]),b=mem[key]||(mem[key]=await piece(id,p,seen[p]));if(!out){sr=b.sampleRate;out=new Float32Array(Math.round(L*sr))}const d=b.getChannelData(0),o=Math.round(at*sr);for(let j=0;j<d.length;j++)out[(o+j)%out.length]+=d[j];at+=(p=='-'?1:4)*bar}
  let pk=0;for(const v of out)pk=Math.max(pk,Math.abs(v));for(let i=0;i<out.length;i++)out[i]*=.9/pk;const b=new AudioBuffer({length:out.length,numberOfChannels:1,sampleRate:sr});b.copyToChannel(out,0);return{b,L:out.length/sr}}
-async function piece(id,p0,rep){const S=SONG[id],u=30/S.bpm,bar=8*u,sec=[p0],L=(p0=='-'?1:4)*bar,tail=1.4;
+async function piece(id0,p0,rep){const S=SONG[id0],id=S.st||id0,TR=S.tr||0,u=30/S.bpm,bar=8*u,sec=[p0],L=(p0=='-'?1:4)*bar,tail=1.4;
  const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;let c;for(const r of[22050,44100])try{c=new OC(1,Math.ceil((L+tail)*r),r);break}catch{}
  const G_=(v,to)=>{const g=c.createGain();g.gain.value=v;g.connect(to);return g},FL_=(t,f,q,to)=>{const b=c.createBiquadFilter();b.type=t;b.frequency.value=f;b.Q.value=q;b.connect(to);return b};
  const cp=c.createDynamicsCompressor();cp.threshold.value=-16;cp.ratio.value=5;cp.connect(c.destination);const out=G_(.8,cp);
@@ -53,11 +64,11 @@ async function piece(id,p0,rep){const S=SONG[id],u=30/S.bpm,bar=8*u,sec=[p0],L=(
    else if(id=='atlas'){for(const i of[0,2,4,6])drum(dr,U(i),62,.24,i%4?.55:.85);for(const i of[1,3,5,7])noise(dr,U(i),.1,.24,'bandpass',2600);for(const i of[1.5,3.5,5.5])noise(dr,U(i),.06,.12,'bandpass',2600);const roll=p=='-'||k==n-1;if(roll)for(let i=6;i<8;i+=.25)noise(dr,U(i),.07,.12+(i-6)*.09,'bandpass',2800);if(!k)noise(dr,U(0),1.1,.22,'highpass',5000)}
    else{drum(dr,U(0),48,.8,1);drum(dr,U(4),48,.6,.8);for(const i of[2,6])noise(dr,U(i),.16,.2,'bandpass',1700);for(const i of[3,3.5,7,7.33,7.66])noise(dr,U(i),.08,.1,'bandpass',1900);if(!k)noise(dr,U(0),1.5,.24,'highpass',4200);if(p=='-')for(let i=0;i<8;i++)drum(dr,U(i),64,.3,.25+i*.08)}
   }
-  if(p=='-'){if(id=='turk'&&b==1)for(const[m,i,d]of[[62,0,2],[62,2,1],[62,3,1],[69,4,4]])brass(m,t0+i*u,d*u,.8);if(id=='atlas'&&b==1)for(const[m,i,d]of[[65,0,1],[65,1,1],[70,2,2],[74,4,1],[70,5,1],[77,6,2]])brass(m,t0+i*u,d*u,.8);b++;continue}
-  const h=S.H&&S.H[p].split(' ');if(h)h.forEach((x,i)=>{const t=t0+i*4*u,C=CH(x),r=C[0]-12;if(id=='atlas'){tuba(r,t,u*1.4);tuba(r+7-(r+7>45?12:0),t+2*u,u*1.4,.8);for(const j of[1,3])for(const m of C)brass(m+12,t+j*u,u*.55,.2)}else{tuba(r-(r>40?12:0),t,u*3.9,.9);for(const m of C)koro(m,t,u*3.95,.42);tuba(r,t+2*u,u*1.4,.5)}});
-  const N=S.P[p].split(' ');let t=t0,pv=0;for(let i=0;i<N.length;i+=2){const m=midi(N[i]),d=N[i+1]*u;
+  if(p=='-'){if(id=='turk'&&b==1)for(const[m,i,d]of[[62,0,2],[62,2,1],[62,3,1],[69,4,4]])brass(m,t0+i*u,d*u,.8);if(id=='atlas'&&b==1)for(const[m,i,d]of[[65,0,1],[65,1,1],[70,2,2],[74,4,1],[70,5,1],[77,6,2]])brass(m+TR,t0+i*u,d*u,.8);b++;continue}
+  const h=S.H&&S.H[p].split(' ');if(h)h.forEach((x,i)=>{const t=t0+i*4*u,C=CH(x).map(v=>v+TR),r=C[0]-12;if(S.z)zurna(58+TR-12,t,u*3.95,0,.22);if(id=='atlas'){tuba(r,t,u*1.4);tuba(r+7-(r+7>45?12:0),t+2*u,u*1.4,.8);for(const j of[1,3])for(const m of C)brass(m+12,t+j*u,u*.55,.2)}else{tuba(r-(r>40?12:0),t,u*3.9,.9);for(const m of C)koro(m,t,u*3.95,.42);tuba(r,t+2*u,u*1.4,.5)}});
+  const N=S.P[p].split(' ');let t=t0,pv=0;for(let i=0;i<N.length;i+=2){const m=midi(N[i])+TR,d=N[i+1]*u;
    if(id=='turk'){if(p=='C'){koro(m-12,t,d,1.25);brass(m,t,d,.42);zurna(m+12,t,d,pv,.4)}else{if(d>=3*u){zurna(m+13,t,.07,0,.7);zurna(m+12,t+.07,d-.07,0)}else zurna(m+12,t,d*.97,pv);zurna(m,t,d*.97,pv,.55);if(rep>1)koro(m-12,t,d,.8)}pv=N[i+1]<2?hz(m+(p=='C'?12:12)):0}
-   else if(id=='atlas'){brass(m,t,d);brass(m-12,t,d,.45);if(rep>1&&p!='B')pic(m+12,t,d);if(p=='B')brass(m-(rep>1?4:12),t,d,.3)}
+   else if(id=='atlas'){if(S.z)zurna(m,t,d*.98,0,.75);brass(m,t,d,S.z?.6:1);brass(m-12,t,d,.45);if(rep>1&&p!='B')pic(m+12,t,d);if(p=='B')brass(m-(rep>1?4:12),t,d,.3)}
    else{koro(m,t,d*.98,1.35);koro(m-12,t,d*.98,1);if(rep>1||p=='B')brass(m,t,d*.95,.5)}
    t+=d}
   b+=4}

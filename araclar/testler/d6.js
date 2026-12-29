@@ -1,0 +1,8 @@
+// 144'lük harita yakından, kare maliyeti: üçgen, çizim sayısı, işlemci süresi
+const{chromium}=require('playwright');const fs=require('fs');const[,,PORT,th,n,out]=process.argv;
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});const p=await(await b.newContext({viewport:{width:745,height:395}})).newPage();
+await p.route('**/three.min.js',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync('/home/user/3b-generals/android/ek/three.min.js')}));await p.route('**/fonts.g*/**',r=>r.abort());p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,600)));
+await p.addInitScript(()=>{window.__lockQ=1;window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),window.__dur?1e8:60)});
+await p.goto('http://localhost:'+PORT+'/index.html');await p.waitForFunction(()=>window.__doku==1,null,{timeout:60000,polling:250});
+console.log(PORT,th,n,JSON.stringify(await p.evaluate(([th,n])=>{window.__dur=1;setL(2);theme=th;let t=performance.now();newGame('turk',1,1234,+n,3);live=true;document.querySelector('#veil').hidden=true;const h=G.e.find(e=>e.k=='hq'&&!e.o);for(let i=0;i<600;i++)step(1/30);draw(.016);const ilk=performance.now()-t|0;cam.x=h.x+6;cam.y=h.y-12;cam.z=14;fog();draw(.016);t=performance.now();for(let i=0;i<5;i++)draw(.016);const js=(performance.now()-t)/5;t=performance.now();for(let i=0;i<20;i++){fog();mini()}return{ilk,js:+js.toFixed(1),sisMs:+((performance.now()-t)/20).toFixed(2),ucgen:R3.info.render.triangles,cizim:R3.info.render.calls,geo:R3.info.memory.geometries}},[th,n])));
+if(out){await p.evaluate(()=>{vis.fill(1);fogA.fill(255);fogV.fill(255);fogTx.needsUpdate=true;draw(.016)});await p.screenshot({path:out})}await b.close()})()

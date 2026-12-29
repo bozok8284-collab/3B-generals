@@ -21,6 +21,7 @@ Hazır paket: [`apk/KizilOva3B.apk`](apk/KizilOva3B.apk). İnternetsiz çalış�
 | Dosya | İçerik |
 |---|---|
 | `index.html` | Sayfa ve arayüz görünümü |
+| `dunya.js` | Ülkeler ve 20 harita çeşidi |
 | `sim.js` | Oyun kuralları, birlikler, rakip zekâsı |
 | `gfx.js` | Çizim: modeller, zemin, efektler |
 | `ui.js` | Menü, dokunma, komutlar, kayıt |
@@ -39,6 +40,14 @@ Hazır paket: [`apk/KizilOva3B.apk`](apk/KizilOva3B.apk). İnternetsiz çalış�
 Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının kaynakları `ses-kayit.js` dosyasının başında yazar.
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
+
+## 1.4 sürümü
+
+- 20 harita çeşidi (`dunya.js` içindeki `HAR`): çöl, çayır, nehir, göller, kar, volkan, kanyon, bataklık, takımada, gece ve diğerleri. Su, lav ve buzdan kara birlikleri geçemez, yollar geçit olur
+- Harita boyutları 72, 96, 120 ve 144
+- 10 ülke (`ULK`): Türkiye, ABD, Rusya, Çin, Almanya, İngiltere, Fransa, Azerbaycan, Pakistan, Güney Kore. Her birinin bayrağı, boyası, birlik adları, üstünlüğü ve bu oyun için yazılmış marşı var
+- 8 yeni birlik: hafif tank, ağır tank, tank avcısı, alev tankı, robot araç, balistik füze, makineli, bombacı
+- 2 yeni savunma: elektrik kulesi, roket rampası
 
 ## 1.2 sürümü
 

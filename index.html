@@ -11,6 +11,13 @@
 #root[data-f=turk]{--m1:#c4c2b8;--m2:#5e5c55;--m3:#1c1b19;--tr:#a80f16;--tint:#4a4640;--in:#130a09}
 #root[data-f=demir]{--m1:#c4bfae;--m2:#605a4c;--m3:#1d1a14;--tr:#a8690a;--tint:#4a4436;--in:#120d08}
 #root[data-f=atlas]{--m1:#c2c6c8;--m2:#5a5f63;--m3:#1a1c1e;--tr:#1d4f9e;--tint:#454a4d;--in:#090e14}
+#root[data-f=cin]{--m1:#c0beb2;--m2:#5c5b54;--m3:#1b1b19;--tr:#b3200c;--tint:#4e453a;--in:#0d0d0b}
+#root[data-f=alman]{--m1:#c0beb2;--m2:#5c5b54;--m3:#1b1b19;--tr:#8f6a05;--tint:#44443e;--in:#0d0d0b}
+#root[data-f=ingiliz]{--m1:#c0beb2;--m2:#5c5b54;--m3:#1b1b19;--tr:#24409e;--tint:#4a4a46;--in:#0d0d0b}
+#root[data-f=fransiz]{--m1:#c0beb2;--m2:#5c5b54;--m3:#1b1b19;--tr:#355a9e;--tint:#46494e;--in:#0d0d0b}
+#root[data-f=azer]{--m1:#c0beb2;--m2:#5c5b54;--m3:#1b1b19;--tr:#0d7a90;--tint:#3f4a49;--in:#0d0d0b}
+#root[data-f=pakistan]{--m1:#c0beb2;--m2:#5c5b54;--m3:#1b1b19;--tr:#14703a;--tint:#3f4a3e;--in:#0d0d0b}
+#root[data-f=kore]{--m1:#c0beb2;--m2:#5c5b54;--m3:#1b1b19;--tr:#a02e62;--tint:#474749;--in:#0d0d0b}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:#0b0a07;color:var(--ink);font:500 15px/1.25 "Saira Semi Condensed","Arial Narrow",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #root{position:fixed;left:0;top:0;width:100%;height:100%;container:kok/size;overflow:hidden}
@@ -97,6 +104,10 @@ aside{position:relative;display:grid;grid-template-columns:var(--m) 44px minmax(
 @container kok (min-width:1100px) and (min-height:640px){#app{--c:68px;--cw:86px;--m:166px}#port span{font-size:16px}}
 #deck .c span.lg{font-size:10.5px;letter-spacing:-.5px}
 /* ---- bölümler ---- */
+.ulk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.ulk button{padding:4px 1px 2px;min-height:44px;font-size:11px;letter-spacing:-.3px;line-height:1.1;display:grid;justify-items:center;gap:3px;color:var(--ink);white-space:nowrap;overflow:hidden}.ulk .on{background:#e9d9a6;color:#1c160c}.ulk .flg{width:30px;height:20px;border-radius:2px;box-shadow:0 0 0 1px #0006}
+.sec{display:flex;align-items:center;gap:10px;background:#0005;border-radius:4px;padding:4px 10px 4px 4px}.sec img{width:104px;height:66px;object-fit:cover;border-radius:3px;flex:none}#box .sec p{font-size:14px}.sec b{display:block;color:var(--ink);font-size:17px}
+#hrt{display:flex;align-items:center;gap:10px;padding:4px 10px 4px 4px;text-align:left;font-size:17px;color:var(--ink)}#hrt img,#hrt i{width:92px;height:50px;object-fit:cover;border-radius:3px;flex:none}#hrt span{flex:1;line-height:1.15}#hrt small{display:block;font-size:12.5px;font-weight:500;color:var(--soft)}#hrt em{font-style:normal;font-size:14px;color:#ffdf7a}#hrt i,.hs i{display:grid;place-items:center;font:800 26px/1 inherit;background:#1a150c;color:#ffdf7a}
+.hs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:7px;overflow:auto;grid-auto-rows:92px;padding:2px}.hs button{overflow:hidden;padding:3px 3px 4px;font-size:14px;line-height:1.15;color:var(--ink);display:grid;gap:3px;justify-items:center}.hs img,.hs i{width:100%;height:64px;object-fit:cover;border-radius:2px;display:grid}.hs .on{background:#e9d9a6;color:#1c160c}
 #veil:has(.bol:not(.son)){grid-template-rows:minmax(0,1fr)}
 #box.bol{width:min(960px,100%);height:min(100%,540px);padding:8px 10px 10px;grid-template-rows:auto minmax(0,1fr);gap:7px}
 #box.son{height:auto;width:min(620px,100%);grid-template-rows:none;padding:14px 16px}
@@ -131,5 +142,5 @@ button:disabled{filter:grayscale(.8) brightness(.6);cursor:default}
 addEventListener('error',e=>{const l=document.getElementById('ld');if(l)l.textContent='Oyun açılamadı. 3B görüntü (WebGL) kapalı olabilir ya da bağlantı kesildi. Sayfayı yenile veya başka bir tarayıcı dene.'},true);
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="sim.js"></script><script src="ses-kayit.js"></script><script src="ses.js"></script><script src="gfx.js"></script><script src="muzik.js"></script><script src="bolum.js"></script><script src="ui.js"></script>
+<script src="dunya.js"></script><script src="sim.js"></script><script src="ses-kayit.js"></script><script src="ses.js"></script><script src="gfx.js"></script><script src="muzik.js"></script><script src="bolum.js"></script><script src="ui.js"></script>
 </body></html>

@@ -49,6 +49,9 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.38
+- PC'de Tab basılıyken fareyi sağa sola oynatmak kamerayı döndürür, Tab'a bir kez basmak açıyı düzeltir
+
 ## 1.37
 - Oyuna girmek için e-postayla kayıt gerekir
 

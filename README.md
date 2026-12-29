@@ -46,6 +46,11 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.11
+
+- Araçların arkasındaki antende dalgalanan ülke flaması var; büyük tanklarda iki tane. Araç giderken arkaya savrulur, dururken rüzgâra döner. Yeri her modelde kendiliğinden bulunur (`flaY`).
+- Nükleer top, Altılı top ve Komuta tankı artık Süper silah binasını değil Hava üssünü ister; süper silahlar kapalıyken de üretilir.
+
 ## 1.10
 
 - Kaya ve tepe artık ateşi keser: düz atan birlik ve taretler tepenin arkasını vuramaz, birlikler görüş açısı bulana kadar yürür. Obüs, roketatar gibi kavisli silahlar üstünden aşar.

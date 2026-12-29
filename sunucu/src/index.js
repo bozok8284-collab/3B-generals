@@ -26,6 +26,19 @@ async function oturumBak(ortam, t) {
   } catch { return null; }
 }
 
+// posta gitmediyse sebebini kısa ve anahtarı ele vermeden söyler
+async function neden(r, anahtar) {
+  if (!r) return "Posta hizmetine ulaşılamadı, sonra yeniden dene";
+  const m = (await r.text().catch(() => "")).toLowerCase(), son = " (" + r.status + ")";
+  console.log("posta gitmedi", r.status);
+  if (/ip address|unrecogni[sz]ed ip/.test(m)) return "Brevo sunucunun IP adresini engelliyor: Brevo'da Authorized IPs korumasını kapat" + son;
+  if (r.status === 401) return (anahtar.startsWith("xsmtpsib-") ? "BREVO_KEY yanlış: SMTP anahtarı girilmiş, API anahtarı gerekli" : anahtar.startsWith("xkeysib-") ? "Brevo anahtarı kabul etmedi: eksik kopyalanmış ya da silinmiş olabilir" : "BREVO_KEY yanlış: xkeysib- ile başlamalı") + son;
+  if (/activat|suspend|not yet|validat/.test(m) && r.status === 403) return "Brevo hesabı henüz posta göndermeye açılmamış" + son;
+  if (/sender/.test(m)) return "GONDEREN adresi Brevo'da doğrulanmamış" + son;
+  if (r.status === 402 || r.status === 429) return "Brevo'nun posta hakkı dolmuş, sonra dene" + son;
+  return "Brevo postayı göndermedi" + son;
+}
+
 async function giris(istek, ortam, yol) {
   let q;
   try { const m = await istek.text(); if (m.length > 1000) throw 0; q = JSON.parse(m); } catch { return { hata: "İstek anlaşılamadı" }; }
@@ -33,7 +46,9 @@ async function giris(istek, ortam, yol) {
   if (e.length > 120 || !/^[^\s@<>",;:]+@[^\s@<>",;:]+\.[a-z]{2,}$/.test(e)) return { hata: "E-posta adresi doğru görünmüyor" };
   const kim = hesap(ortam, "e:" + (await ozet(e)));
   if (yol === "/dogrula") return (await kim.kodBak(String(q.k || ""))) ? { t: await oturumVer(ortam, e) } : { hata: "Kod yanlış ya da süresi dolmuş" };
-  if (!ortam.BREVO_KEY || !ortam.GONDEREN) return { hata: "Sunucuda posta ayarı eksik" };
+  // yapıştırırken araya giren boşluk ve tırnak sorun olmasın
+  const temiz = (x) => String(x || "").replace(/[\s"']/g, ""), anahtar = temiz(ortam.BREVO_KEY), gonderen = temiz(ortam.GONDEREN);
+  if (!anahtar || !gonderen) return { hata: "Sunucuda posta ayarı eksik" };
   // posta yağdırılmasın: adres başına, bağlantı başına ve toplam sınır
   const ip = hesap(ortam, "i:" + (await ozet(istek.headers.get("CF-Connecting-IP") || "")));
   if (!(await ip.izin(10, 36e5)) || !(await kim.izin(5, 36e5))) return { hata: "Çok fazla kod istendi, bir saat sonra dene" };
@@ -41,14 +56,14 @@ async function giris(istek, ortam, yol) {
   const kod = await kim.kodYap();
   const r = await fetch(ortam.POSTA_URL || "https://api.brevo.com/v3/smtp/email", {
     method: "POST",
-    headers: { "api-key": ortam.BREVO_KEY, "content-type": "application/json", accept: "application/json" },
+    headers: { "api-key": anahtar, "content-type": "application/json", accept: "application/json" },
     body: JSON.stringify({
-      sender: { name: "Son Karargâh", email: ortam.GONDEREN }, to: [{ email: e }],
+      sender: { name: "Son Karargâh", email: gonderen }, to: [{ email: e }],
       subject: "Son Karargâh giriş kodun: " + kod,
       textContent: "Giriş kodun: " + kod + "\n\nKod 10 dakika geçerli. Bunu sen istemediysen bu postayı yok say.",
     }),
   }).catch(() => null);
-  if (!r || !r.ok) { console.log("posta gitmedi", r ? r.status : "ag"); return { hata: "Posta gönderilemedi, sonra yeniden dene" }; }
+  if (!r || !r.ok) return { hata: await neden(r, anahtar) };
   return { tamam: 1 };
 }
 

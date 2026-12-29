@@ -46,6 +46,13 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.10
+
+- Kaya ve tepe artık ateşi keser: düz atan birlik ve taretler tepenin arkasını vuramaz, birlikler görüş açısı bulana kadar yürür. Obüs, roketatar gibi kavisli silahlar üstünden aşar.
+- Araçlar gövdeleriyle kayaya girmez, kaya blokları yola taşmaz.
+- Yeni logo: dalgalanan Türk bayraklı kale ve önünde oyunun kendi tankları. Kaynağı `araclar/logo` içinde.
+- Üç yeni harita boyu: Uçsuz (224), Kıta (264), Dünya (312).
+
 ## 1.9
 
 - Oyunun yeni adı Son Karargâh (eskisi Kızıl Ova 3B). Kayıtlar kaybolmasın diye Android paket kimliği ve PC kayıt klasörü eski adıyla kaldı.

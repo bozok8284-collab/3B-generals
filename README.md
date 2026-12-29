@@ -45,6 +45,16 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.6
+
+- Serbest savaş ekranı: 10 satır, her satırda oyuncu, renk, ordu ve takım; harita önizlemesinde başlangıç yeri seçme.
+- 10 orduluk savaş ve 168, 192 boyunda haritalar. Yol bulma adımlara bölündü, kalabalıkta takılma azaldı.
+- Süper silah ateşlenirken olan takılma giderildi.
+- Binalar biraz küçüldü ve bitişik kurulabiliyor. Bayraklar büyüdü ve dalgalanıyor.
+- 1-9 birlik grupları. PC: Shift veya Ctrl ile sayı atar, sayı seçer. Telefon: soldaki düğme.
+- Birlikler işaretlenen yere yolda oyalanmadan gider. Eskisi gibi savaşarak ilerlemek için Taarruz açılır.
+- Mermi ve füze izleri inceldi.
+
 ## 1.5 sürümü
 
 - Savaş uçakları ve helikopterler baştan çizildi: yuvarlak hatlı gövde, gerçek kanat biçimleri, ülkeye göre ayrı tipler; dönüşte yana yatarlar

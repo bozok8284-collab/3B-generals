@@ -46,6 +46,12 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.12
+
+- Nükleer top, Altılı top ve balistik füzenin düşeceği yer kırmızı halkayla işaretlenir.
+- Uzağa düşen kendi mermin çevresini 5 saniye aydınlatır; patlama karanlık bölgede de görünür.
+- Radyasyonun turkuaz noktaları yerine yanan zemin ve kara duman var.
+
 ## 1.11
 
 - Araçların arkasındaki antende dalgalanan ülke flaması var; büyük tanklarda iki tane. Araç giderken arkaya savrulur, dururken rüzgâra döner. Yeri her modelde kendiliğinden bulunur (`flaY`).

@@ -274,7 +274,7 @@ function step(dt){if(G.over)return;fB=45000;G.t+=dt;if(G.bol?.day&&G.t>=G.bol.da
  for(const s of G.sh){const t=I.get(s.id);if(t&&!t.dead&&!ARC[s.w]){s.x=t.x;s.y=t.y}s.t+=dt;
   /* düz giden mermi yolda tepeye çarparsa orada patlar */
   if(s.t>0&&s.t<s.d&&!ARC[s.w]&&s.h0<1.5&&!s.x9){const u=s.t/s.d,x=s.x0+(s.x-s.x0)*u,y=s.y0+(s.y-s.y0)*u;if(inn(x,y)&&G.map[ix(x,y)]=='1'){const a=hAt(s.x0,s.y0)+s.h0,h=a+(hAt(s.x,s.y)+s.h1-a)*u+(RK[s.w]&&s.w!='mam'?Math.sin(u*Math.PI)*.8:0);if(hAt(x,y)>h){s.x9=1;if(SPL[s.w])splash(x,y,SPL[s.w],s.m,s.w,I.get(s.s)||{x:s.x0,y:s.y0,o:s.o},s.o);boom(x,y,.3);continue}}}
-  if(s.t>=s.d){s.x9=1;const src=I.get(s.s)||{x:s.x0,y:s.y0,o:s.o};if(SPL[s.w]){splash(s.x,s.y,SPL[s.w],s.m,s.w,src,s.o);boom(s.x,s.y,s.w=='mam'?.5:s.w=='him'?.6:s.w=='hvn'?.42:s.w=='gl'?.32:s.w=='bal'?1.35:s.w=='nks'?1.5:s.w=='nkk'?.9:.7);if(s.w[0]=='n'){(G.rad||(G.rad=[])).push({x:s.x,y:s.y,o:s.o,t:s.w=='nks'?9:4,r:s.w=='nks'?2.2:1.2,d:0});if(s.w=='nks')sfx('nuk',{x:s.x,y:s.y},.6,1.4)}if(s.w=='ter')burn(s.x,s.y)}else{if(t&&!t.dead)hurt(t,s.m*W[s.w][kind(t)],src);boom(s.x,s.y,.24,s.h1-.15)}}}
+  if(s.t>=s.d){s.x9=1;const src=I.get(s.s)||{x:s.x0,y:s.y0,o:s.o};if(SPL[s.w]){if(ARC[s.w]&&al(0,s.o))hedAyd(s.x,s.y,s.w[0]=='n'||s.w=='bal'?4:3);splash(s.x,s.y,SPL[s.w],s.m,s.w,src,s.o);boom(s.x,s.y,s.w=='mam'?.5:s.w=='him'?.6:s.w=='hvn'?.42:s.w=='gl'?.32:s.w=='bal'?1.35:s.w=='nks'?1.5:s.w=='nkk'?1.12:.7);if(s.w[0]=='n'){(G.rad||(G.rad=[])).push({x:s.x,y:s.y,o:s.o,t:s.w=='nks'?9:4,r:s.w=='nks'?2.2:1.2,d:0});if(s.w=='nks')sfx('nuk',{x:s.x,y:s.y},.6,1.4)}if(s.w=='ter')burn(s.x,s.y)}else{if(t&&!t.dead)hurt(t,s.m*W[s.w][kind(t)],src);boom(s.x,s.y,.24,s.h1-.15)}}}
  G.sh=G.sh.filter(s=>!s.x9);if(G.rad&&G.rad.length){for(const z of G.rad){z.t-=dt;z.d-=dt;if(z.d<=0){z.d=.5;splash(z.x,z.y,z.r,4,'nks',{x:z.x,y:z.y,o:z.o},z.o)}}G.rad=G.rad.filter(z=>z.t>0)}
  for(const s of G.strikes){s.t+=dt;while(s.h.length&&s.h[0].t<=s.t){const h=s.h.shift(),src={x:h.x,y:h.y,o:s.o,id:0};splash(h.x,h.y,h.r,h.d,'art',src,s.o);boom(h.x,h.y,h.r*.75)}}G.strikes=G.strikes.filter(s=>s.h.length||s.t<s.d);
  for(const p of G.p)for(const k in p.pw)p.pw[k]=Math.max(0,p.pw[k]-dt);
@@ -334,7 +334,10 @@ function think(o,a){const p=G.p[o],lv=p.z??G.lv,agg=LV[lv][3],own=G.e.filter(e=>
  if(p.pw.bom===0){const[b,s]=dense(G.e.filter(e=>foe({o},e)&&!isB(e)));if(s>=5)usePw(o,'bom',b.x,b.y)}
  if(p.pw.par===0&&lv){const b=en[Math.random()*en.length|0];usePw(o,'par',b.x+4,b.y);for(const u of G.e)if(u.dr)u.atk=1}}
 /* ---------- sis ---------- */
-function fog(){vis.fill(0);for(const e of G.e){const o=e.k=='oil'?e.cs:e.o;if(o>=NU||!al(0,o))continue;const r=e.k=='oil'?4:e.pr<1?2:ud(e).see||5;const x=e.x|0,y=e.y|0;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r+1&&inn(x+i,y+j))vis[ix(x+i,y+j)]=1}
+/* uzağa düşen kendi mermin çevresini kısa süre aydınlatır, isabet görünür */
+function daire(x,y,r){x|=0;y|=0;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r+1&&inn(x+i,y+j))vis[ix(x+i,y+j)]=1}
+function hedAyd(x,y,r){const L=G.gz||(G.gz=[]),q=L.find(z=>hyp(z.x-x,z.y-y)<1.2);if(q)q.t=G.t+5;else L.push({x,y,r,t:G.t+5});daire(x,y,r)}
+function fog(){vis.fill(0);if(G.gz){G.gz=G.gz.filter(z=>z.t>G.t);for(const z of G.gz)daire(z.x,z.y,z.r)}for(const e of G.e){const o=e.k=='oil'?e.cs:e.o;if(o>=NU||!al(0,o))continue;const r=e.k=='oil'?4:e.pr<1?2:ud(e).see||5;const x=e.x|0,y=e.y|0;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r+1&&inn(x+i,y+j))vis[ix(x+i,y+j)]=1}
  for(let i=0;i<N*N;i++)if(vis[i])G.ex[i]=1;
  for(const e of G.e)if(isB(e)&&e.o!=0&&vis[ix(e.x,e.y)])e.seen=1}
 const seen=e=>e.o<NU&&al(0,e.o)||(isB(e)?e.seen||(e.k=='oil'||e.k=='ev')&&G.ex[ix(e.x,e.y)]:vis[ix(e.x,e.y)]&&!hidden(e));

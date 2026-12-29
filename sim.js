@@ -192,7 +192,10 @@ const fQ=new Int32Array(1<<18);let fB=1e9;function field(key,seeds,at=-1,blk_=bl
  F.r=new Int32Array(t-h);for(let i=0;h!=t;)F.r[i++]=q[h++&K];return F.r.length&&at>=0&&d[at]>1e8?null:d}
 function los(x,y,a,b,skip){const l=hyp(a-x,b-y),n=Math.ceil(l/.3),px=-(b-y)/l*.4,py=(a-x)/l*.4;for(let i=1;i<=n;i++){const u=x+(a-x)*i/n,v=y+(b-y)*i/n;for(const s of[-1,1]){const p=u+px*s,q=v+py*s;if(!inn(p,q))continue;const c=blk[ix(p,q)];if(c&&c!=skip)return false}}return true}
 const turn=(a,b,m)=>{let d=(b-a)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return a+clamp(d,-m,m)};
+/* askerler binerken araç yerinde bekler; oyuncu emir verirse yürür */
+const biner=u=>u.bn!=null&&Math.abs(G.t-u.bn)<.3;
 function go(u,tx,ty,dt,t){ /* t: hedef varlık (bina) ya da {fx,fy} grup noktası */
+ if(biner(u)&&!u.ord)return 0;
  const D=ud(u);let gx=tx,gy=ty,ys=0;const d0=hyp(tx-u.x,ty-u.y);if(d0<.05)return 0;
  if(D.q!='air'&&!los(u.x,u.y,tx,ty,t&&t.id)){let f;const at=blk[ix(u.x,u.y)]?-1:ix(u.x,u.y);if(t&&t.id&&isB(t)){const s=[];each(t,i=>s.push(i));f=field('b'+t.id,s,at)}else{const p=t&&t.fx!=null?[t.fx,t.fy]:[tx,ty],c=ix(...freeNear(...p));f=field(c,[c],at)}if(!f){u.mv=1;return 0}
   /* yol yok: araya sur çekilmiş. Surlar yokmuş gibi yürür, önüne çıkan düşman suru yıkar */
@@ -200,6 +203,8 @@ function go(u,tx,ty,dt,t){ /* t: hedef varlık (bina) ya da {fx,fy} grup noktas�
   const c=ix(u.x,u.y),x=u.x|0,y=u.y|0;let bd=blk[c]?1e9:f[c],bx=-1,by;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){if(!i&&!j||!inn(x+i,y+j))continue;const n=c+i+j*N;if(i&&j&&((ys?blkS:blk)[c+i]||(ys?blkS:blk)[c+j*N]))continue;if(f[n]<bd){bd=f[n];bx=x+i;by=y+j}}if(bx>=0){gx=bx+.5;gy=by+.5;if(ys){const w=I.get(blk[ix(bx,by)]);if(w&&isS(w.k)){if(al(u.o,w.o))return 0;if(can(u,w)){u.dv=w.id;u.dvt=G.t+25}else return 0}}}}
  const want=Math.atan2(gy-u.y,gx-u.x);let sp=D.v*dt;if(D.q=='inf')u.a=want;else{u.a=turn(u.a,want,dt*(D.q=='air'?4:5));let df=Math.abs(turn(0,want-u.a,9));sp*=df>1.2?.12:df>.5?.55:1}
  sp=Math.min(sp,d0);const vx=Math.cos(want)*sp,vy=Math.sin(want)*sp;shift(u,vx,vy,D.q=='air');u.mv=1;return sp}
+/* yürüyen asker önündeki aracın yanından dolanır: hangi yana yakınsa oraya */
+function dolan(u,dx,dy,d,dt){if(!u.mv)return;const c=Math.cos(u.a),s=Math.sin(u.a),on=(c*dx+s*dy)/d;if(on<.2)return;const z=c*dy-s*dx,y=Math.abs(z)<.04?u.id%2*2-1:z>0?-1:1,h=ud(u).v*dt*on;shift(u,-dy/d*y*h,dx/d*y*h)}
 function shift(u,vx,vy,air){const x=clamp(u.x+vx,.3,N-.3),y=clamp(u.y+vy,.3,N-.3);if(air||!blk[ix(x,y)]||blk[ix(u.x,u.y)]){u.x=x;u.y=y}else if(!blk[ix(x,u.y)])u.x=x;else if(!blk[ix(u.x,y)])u.y=y;if(!air)kenar(u)}
 /* gövde kayaya, ağaca ve suya girmesin: engel karesinden aracın yarıçapı kadar uzak tutulur */
 function kenar(u){const R=Math.min(.46,ud(u).z+.03),X=u.x|0,Y=u.y|0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const a=X+i,b=Y+j;if(!i&&!j||!inn(a,b)||G.map[b*N+a]=='0')continue;const dx=u.x-clamp(u.x,a,a+1),dy=u.y-clamp(u.y,b,b+1),d=hyp(dx,dy);if(d>=R||d<1e-4)continue;const k=Math.min(.05,R-d)/d,x=u.x+dx*k,y=u.y+dy*k;if(inn(x,y)&&!blk[ix(x,y)]){u.x=x;u.y=y}}}
@@ -235,11 +240,11 @@ function unit(u,dt){const D=ud(u);u.cd-=dt;u.shot=Math.max(0,u.shot-dt);u.rec=Ma
  if(D.hid&&u.sc<=0)u.spot=G.e.some(t=>foe(u,t)&&dist(u,t)<(dfn(t.k)?4:1.6));
  if(u.k=='kam')return truck(u,dt);if(u.k=='doz')return dozer(u,dt);if(u.k=='jet')return jet(u,dt);
  if(u.ord&&u.ord.en){const b=I.get(u.ord.en);if(!b||b.dead||(b.o!=NU&&b.o!=u.o)||b.g.length>=5){u.ord=null;return}if(dist(u,b)<.8){b.o=u.o;b.seen=1;b.g.push({k:u.k,cd:0});u.dead=1;sel=sel.filter(i=>i!=u.id);if(!u.o)sfx('tik')}else go(u,clamp(u.x,b.x-1,b.x+1),clamp(u.y,b.y-1,b.y+1),dt,b);return}
- if(u.ord&&u.ord.bin){const v=I.get(u.ord.bin);if(!v||v.dead||v.o!=u.o||(v.yc||[]).length>=ud(v).yer){u.ord=null;return}if(hyp(v.x-u.x,v.y-u.y)<.85){(v.yc=v.yc||[]).push({k:u.k,h:u.hp/maxhp(u),kl:u.kl,gn:u.gn,tn:u.tn});u.dead=1;sel=sel.filter(i=>i!=u.id);if(!u.o)sfx('tik')}else go(u,v.x,v.y,dt,{fx:v.x,fy:v.y});return}
+ if(u.ord&&u.ord.bin){const v=I.get(u.ord.bin);if(!v||v.dead||v.o!=u.o||(v.yc||[]).length>=ud(v).yer){u.ord=null;return}v.bn=G.t;if(hyp(v.x-u.x,v.y-u.y)<.85){(v.yc=v.yc||[]).push({k:u.k,h:u.hp/maxhp(u),kl:u.kl,gn:u.gn,tn:u.tn});u.dead=1;sel=sel.filter(i=>i!=u.id);if(!u.o)sfx('tik')}else go(u,v.x,v.y,dt,{fx:v.x,fy:v.y});return}
  let o=u.ord,t=u.tg&&I.get(u.tg);if(t&&(t.dead||hidden(t)))t=null;
  if(o&&o.id){t=I.get(o.id);if(!t||t.dead||hidden(t)){u.ord=o=null;t=null}}
  else if(u.sc<=0){u.sc=.35+Math.random()*.15;const R=o&&o.m?D.r:Math.max(D.r+1.5,5.5);const n=acquire(u,R);if(!t||dist(u,t)>R+1||(n&&isB(t)&&!isB(n)))t=n}
- if(t&&u.gd&&!o&&hyp(u.x-u.gd[0],u.y-u.gd[1])>6.5)t=null;if(!t&&!o&&u.gd&&hyp(u.x-u.gd[0],u.y-u.gd[1])>1.4)u.ord=o={x:u.gd[0],y:u.gd[1]};
+ if(t&&u.gd&&!o&&hyp(u.x-u.gd[0],u.y-u.gd[1])>6.5)t=null;if(!t&&!o&&u.gd&&!biner(u)&&hyp(u.x-u.gd[0],u.y-u.gd[1])>1.4)u.ord=o={x:u.gd[0],y:u.gd[1]};
  if(u.dv){const w=I.get(u.dv);if(!w||w.dead||G.t>u.dvt||!o&&!t)u.dv=0;else{u.st=0;if(o)o.bt=0;if(!t||t.id==w.id||dist(u,t)>D.r)t=w}}
  u.tg=t?t.id:0;
  if(t){const d=dist(u,t),inR=d<=D.r&&gorS(u,t);u.ta=turn(u.ta,Math.atan2(t.y-u.y,t.x-u.x),dt*7);if(inR&&u.cd<=0&&can(u,t))shoot(u,t);
@@ -289,7 +294,7 @@ function inis(v,h=1){const L=v.yc||[];v.yc=[];L.forEach((q,i)=>{const a=i*TAU/Ma
 const exit=e=>freeNear(e.x+(Math.random()-.5),e.y+B[e.k].s/2+.5);
 function step(dt){if(G.over)return;fB=45000;G.t+=dt;if(G.bol?.day&&G.t>=G.bol.day){G.over=1;finish();return}crates(dt);G.rs=(G.rs||0)+dt;if(G.rs>=1){G.rs=0;for(const p of G.p){p.rt=(p.rt||0)+((p.ac||0)*60-(p.rt||0))*.03;p.ac=0}}const low=ALLP().map(o=>{const p=power(o);return p[1]>p[0]});G.low=low;
  for(let i=0;i<G.e.length;i++){const e=G.e[i];if(!e.dead)isB(e)?isS(e.k)||bld(e,dt,low[e.o]):(kapAc(e.o),unit(e,dt))}
- const us=G.e.filter(e=>!isB(e)&&!e.dead&&e.k!='jet');for(let i=0;i<us.length;i++){const a=us[i],A=ud(a);for(let j=i+1;j<us.length;j++){const b=us[j],dx=b.x-a.x;if(dx>1.2||dx<-1.2)continue;const dy=b.y-a.y;if(dy>1.2||dy<-1.2)continue;const Bd=ud(b);if((A.q=='air')!=(Bd.q=='air'))continue;let m=A.z+Bd.z;if(SV[a.k]||SV[b.k])m*=.55;const d=hyp(dx,dy)||.01;if(d<m){kapAc(a.o);const f=(m-d)*.5*Math.min(1,dt*10),x=dx/d*f||.01,y=dy/d*f;const wa=a.mv&&!b.mv&&a.o==b.o?.4:1;shift(a,-x*wa,-y*wa,A.q=='air');kapAc(b.o);shift(b,x*(2-wa),y*(2-wa),A.q=='air')}}}
+ const us=G.e.filter(e=>!isB(e)&&!e.dead&&e.k!='jet');for(let i=0;i<us.length;i++){const a=us[i],A=ud(a);for(let j=i+1;j<us.length;j++){const b=us[j],dx=b.x-a.x;if(dx>1.2||dx<-1.2)continue;const dy=b.y-a.y;if(dy>1.2||dy<-1.2)continue;const Bd=ud(b);if((A.q=='air')!=(Bd.q=='air'))continue;let m=A.z+Bd.z;if(SV[a.k]||SV[b.k])m*=.55;const d=hyp(dx,dy)||.01;if(d<m){kapAc(a.o);const f=(m-d)*.5*Math.min(1,dt*10),x=dx/d*f||.01,y=dy/d*f;/* yaya aracı itemez, kendisi kenara çekilir */const ya=A.q=='inf',yb=Bd.q=='inf',ba=biner(a)&&!a.mv,bb=biner(b)&&!b.mv,wa=ya!=yb?ya?2:0:ba||bb?ba&&bb?1:ba?0:2:a.mv&&!b.mv&&a.o==b.o?.4:1;if(ba&&bb)continue;if(ya!=yb)dolan(ya?a:b,ya?dx:-dx,ya?dy:-dy,d,dt);if(wa)shift(a,-x*wa,-y*wa,A.q=='air');if(wa<2){kapAc(b.o);shift(b,x*(2-wa),y*(2-wa),A.q=='air')}}}}
  kapAc(-1);for(const s of G.sh){const t=I.get(s.id);if(t&&!t.dead&&!ARC[s.w]){s.x=t.x;s.y=t.y}s.t+=dt;
   /* düz giden mermi yolda tepeye çarparsa orada patlar */
   if(s.t>0&&s.t<s.d&&!ARC[s.w]&&s.h0<1.5&&!s.x9){const u=s.t/s.d,x=s.x0+(s.x-s.x0)*u,y=s.y0+(s.y-s.y0)*u;if(inn(x,y)&&G.map[ix(x,y)]=='1'){const a=hAt(s.x0,s.y0)+s.h0,h=a+(hAt(s.x,s.y)+s.h1-a)*u+(RK[s.w]&&s.w!='mam'?Math.sin(u*Math.PI)*.8:0);if(hAt(x,y)>h){s.x9=1;if(SPL[s.w])splash(x,y,SPL[s.w],s.m,s.w,I.get(s.s)||{x:s.x0,y:s.y0,o:s.o},s.o);boom(x,y,.3);continue}}}

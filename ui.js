@@ -60,7 +60,7 @@ $('deck').onclick=e=>{const c=e.target.closest('button');if(!c)return;const d=c.
  if(b&&d.x=='sell'){p.m+=B[b.k].c/2;while(b.q.length)cancel(0,b);b.dead=1;reblockSoon=true;sel=[]}refresh()};
 /* yolcu yeri olan araçlar: önce seçili olanlar, yoksa yakındakiler */
 const binAr=us=>{const bos=u=>ud(u).yer&&(u.yc||[]).length<ud(u).yer,L=us.filter(bos);if(L.length)return L;const a=us[0];return a?G.e.filter(u=>!u.o&&!isB(u)&&!u.dead&&bos(u)&&hyp(u.x-a.x,u.y-a.y)<14):[]};
-function bindir(us,L=binAr(us)){const Y=L.map(v=>[v,ud(v).yer-(v.yc||[]).length]);let n=0;for(const u of us){if(isB(u)||ud(u).q!='inf')continue;const c=Y.filter(q=>q[1]>0).sort((p,q)=>hyp(p[0].x-u.x,p[0].y-u.y)-hyp(q[0].x-u.x,q[0].y-u.y)+(q[1]-p[1])*.3)[0];if(!c)break;c[1]--;n++;u.tg=0;u.gd=null;u.dv=0;u.st=0;u.ord={bin:c[0].id,x:c[0].x,y:c[0].y}}for(const[v]of Y)if(n){v.ord=null;v.tg=0}if(n)vo('Araca biniyoruz');else tell('Araçta yer yok');return n}
+function bindir(us,L=binAr(us)){const Y=L.map(v=>[v,ud(v).yer-(v.yc||[]).length]);let n=0;for(const u of us){if(isB(u)||ud(u).q!='inf')continue;const c=Y.filter(q=>q[1]>0).sort((p,q)=>hyp(p[0].x-u.x,p[0].y-u.y)-hyp(q[0].x-u.x,q[0].y-u.y)+(q[1]-p[1])*.3)[0];if(!c)break;c[1]--;n++;u.tg=0;u.gd=null;u.dv=0;u.st=0;u.ord={bin:c[0].id,x:c[0].x,y:c[0].y}}for(const[v]of Y)if(n){v.ord=null;v.tg=0;if(v.gd)v.gd=[v.x,v.y]}if(n)vo('Araca biniyoruz');else tell('Araçta yer yok');return n}
 /* sur çizmeye başla: a,b uçlar (kare ortası) */
 function surBas_(a,b,sk='cizgi'){const f=p=>[clamp(p[0],1.5,N-1.5),clamp(p[1],1.5,N-1.5)];mode={t:'s',sk,a:f(a),b:f(b)};noteT=0;star=false}
 const need2=d=>B[(d.req||[]).find(r=>!has(0,r))]?.n;

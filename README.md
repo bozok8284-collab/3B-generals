@@ -28,6 +28,7 @@ Hazır paket: [`apk/KizilOva3B.apk`](apk/KizilOva3B.apk). İnternetsiz çalış�
 | `dunya.js` | Ülkeler ve 20 harita çeşidi |
 | `sim.js` | Oyun kuralları, birlikler, rakip zekâsı |
 | `gfx.js` | Çizim: modeller, zemin, efektler |
+| `agir.js` | Ağır araç modelleri |
 | `ui.js` | Menü, dokunma, komutlar, kayıt |
 | `bolum.js` | Bölümler ve seviyeler |
 | `ses.js`, `ses-kayit.js`, `muzik.js` | Sesler ve müzik |
@@ -44,6 +45,12 @@ Hazır paket: [`apk/KizilOva3B.apk`](apk/KizilOva3B.apk). İnternetsiz çalış�
 Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının kaynakları `ses-kayit.js` dosyasının başında yazar.
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
+
+## 1.7
+
+- Dokuz yeni ağır araç, her ülkede: dörtlü top, zırhlı dörtlü, koca tüp, Grad, füzeli kamyon, çift namlulu tank, komuta tankı, nükleer top, altılı top. Modeller `agir.js` içinde.
+- Nükleer mermi düştüğü yerde kısa süre radyasyon bırakır. Nükleer topların destek ayakları durunca iner.
+- Savaş menüsünde yıldız güçleri de kapatılabiliyor. Haritadaki yuvarlağa dokununca oyuncu taşınıyor, çıkarılıyor ya da ekleniyor.
 
 ## 1.6
 

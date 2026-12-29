@@ -1,4 +1,4 @@
-KIZIL OVA 3B - PC sürümü 1.6
+KIZIL OVA 3B - PC sürümü 1.7
 
 NASIL AÇILIR
 KizilOva3B.exe dosyasına çift tıkla. Kurulum ve internet gerekmez.

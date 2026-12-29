@@ -16,7 +16,7 @@ const ULK={
  kore:{n:'Güney Kore',c:'#ff5fa0',d:'#8c1f50',t:'Seri ateşli obüsler',sw:'Hyunmoo füzeleri',m:'atlas',u:{oz:'turk',jet:'turk',cip:'demir'},cam:3,ek:4,pal:{h:'#62705a',d:'#343e36',w:'#868a80'},bp:{h:'#74808a',d:'#3d454c',w:'#a9aca6'},z:{art:{ra:1.28}},
   ad:{er:'Piyade',rok:'Raybolt',cip:'K808',tan:'Kara Panter',obu:'K9',hel:'LAH',jet:'KF-21',oz:'Biho',ek:'Chunmoo',kes:'707. Birlik',zpt:'Redback',hsv:'Chunho',emp:'Sonata',onr:'K1 ARV',kmk:'Devil Killer',haf:'K21-105',agr:'K3',avc:'Poniard',bal:'KTSSM'}}};
 /* tür: tnk tank, art topçu, rok roketli, sonra inf / veh / air */
-const TUR={tnk:['tan','agr','haf','avc','alt'],art:['obu','hvn','bal'],rok:['rok','ek','hsv','kmk']};
+const TUR={tnk:['ckt','kkt','tan','agr','haf','avc','alt'],art:['nkt','nk6','obu','hvn','bal'],rok:['krt','grd','fzk','rok','ek','hsv','kmk']};
 
 /* harita çeşitleri. gr çimenli zemin, T zemin rengi, D renk doygunluğu, S kar, K kaya rengi, F yaprak rengi, sis [renk, yakın, uzak], gun [renk, güç], gok [renk, güç],
    su: nehir, gol, ada, bat; sv 0 su, 1 lav, 2 buz; kaya ve agac yoğunluk çarpanı, yik yıkıntı, dz kıyısı deniz */

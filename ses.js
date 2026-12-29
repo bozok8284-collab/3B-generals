@@ -22,6 +22,9 @@ const patla=(o,k)=>{/* k ölçek */nz(o,0,.03,1.3,.004,'h',1500);nz(o,0,.5*k,2.2
 const RCP={
  tuf:[3,()=>{const o=buf(.75);let t=0;for(let i=0;i<3;i++){shot(o,t,.85+R()*.3,.9);t+=.088+R()*.01}ech(o,[[.09,.2,1500],[.17,.13,900],[.29,.08,600]]);return fin(o,1.4)}],
  mgv:[3,()=>{const o=buf(.95);let t=0;for(let i=0;i<4;i++){shot(o,t,.9+R()*.2,1.55);ring(o,t+.03,[2300,3400],.03,.02);t+=.105+R()*.008}ech(o,[[.11,.24,1200],[.23,.16,700],[.37,.09,450]]);return fin(o,1.8)}],
+ snp:[2,()=>{const o=buf(1.4);shot(o,0,1.2,1.9);ech(o,[[.16,.25,1100],[.34,.16,700]]);return fin(o,1.7)}],
+ hav:[2,()=>{const o=buf(.8);nz(o,0,.2,1.6,.03,'l',1500,250,.02);sn(o,0,.3,1.6,.06,160,60,.03);return fin(o,1.5)}],
+ alv:[2,()=>{const o=buf(1);nz(o,0,1,1.4,.6,'l',1700,500,.4,.7,.09);nz(o,.05,.9,.5,.5,'b',900,500,.4,.6,.1);return fin(o,1.1,.7)}],
  flak:[2,()=>{const o=buf(1.1);let t=0;for(let i=0;i<3;i++){shot(o,t,1,2.3);sn(o,t,.2,.8,.05,130,48,.03);t+=.12}ech(o,[[.13,.25,1000],[.27,.17,600],[.44,.1,400]]);return fin(o,2)}],
  tank:[3,()=>{const o=buf(2.1);nz(o,0,.02,2,.0022,'h',1400);nz(o,0,.35,2.8,.045,'l',6200,420,.02);sn(o,0,.7,2.3,.13,135,36,.045);nz(o,.02,1.9,.9,.3,'l',800,110,.16,.8,.01);ring(o,.55+R()*.1,[1850,2790,4130],.035,.05);return fin(ech(o,[[.16,.22,900],[.33,.17,520],[.58,.11,320]]),2.4)}],
  obus:[2,()=>{const o=buf(2.9);nz(o,0,.02,1.6,.003,'h',1100);nz(o,0,.6,2.8,.075,'l',4200,240,.03);sn(o,0,1.1,2.6,.22,98,27,.07);nz(o,.02,2.7,1.2,.5,'l',600,75,.25,.8,.015);return fin(ech(o,[[.21,.28,700],[.46,.22,400],[.82,.14,260]]),2.4)}],
@@ -48,8 +51,9 @@ const LPS={
  ruz:()=>loop(6,(o,d)=>{nz(o,0,d,1,99,'l',380,undefined,1,.7,.01,t=>.55+.3*Math.sin(t*P2/6*2)+.15*Math.sin(t*P2/6*5));nz(o,0,d,.25,99,'b',800,undefined,1,3,.01,t=>.4+.6*Math.sin(t*P2/6*3)**2)})};
 return{SR,RCP,LPS,hp}};const{SR,RCP,LPS,hp}=MK(),R=Math.random,E=Math.exp;
 /* çalma: kaç ses üst üste binebilir, en kısa ara, ana ses düzeyi */
-const CFG={tuf:[5,.14,0.42],mgv:[5,.16,0.47],flak:[4,.1,0.55],tank:[7,.05,0.91],obus:[4,.08,1.21],rok:[4,.12,0.57],las:[3,.09,.3],pk:[5,.12,0.35],po:[5,.1,1.33],pb:[3,.12,1.63],yik:[2,.3,0.80],nuk:[1,1,1.93],sek:[2,.18,.2],dus:[2,.35,.3],siren:[1,3,.4],ucak:[1,1,.7],insa:[2,.1,.35],para:[1,.15,.2],tik:[2,.05,.25],ok:[1,.12,.3],tel:[1,.3,.16]};
-let ac=null,out=null,B={},A={},live=0;const V={},last={};
+/* sırasıyla: en çok kaç ses, en kısa ara, düzey, kalabalıkta kaç saniyede sönmeye başlar, aynı birlik en az kaç saniyede bir çalar (kayıt birkaç mermilik seridir) */
+const CFG={tuf:[3,.17,.42,.42,.55],mgv:[3,.2,.47,.7,.85],flak:[2,.22,.55,.5,.6],snp:[2,.2,.6,.5],hav:[2,.18,.5,.25],alv:[2,.3,.2,.6,.75],tank:[4,.09,0.91,.55],obus:[3,.14,1.21,.7],rok:[3,.18,0.57,.75],las:[2,.12,.3,.3],pk:[3,.16,0.32,.3],po:[3,.16,1.33,.7],pb:[2,.3,1.63,1.5],yik:[2,.3,0.80],nuk:[1,1,1.93],sek:[2,.18,.2],dus:[2,.35,.3],siren:[1,3,.4],ucak:[1,1,.7],insa:[2,.1,.35],para:[1,.15,.2],tik:[2,.05,.25],ok:[1,.12,.3],tel:[1,.3,.16]};
+const KUC={tuf:1,mgv:1,flak:1,snp:1,hav:1,alv:1,las:1,sek:1,pk:1},BUY={tank:.3,obus:.35,po:.4,pb:.7,nuk:1.6,yik:.6};let ac=null,out=null,sav=null,kuc=null,duT=0,kon=0,B={},A={},live=0;const V={},last={},bir=new Map;
 const toB=a=>{const b=ac.createBuffer(1,a.length,SR);b.copyToChannel(a,0);return b},RAW={};
 /* sesler sayfa açılınca hesaplanır; önce sık duyulanlar. Worker yasaksa ana iş parçacığında küçük parçalarla */
 const KY=typeof KAY=='undefined'?{}:KAY,DC={};
@@ -62,16 +66,24 @@ function use(q,b){if(!ac)return;if(q[0]=='~'){const s=ac.createBufferSource(),g=
 const got=(q,a)=>{if(!RAW[q]){RAW[q]=a;put(q)}};let slow=0;const byHand=()=>{if(slow)return;slow=1;const go=()=>{const q=J.find(q=>!RAW[q]);if(!q)return;got(q,mk(q));setTimeout(go,40)};setTimeout(go,300)};
 function warm(){try{const u=URL.createObjectURL(new Blob(['const M=('+MK+')();onmessage=e=>{for(const q of e.data){const a=q[0]=="~"?M.LPS[q.slice(1)]():M.RCP[q.slice(0,-1)][1]();postMessage([q,a],[a.buffer])}close()}'],{type:'text/javascript'})),w=new Worker(u);w.onmessage=e=>got(e.data[0],e.data[1]);w.onerror=e=>{e.preventDefault&&e.preventDefault();byHand()};w.postMessage(J);setTimeout(()=>{if(!RAW[J[0]])byHand()},4000)}catch{byHand()}}
 if(typeof window!='undefined')warm();
-function start(c){ac=c;live=0;for(const k in V)delete V[k];B={};A={};const cp=ac.createDynamicsCompressor();cp.threshold.value=-10;cp.knee.value=10;cp.ratio.value=4;cp.attack.value=.004;cp.release.value=.18;out=ac.createGain();out.gain.value=.5;out.connect(cp).connect(ac.destination);
+function start(c){ac=c;live=0;for(const k in V)delete V[k];B={};A={};const cp=ac.createDynamicsCompressor();cp.threshold.value=-10;cp.knee.value=10;cp.ratio.value=4;cp.attack.value=.004;cp.release.value=.18;out=ac.createGain();out.gain.value=.5;out.connect(cp).connect(ac.destination);/* savaş sesleri ayrı kanalda: büyük patlamada küçük silahlar, konuşmada hepsi kısılır */sav=ac.createGain();sav.connect(out);kuc=ac.createGain();kuc.connect(sav);duT=0;kon=0;bir.clear();
  for(const q of J)put(q);for(const k in KY)rec(k)}
 /* uzaklık ve yön: ekranın ortasından ve kameranın yüksekliğinden */
 function hear(x,y){const dx=x-cam.x,dy=y-cam.y,d=Math.hypot(dx,dy,cam.z*.55),v=1/(1+(d/9)**2),p=(dx*Math.cos(cam.yaw)-dy*Math.sin(cam.yaw))/(cam.z*.75+3);return[v,clamp(p,-1,1)*.75,d]}
-function play(k,at,vol=1,rate=1){if(!ac||!B[k])return;const C=CFG[k],n=ac.currentTime;let v=C[2]*vol,pan=0,d=0;if(at){if(!inn(at.x,at.y)||!vis[ix(at.x,at.y)])return;[v,pan,d]=hear(at.x,at.y);v*=C[2]*vol*1.35}if(v<.012)return;if(n-(last[k]||-9)<C[1]||(V[k]||0)>=C[0]||live>=(C[2]>.6||!at?38:28))return;last[k]=n;
- const s=ac.createBufferSource(),g=ac.createGain();s.buffer=B[k][R()*B[k].length|0];s.playbackRate.value=rate*(.94+R()*.12);g.gain.value=v*(.88+R()*.24);let e=s;if(d>7){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=Math.max(500,15000*E(-(d-7)/7));e.connect(f);e=f}e.connect(g);if(at&&ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;g.connect(p).connect(out)}else g.connect(out);
- V[k]=(V[k]||0)+1;live++;s.onended=()=>{if(s.c9)return;s.c9=1;V[k]=Math.max(0,(V[k]||0)-1);live=Math.max(0,live-1);g.disconnect()};s.start(n+Math.min(.22,Math.max(0,d-6)*.012))}
+function play(k,at,vol=1,rate=1){if(!ac||!B[k])return;const C=CFG[k],n=ac.currentTime;let v=C[2]*vol,pan=0,d=0;if(at){if(!inn(at.x,at.y)||!vis[ix(at.x,at.y)])return;[v,pan,d]=hear(at.x,at.y);v*=C[2]*vol*1.35}if(v<.012)return;if(n-(last[k]||-9)<C[1]*(1+live/7))return;let bk=0;/* küçük silahlar toplamda en çok 6 ses: tek tek duyulsun */if(KUC[k]&&(V[k]?.length||0)<C[0]){let m=0;for(const q in KUC)m+=V[q]?.length||0;if(m>=6)return}if(C[4]&&at&&at.id){bk=k+at.id;if(n-(bir.get(bk)??-9)<C[4])return}
+ const L=V[k]||(V[k]=[]);/* yer yoksa daha sessiz ya da bitmek üzere olanın yerini alır, yoksa çalmaz */if(L.length>=C[0]){let z=null,zv=1e9;for(const q of L){const w=q.v*(n-q.t>(C[3]||1)?.4:1);if(w<zv){zv=w;z=q}}if(zv>v)return;kes(z,n)}else if(live>=(C[2]>.6||!at?16:11))return;last[k]=n;if(bk){bir.set(bk,n);if(bir.size>400)bir.clear()}
+ const s=ac.createBufferSource(),g=ac.createGain();s.buffer=B[k][R()*B[k].length|0];s.playbackRate.value=rate*(.94+R()*.12);g.gain.value=v*(.88+R()*.24);let e=s;if(d>7){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=Math.max(500,15000*E(-(d-7)/7));e.connect(f);e=f}e.connect(g);if(at&&ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;g.connect(p).connect(KUC[k]?kuc:sav)}else g.connect(at?KUC[k]?kuc:sav:out);
+ const t0=n+Math.min(.22,Math.max(0,d-6)*.012),q={k,s,g,v,t:n};L.push(q);live++;/* kalabalıkta uzun yankı kuyrukları üst üste yığılmasın */const sn=C[3]&&live>4?live>8?.1:.2:0;if(sn)g.gain.setTargetAtTime(0,t0+C[3],sn);
+ if(BUY[k]&&v>.3&&t0+BUY[k]>duT){duT=t0+BUY[k];kuc.gain.cancelScheduledValues(t0);kuc.gain.setTargetAtTime(.45,t0,.02);kuc.gain.setTargetAtTime(1,duT,.18)}
+ s.onended=()=>bit(q);s.start(t0);if(sn)s.stop(t0+C[3]+sn*4)}
+function bit(q){if(q.c9)return;q.c9=1;const L=V[q.k];if(L){const i=L.indexOf(q);if(i>=0)L.splice(i,1);live=Math.max(0,live-1)}q.g.disconnect()}
+/* yerini yeni sese bırakan ses çıt demeden söner */
+function kes(q,n){const L=V[q.k],i=L.indexOf(q);if(i>=0)L.splice(i,1);live=Math.max(0,live-1);q.c9=1;q.g.gain.cancelScheduledValues(n);q.g.gain.setTargetAtTime(0,n,.025);try{q.s.stop(n+.15)}catch{}q.s.onended=()=>q.g.disconnect()}
+/* komutan konuşurken savaş geriye çekilir */
+function konus(a){if(!ac||!sav||kon==a)return;kon=a;sav.gain.setTargetAtTime(a?.5:1,ac.currentTime,a?.05:.25)}
 /* sürekli sesler: yalnız rüzgâr ve yangın */
 function amb(on){if(!ac)return;const S={ates:0,ruz:on?.5:0};if(on){for(const w of WR)if(w.t<9&&vz(w.x,w.y))S.ates+=hear(w.x,w.y)[0];for(const f of GF)if(vz(f.x,f.y))S.ates+=hear(f.x,f.y)[0]*(1-f.t/f.d)}
  const M={ates:.3,ruz:.05};for(const k in A)A[k].g.gain.setTargetAtTime(M[k]*Math.min(1.5,Math.sqrt(S[k])),ac.currentTime,.18)}
 addEventListener('visibilitychange',()=>{if(ac&&ac.state!='closed')document.hidden?ac.suspend():ac.resume()});addEventListener('pointerdown',()=>{if(ac&&ac.state!='running'&&ac.state!='closed'&&!document.hidden)ac.resume()});
-return{hp,start,stop(){ac=null;A={};B={}},play,amb,RCP,LPS,SR,get n(){return Object.keys(B).length+Object.keys(A).length},get live(){return live}}})();
+return{hp,konus,start,stop(){ac=null;A={};B={}},play,amb,RCP,LPS,SR,get n(){return Object.keys(B).length+Object.keys(A).length},get live(){return live}}})();
 const sfx=SES.play;

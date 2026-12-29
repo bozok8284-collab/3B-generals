@@ -1,0 +1,54 @@
+'use strict';
+/* iş makinesi (paletli kepçe) ve kale surları: modeller ve hareket.
+   Kepçe: b palet, t dönen üst gövde, k1 bom, k2 kol, k3 kova. Her parçanın başlangıcı kendi mafsalıdır. */
+const KEP={x:.13,y:.1,L1:.5,L2:.34,Y:'#e2a312',K:'#3a3d3f',D:'#26282a'};
+PAINT[KEP.Y]=.4;PAINT[KEP.K]=.4;
+function kepModel(p,b,t,track,out){const{Y,K,D}=KEP,ST='#aab0b0',GL='#1d2a30',KP='#17181a';
+ p.h=p.d=K;track(.76,.13,.215,.18);b.box(D,0,.07,0,.4,.07,.34);b.cyl(K,0,.13,0,.15,.055,.14,20);
+ for(const s of[-1,1])b.box(K,0,.085,s*.215,.5,.05,.1);
+ /* üst gövde: motor kapağı, koyu denge ağırlığı, sol önde kabin */
+ t.box(D,-.03,0,0,.56,.035,.4);t.ext(Y,[[-.3,.035],[-.3,.2],[-.27,.225],[-.03,.225],[-.03,.035]],0,.4);
+ t.ext(K,[[-.4,.03],[-.4,.15],[-.37,.21],[-.29,.225],[-.29,.03]],0,.41);t.box(K,-.17,.225,.03,.18,.014,.22);
+ for(let i=0;i<4;i++)t.box(KP,-.235+i*.045,.24,.03,.02,.006,.18);t.cyl(KP,-.24,.225,-.12,.016,.1,.016,10);
+ for(const s of[-1,1]){t.box(D,-.18,.075,s*.2,.17,.1,.012);for(let i=0;i<5;i++)t.box(K,-.245+i*.032,.08,s*.206,.01,.09,.006);t.box(KP,-.15,.18,s*.201,.24,.018,.006)}
+ t.ext(Y,[[-.03,.035],[-.03,.17],[.17,.13],[.2,.035]],.135,.13);t.box(K,.07,.165,.13,.16,.008,.09,0,-.2);
+ t.ext(D,[[-.03,.03],[-.03,.36],[.13,.36],[.2,.2],[.2,.03]],-.125,.148);t.ext(Y,[[-.05,.355],[-.05,.38],[.13,.38],[.155,.355]],-.125,.165);
+ for(const z of[-.203,-.047]){t.ext(GL,[[-.012,.17],[-.012,.34],[.12,.34],[.178,.2],[.178,.17]],z,.01);t.rod(D,.07,.17,z,.07,.34,z,.006)}
+ t.ext(GL,[[.132,.345],[.138,.345],[.206,.2],[.206,.08],[.2,.08],[.2,.2]],-.125,.12);t.box(GL,-.034,.18,-.125,.006,.15,.11);
+ t.box(p.a,.03,.38,-.125,.1,.006,.1);t.bar('#ffce5a',.15,.395,-.17,.013,.02);t.bar('#ffce5a',.15,.395,-.08,.013,.02);t.rod(KP,.19,.3,-.205,.24,.33,-.25,.004);t.box(KP,.235,.29,-.25,.008,.07,.03);
+ for(const s of[-1,1])t.box(K,.15,.035,s*.035-.0,.12,.12,.018);t.cyl('#ff9a2a',-.02,.38,-.17,.014,.025,.012,8);
+ const k=out.kol=[mb(1),mb(1),mb(1)],[a,c,d]=k,{L1,L2}=KEP;
+ a.ext(K,[[-.03,-.03],[-.035,.03],[.1,.135],[.2,.17],[.27,.165],[L1+.02,.03],[L1+.025,-.02],[L1-.02,-.025],[.26,.085],[.2,.09],[.1,.055],[.03,-.035]],0,.062);
+ for(const s of[-1,1]){a.rod(D,.03,-.06,s*.05,.12,.03,s*.05,.017);a.rod(ST,.12,.03,s*.05,.2,.115,s*.05,.009);a.whl(ST,.2,.12,s*.045,.02,.02,10)}
+ a.box(K,.17,.13,0,.05,.05,.04);a.rod(D,.17,.178,0,.35,.15,0,.017);a.rod(ST,.35,.15,0,L1+.005,.085,0,.01);a.whl(ST,L1,0,0,.022,.09,10);a.rod(KP,.06,.12,.036,.24,.175,.036,.006);
+ c.ext(K,[[-.1,.02],[-.085,.06],[.03,.05],[L2+.015,.022],[L2+.015,-.02],[.03,-.035],[-.03,-.03]],0,.05);c.rod(D,-.03,.075,0,.15,.075,0,.015);c.rod(ST,.15,.075,0,L2-.07,.06,0,.008);c.rod(ST,L2-.07,.06,.02,L2+.02,.05,.02,.007);c.rod(ST,L2-.07,.06,-.02,L2+.02,.05,-.02,.007);
+ const B=[[-.01,.035],[.06,.075],[.13,.062],[.175,.01],[.165,-.085]],w=.21;for(let i=0;i<4;i++){const[x,y]=B[i],[X,Z]=B[i+1],l=hyp(X-x,Z-y);d.box(K,(x+X)/2,(y+Z)/2-.009,0,l+.012,.018,w,0,Math.atan2(Z-y,X-x))}
+ for(const s of[-1,1])d.ext(K,[...B,[.09,-.075],[.0,-.02]],s*w/2,.014);for(let i=0;i<5;i++)d.box(ST,.158,-.125,(i-2)*w/4.6,.014,.05,.02,0,-.12);d.box(D,.01,.0,0,.04,.05,.07);d.box('#5b4630',.09,-.03,0,.1,.055,w-.04);
+ out.ty=.185;out.s=1.12}
+/* duruş: [bom, kol, kova, dönüş]. Açılar yataydan, üst gövdeye göre */
+const KDUR=[.62,-1.42,-1.55,0],KYOL=[.78,-1.75,-2.3,0],KAZ=[[.42,-.75,-.55,0],[.12,-.95,-.75,0],[.1,-1.35,-1.7,0],[.5,-1.4,-2.35,0],[.85,-1.1,-2.3,.55],[.88,-.8,-2.1,1.15],[.86,-.7,-.75,1.25],[.8,-.75,-.6,.6]];
+const kazi=t=>{const n=KAZ.length,u=(t%1+1)%1*n,i=u|0,f=u-i,k=f*f*(3-2*f),a=KAZ[i],b=KAZ[(i+1)%n];return a.map((v,j)=>v+(b[j]-v)*k)};
+/* mafsal yerleri, üst gövdenin kendi düzleminde */
+const kolYer=q=>{const{x,y,L1,L2}=KEP,X=x+Math.cos(q[0])*L1,Y=y+Math.sin(q[0])*L1;return[[x,y,q[0]],[X,Y,q[1]],[X+Math.cos(q[1])*L2,Y+Math.sin(q[1])*L2,q[2]]]};
+
+/* çelik kale surları. Parçalar: sur (iki kare arası, boy 1), burç, kapı. Yükseklik tankın biraz üstünde */
+const CEL=['#aab3b8','#9fa9ae','#b3bbbf'],CK='#6f787e',CS_='#c6cccf',SURH=.56;for(const c of CEL)MTL[c]=[.36,.5];MTL[CK]=[.45,.45];MTL[CS_]=[.28,.65];
+const percin=(o,x,y,z,s,r=.011)=>LD||o.add(new THREE.SphereGeometry(r,6,4),CS_,x,y,z+s*.002);
+function surModel(){const o=mb(),q=rng(7),cl=()=>CEL[q()*3|0],W=.17,H=SURH;o.box(CK,0,-.12,0,1.01,H+.1,W);
+ for(const s of[-1,1]){const z=s*W/2;
+  /* eğimli etek, iki sıra zırh levhası, dikey kirişler */
+  o.box(CK,0,-.1,s*(W/2+.03),1.01,.17,.05,0,0,-s*.3);
+  for(let i=0;i<2;i++){const x=-.25+i*.5;o.box(cl(),x,.075,z+s*.012,.42,.25,.035);o.box(cl(),x,.34,z+s*.012,.42,.2,.035);for(const a of[-.18,.18]){for(const y of[.1,.2,.3])percin(o,x+a,y,z+s*.03,s);for(const y of[.365,.51])percin(o,x+a,y,z+s*.03,s)}}
+  for(const x of[-.5,0,.5])o.box(CK,x,-.06,z+s*.022,.055,H+.06,.055);o.box(CS_,0,H-.035,z+s*.02,1.01,.035,.05)}
+ o.box(CK,0,H-.01,0,1.01,.025,W+.07);
+ for(let i=0;i<4;i++){const x=-.375+i*.25;for(const s of[-1,1])o.tap(cl(),x,H+.01,s*(W/2+.005),.165,.12,.04,.82,.8)}return o.geo()}
+function burcModel(){const o=mb(),q=rng(3),cl=()=>CEL[q()*3|0],R=.25,H=.72,n=8;o.cyl(CK,0,-.12,0,R,H+.12,R-.03,n);o.cyl(CK,0,-.12,0,R+.06,.18,R+.02,n);
+ for(let i=0;i<n;i++){const a=(i+.5)/n*TAU,x=Math.cos(a),z=Math.sin(a),w=R*.83;for(let j=0;j<2;j++)o.box(cl(),x*(R*.93),.08+j*.3,z*(R*.93),.03,.27,w*.84,-a);const b=i/n*TAU;o.box(CS_,Math.cos(b)*(R-.005),0,Math.sin(b)*(R-.005),.035,H,.035,-b)}
+ for(let i=0;i<4;i++){const a=(i*2+.5)/n*TAU;o.box('#15181a',Math.cos(a)*(R*.98),.5,Math.sin(a)*(R*.98),.03,.05,.12,-a)}
+ o.cyl(CK,0,H,0,R+.02,.05,R+.07,n);o.cyl('#5b6368',0,H+.05,0,R+.05,.012,R+.05,n);for(let i=0;i<n;i++){const a=(i+.5)/n*TAU;o.box(cl(),Math.cos(a)*(R+.035),H+.05,Math.sin(a)*(R+.035),.035,.12,.135,-a)}
+ o.cyl(CK,0,H+.05,0,.035,.13,.03,8);o.box(CK,0,H+.18,0,.09,.06,.07);o.box('#ffce5a',.048,H+.19,0,.012,.04,.05);return o.geo()}
+/* kapı: iki çelik ayak, üstte kiriş; kanat ayrı parça, birlik gelince yukarı kalkar */
+function kapiModel(){const o=mb(),q=rng(5),cl=()=>CEL[q()*3|0];for(const s of[-1,1]){o.box(CK,s*.44,-.12,0,.17,.96,.32);for(const z of[-1,1]){o.box(cl(),s*.44,.09,z*.165,.13,.33,.03);o.box(cl(),s*.44,.45,z*.165,.13,.3,.03);for(const y of[.12,.38,.48,.72])for(const x of[-.045,.045])percin(o,s*.44+x,y,z*.182,z,.009)}o.box(CK,s*.44,-.1,0,.23,.16,.4);o.box(CS_,s*.44,.84,0,.21,.035,.37);for(const z of[-.13,.13])o.box(cl(),s*.44,.875,z,.17,.08,.05);
+  for(let i=0;i<5;i++)for(const z of[-1,1])o.box(i%2?'#1d1e1f':'#e2a312',s*.345,.1+i*.09,z*.12,.012,.088,.06);o.box('#ffce5a',s*.44,.955,0,.05,.04,.05)}
+ o.box(CK,0,.66,0,.72,.16,.24);for(const z of[-1,1]){o.box(cl(),0,.68,z*.125,.68,.12,.02);for(let i=0;i<6;i++)percin(o,-.3+i*.12,.74,z*.137,z,.009)}return o.geo()}
+function kanatModel(){const o=mb();o.box(CK,0,-.04,0,.7,.66,.045);for(let j=0;j<4;j++)for(const z of[-1,1])o.box(CEL[j%3],0,-.02+j*.16,z*.028,.66,.14,.02);for(const x of[-.3,.3])for(const z of[-1,1])o.box(CS_,x,-.04,z*.036,.03,.66,.014);return o.geo()}

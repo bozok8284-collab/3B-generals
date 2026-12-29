@@ -49,6 +49,11 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.35
+- Farklı yerdeki arkadaşınla internetten oyna: 6 haneli oda kodu, e-postayla oturum
+- Bağlantı kopunca oyun kendiliğinden yeniden bağlanır
+- Aynı Wi-Fi'da oturum gerekmez
+
 ## 1.34
 - Birliğe çift tıklayınca (telefonda çift dokununca) aynı türün hepsi, tim üyesinde bütün tim seçilir
 - Uzaktan ateş eden düşman aracı artık görünür: birliğini vuran araç sisin içinde de olsa birkaç saniye aydınlanır

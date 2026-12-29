@@ -1,7 +1,7 @@
 /* Son Karargâh: arkadaşınla oyna. Savaşı kuran cihaz (ev sahibi) yürütür; misafir aynı savaşı kendi gözünden oynar:
    kendisi 0 numaradır, birlikleri akıcı yürüsün diye benzetimi de çalıştırır, ama can, para, ölüm, üretim ve yerler ev sahibinden gelir. */
 /* oda sunucusunun adresi (sunucu/): boşsa yalnız aynı ağda oynanır */
-const SUNUCU='';
+const SUNUCU='https://3b-generals.bozok8284.workers.dev';
 const AGB=(()=>{
 const NAT=()=>window.agN?(o,v)=>agN(o,v||''):window.AGN?(o,v)=>AGN.ag(o,v||''):null,yer=(o,v)=>{const f=NAT();if(f)f(o,v)},/* kan: konuşulan yol, 'yer' aynı ağ ya da 'net' oda sunucusu */nat=(o,v)=>{if(o=='yaz'||o=='kes')return kan=='net'?net(o,v):yer(o,v);if(o=='kapat')net(o);yer(o,v)},CIH=()=>window.AGN?'Telefon':'Bilgisayar';
 const yaz_=m=>nat('yaz',JSON.stringify(m)),sw=o=>o===0?1:o===1?0:o,say=(v,a=-1e6,b=1e6)=>typeof v=='number'&&isFinite(v)?clamp(v,a,b):0;

@@ -49,6 +49,13 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.18
+
+- Bilgisayarda sahne 2 kata kadar büyük çizilip küçültülür (`keskin`, `ssK`): savaş başında denenir, 90 karenin altına düşürmeyen en keskin ayar kalır.
+- Bilgisayarda ayrıntılı modeller daha uzaktan görünür; gölge ve zemin daha keskin.
+- Lastik ve palet izleri yumuşak.
+- Surlar kayaya, ağaca, binaya ve harita kenarındaki tel örgüye boşluksuz bitişir; en dış kareye de kurulur (`surUzat`).
+
 ## 1.17
 
 - Araçlar gerçekçi sürülür (`surus`): gövde yönünde gider, dönerken yavaşlar, hızlanır, frenler; paletli yerinde döner, kısa yolu geri geri alır.

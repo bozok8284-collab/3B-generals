@@ -276,7 +276,7 @@ const jobOf=(u,id)=>{const j=I.get(id);return j&&!j.dead&&j.o==u.o&&(j.pr<1||j.h
 function dozer(u,dt){if(u.job&&!u.ord){const j=I.get(u.job);if(j&&isS(j.k)&&G.t-(u.wk||0)>.5){u.jt=(u.jt||0)+dt;if(u.jt>14){u.jt=0;if(u.jl&&u.jl.length)u.jl.push(u.job);u.job=0}}else u.jt=0}if(u.ord){const o=u.ord;if(hyp(o.x-u.x,o.y-u.y)<.35)u.ord=null;else{go(u,o.x,o.y,dt,o);u.st+=dt;if(u.st>N){u.st=0;u.ord=null}}return}u.st=0;let j=jobOf(u,u.job);
  if(!j){u.job=0;while(!j&&u.jl&&u.jl.length){j=jobOf(u,u.jl.shift());if(j)u.job=j.id}}
  if(!j){if(u.yl)cekil(u,dt);if(!u.hold&&u.sc<=0){u.sc=.6;let bd=1e9;for(const e of G.e)if(e.o==u.o&&isB(e)&&e.pr<1&&!taken(u,e.id)){const d=dist(u,e);if(d<bd){bd=d;u.job=e.id}}}return}
- const s=B[j.k].s/2;if(dist(u,j)>.85){go(u,clamp(u.x,j.x-s,j.x+s),clamp(u.y,j.y-s,j.y+s),dt,j);return}u.a=turn(u.a,Math.atan2(j.y-u.y,j.x-u.x),dt*4);u.wk=G.t;
+ /* kayanın ya da surun arkasında kalan parçayı uzanıp yapar */if(isS(j.k)&&(u.jt||0)>4)u.uz=j.id;const s=B[j.k].s/2;if(dist(u,j)>(u.uz==j.id?3.2:.85)){go(u,clamp(u.x,j.x-s,j.x+s),clamp(u.y,j.y-s,j.y+s),dt,j);return}u.a=turn(u.a,Math.atan2(j.y-u.y,j.x-u.x),dt*4);u.wk=G.t;
  if(j.pr<1){const q=dt/B[j.k].t;j.pr+=q;j.hp=Math.min(maxhp(j),j.hp+maxhp(j)*.9*q);if(j.pr>=1)finishB(j)}else j.hp=Math.min(maxhp(j),j.hp+60*dt)}
 /* savaş uçağı: pistten kalkar, iki füze atar, döner, yeniden yüklenir */
 const JZ=7,JALT=3.1,slot=(b,i)=>[b.x+(-.35+(i%2)*1.3)*YK,b.y+(-.55+(i>>1)*1.25)*YK];
@@ -328,7 +328,7 @@ function step(dt){if(G.over)return;fB=45000;G.t+=dt;if(G.bol?.day&&G.t>=G.bol.da
 /* ---------- kurma, üretim, güç ---------- */
 /* sur yalnız boş kareye kurulur; kapı kendi surunun yerine de geçer */
 const SURMAX=300,surN=o=>G.e.reduce((n,e)=>n+(e.o==o&&isS(e.k)),0),surAt=(o,x,y)=>G.e.find(e=>e.o==o&&e.k=='sur'&&(e.x|0)==x&&(e.y|0)==y);
-function surOk(o,x,y){return x>0&&y>0&&x<N-1&&y<N-1&&!blk[ix(x,y)]&&(o||G.ai[0]||!!G.ex[ix(x,y)])}
+function surOk(o,x,y){return inn(x,y)&&!blk[ix(x,y)]&&(o||G.ai[0]||!!G.ex[ix(x,y)])}
 /* m: {sk 'cizgi'|'kale', a:[x,y], b:[x,y]} -> [[x,y,tür]] */
 function surHuc(m){const P=m.a.map(Math.floor),Q=m.b.map(Math.floor),L=[];if(m.sk=='kale'){const x0=Math.min(P[0],Q[0]),x1=Math.max(P[0],Q[0]),y0=Math.min(P[1],Q[1]),y1=Math.max(P[1],Q[1]),cx=(x0+x1)>>1,cy=(y0+y1)>>1,X=x1-x0>4,Y=y1-y0>4;for(let x=x0;x<=x1;x++)L.push([x,y0,X&&x==cx?'kap':'sur']);for(let y=y0+1;y<=y1;y++)L.push([x1,y,Y&&y==cy&&y<y1?'kap':'sur']);if(y1>y0)for(let x=x1-1;x>=x0;x--)L.push([x,y1,X&&x==cx?'kap':'sur']);if(x1>x0)for(let y=y1-1;y>y0;y--)L.push([x0,y,Y&&y==cy?'kap':'sur']);return L}
  const n=Math.max(Math.abs(Q[0]-P[0]),Math.abs(Q[1]-P[1]));for(let i=0;i<=n;i++)L.push([Math.round(P[0]+(Q[0]-P[0])*(n?i/n:0)),Math.round(P[1]+(Q[1]-P[1])*(n?i/n:0)),'sur']);return L}

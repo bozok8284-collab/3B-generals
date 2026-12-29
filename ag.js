@@ -1,10 +1,36 @@
 /* Son Karargâh: arkadaşınla oyna. Savaşı kuran cihaz (ev sahibi) yürütür; misafir aynı savaşı kendi gözünden oynar:
    kendisi 0 numaradır, birlikleri akıcı yürüsün diye benzetimi de çalıştırır, ama can, para, ölüm, üretim ve yerler ev sahibinden gelir. */
+/* oda sunucusunun adresi (sunucu/): boşsa yalnız aynı ağda oynanır */
+const SUNUCU='';
 const AGB=(()=>{
-const NAT=()=>window.agN?(o,v)=>agN(o,v||''):window.AGN?(o,v)=>AGN.ag(o,v||''):null,nat=(o,v)=>{const f=NAT();if(f)f(o,v)},CIH=()=>window.AGN?'Telefon':'Bilgisayar';
+const NAT=()=>window.agN?(o,v)=>agN(o,v||''):window.AGN?(o,v)=>AGN.ag(o,v||''):null,yer=(o,v)=>{const f=NAT();if(f)f(o,v)},/* kan: konuşulan yol, 'yer' aynı ağ ya da 'net' oda sunucusu */nat=(o,v)=>{if(o=='yaz'||o=='kes')return kan=='net'?net(o,v):yer(o,v);if(o=='kapat')net(o);yer(o,v)},CIH=()=>window.AGN?'Telefon':'Bilgisayar';
 const yaz_=m=>nat('yaz',JSON.stringify(m)),sw=o=>o===0?1:o===1?0:o,say=(v,a=-1e6,b=1e6)=>typeof v=='number'&&isFinite(v)?clamp(v,a,b):0;
 /* lob: savaş kurma ekranı açık; bag: karşı taraf hazır; rol: 'ev' ya da 'mis' */
 let lob=0,rol='',bag=false,adr='',ark='',yed=null,bul=[],durum='',ekrn='',araT=0,sonG=0;
+/* ---------- internet: e-postayla oturum ---------- */
+let OT=null;try{OT=JSON.parse(localStorage.getItem('ko9-ot'))}catch{}
+const otYaz=o=>{OT=o;try{o?localStorage.setItem('ko9-ot',JSON.stringify(o)):localStorage.removeItem('ko9-ot')}catch{}},
+ sor=async(y,q)=>{const c=new AbortController(),z=setTimeout(()=>c.abort(),15e3);try{return await(await fetch(SUN().replace(/\/+$/,'')+y,{method:'POST',body:JSON.stringify(q),signal:c.signal})).json()}catch{return{hata:'İnternete ulaşılamadı, bağlantını kontrol et'}}finally{clearTimeout(z)}};
+/* son: oturum açılınca gidilecek ekran, yan: aynı ağda oturumsuz devam */
+function oturum(son,uy,yan){ekrn='oturum';let e='',ist=0;const git=async(y,q,f)=>{if(ist)return;ist=1;const no=++otN;hata('Bekle');const c=await sor(y,q);ist=0;if(no!=otN||ekrn!='oturum')return;c.hata?hata(c.hata):f(c)},
+ bir=()=>{kutu_('Oturum aç',`<p>İnternetten oynamak için e-postanı yaz, sana 6 haneli giriş kodu gelsin.</p><label for="ote">E-posta</label><div class="iki"><input id="ote" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120"><button id="ot1">Kod gönder</button></div>${yan?'<button id="ot2">Aynı Wi-Fi\'dayız, oturumsuz devam et</button>':''}<button id="ag0">Geri</button>`);$('ote').value=e;bas('ot1',()=>{e=$('ote').value.trim();git('/giris',{e},iki)});bas('ot2',()=>{otN++;yan()});bas('ag0',()=>{otN++;ekran()})},
+ iki=()=>{kutu_('Kodu yaz',`<p>${esc(e)} adresine kod gönderdim. Birkaç dakikada gelmezse istenmeyen posta klasörüne bak.</p><label for="otk">6 haneli kod</label><div class="iki"><input id="otk" inputmode="numeric" autocomplete="one-time-code" maxlength="7"><button id="ot1">Oturum aç</button></div><button id="ag0">Geri</button>`);bas('ot1',()=>git('/dogrula',{e,k:$('otk').value.replace(/\s/g,'')},c=>{otYaz({e,t:c.t});son()}));bas('ag0',()=>{otN++;bir()})};
+ bir();if(uy)hata(uy)}
+let otN=0;
+/* ---------- internet: oda kodu ---------- */
+let kan='',W=null,nQ=0,kod='',nR='',nT='',nD=0,nZ=0;const SUN=()=>window.__sunucu||SUNUCU;
+function net(o,v){if(o=='yaz'){if(W&&W.readyState==1)W.send(v)}else if(o=='kes'){if(nR=='ev'){if(W&&W.readyState==1)W.send('!kes')}else netKapa()}else netKapa()}
+function netKapa(){clearTimeout(nZ);nD=0;nR='';kod='';const w=W;W=null;if(w)try{w.close()}catch{}}
+/* bağlantı kopunca 40 saniye boyunca kendiliğinden yeniden dener */
+/* aynı odaya dönen aynı anahtarı kullanır, eski bağlantısı düşmemiş olsa da yerine geçer */
+let nS={};function netAc(r,k){netKapa();if(!OT)return;nR=r;kod=k;nT=nS[r+k]||(nS[r+k]=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>(b%36).toString(36)).join(''));netBag()}
+/* sessizce ölen bağlantıyı tazele */
+function netTaze(){const w=W;if(!w)return;w.onmessage=w.onclose=null;try{w.close()}catch{}nD=nD||performance.now();netBag()}
+function netBag(){const r=nR;let w;try{w=new WebSocket(SUN().replace(/^http/,'ws').replace(/\/+$/,'')+'/oda?k='+kod+'&r='+r+'&t='+nT,['sk',OT.t])}catch{return netYok()}W=w;let red=0;const bek=setTimeout(()=>{if(w.readyState==0)w.close()},9000);
+ w.onmessage=e=>{if(W!=w)return;const m=e.data;if(m[0]!='!')return gel('net','mesaj',m);nD=0;if(m=='!hazir'){if(lob)savas()}else if(m=='!bagli')gel('net','bagli','');else if(m=='!koptu')gel('net','koptu','');else{red=1;if(m=='!oturum'){otYaz(null);netKapa();if(r=='mis'){rol='';kan='';return oturum(katil,'Oturumun kapanmış, yeniden aç')}if(lob)savas();return}if(m=='!dolu'&&r=='ev')return netAc('ev',yeniKod());netKapa();gel('net',m=='!atildi'?'koptu':'hata',m=='!dolu'?'Bu odada başka bir oyuncu var':'Bu kodla açık oda yok, kodu kontrol et')}};
+ w.onclose=()=>{clearTimeout(bek);if(W!=w||red)return;if(!nD)nD=performance.now();if(performance.now()-nD>4e4)return netYok();nZ=setTimeout(netBag,1500)}}
+function netYok(){const r=nR,b=kan=='net'&&bag;netKapa();if(r=='mis')gel('net',b||oyunda()?'koptu':'hata','İnternetten bağlanılamadı');else{if(b)gel('net','koptu','');if(lob)savas()}}
+const yeniKod=()=>String(1e5+crypto.getRandomValues(new Uint32Array(1))[0]%9e5);
 /* ---------- ortak ---------- */
 /* eşitlenen alanlar; dizi ve nesne olanlar yazı olarak karşılaştırılır */
 const AL_=['k','o','hp','ord','tg','kl','car','dl','pi','am','ld','hb','sl','gd','tn','yc','job','jl','hold','gn','pr','q','qp','rx','ry','rep','g','cs'],NS=new Set(['ord','gd','yc','jl','q','g']),y2=v=>Math.round(v*100)/100;
@@ -43,9 +69,9 @@ const oyunda=()=>live&&G&&!!G.mp;
 /* ---------- misafir ---------- */
 const gec_=e=>e&&typeof e=='object'&&typeof e.id=='number'&&(B[e.k]||e.k=='oil'||UD[G.p[sw(e.o)]?.f]?.[e.k])&&(e.o==NU||G.p[e.o]);
 function ekle(e){e.o=sw(e.o);if(e.cs!=null)e.cs=sw(e.cs);for(const f of['x','y','hp'])e[f]=say(e[f]);G.e.push(e);I.set(e.id,e);return e}
-function girdi(m){const q=m.G;if(!q||!Array.isArray(q.p)||!Array.isArray(q.e)||!HARI[q.th]||!(q.n>=48&&q.n<=400)||q.map.length!=q.n*q.n||!/^[0-9a-u]+$/.test(q.map)||q.p.some(p=>!F[p.f]||!/^#[0-9a-f]{3,8}$/i.test(p.c)))return hata('Savaş açılamadı');
+function girdi(m){const q=m.G;if(!q||!Array.isArray(q.p)||!Array.isArray(q.e)||!HARI[q.th]||!(q.n>=48&&q.n<=400)||q.map.length!=q.n*q.n||!/^[0-9a-u]+$/.test(q.map)||q.p.some(p=>!F[p.f]||!/^#[0-9a-f]{3,8}$/i.test(p.c)))return hata('Savaş açılamadı');const oyunda_=!!MIS&&live&&G.mp&&G.seed==q.seed&&!G.over;
  [q.p[0],q.p[1]]=[q.p[1],q.p[0]];for(const p of q.p)delete p.lv;const L=q.e;setN(q.n);vis.fill(0);G={...q,id:1,e:[],sh:[],strikes:[],ai:[],over:0,mp:1,ex:new Uint8Array(q.n*q.n)};MIS=1;I.clear();for(const e of L)if(gec_(e))ekle(e);
- fx=[];sel=[];mode=null;boxM=false;star=false;paused=false;kapa();init();$('home').click();cam.z=vw&&vw<vh?17:14.4;live=true;ekrn='';sonG=performance.now();$('veil').hidden=true;$('box').className='';if(!ac&&!mute)sndClick();MUS.play(G.p[0].f);panel(1);tell('Üssünü kur komutan')}
+ const ayni=live&&oyunda_;fx=[];sel=[];mode=null;boxM=false;star=false;paused=false;kapa();init();if(!ayni){$('home').click();cam.z=vw&&vw<vh?17:14.4}live=true;ekrn='';sonG=performance.now();$('veil').hidden=true;$('box').className='';if(!ac&&!mute)sndClick();MUS.play(G.p[0].f);panel(1);if(!ayni)tell('Üssünü kur komutan')}
 /* bir alanı uygula; kendi benzetimimiz zaten aynı yerdeyse dokunma */
 function uyg(e,i,v){const f=AL_[i];if(!f)return 0;if(f=='o'||f=='cs')v=sw(v);
  if(f=='pr'){const o=e.pr;if(v>=1){if(o<1){finishB(e);if(!e.o&&e.k=='sup')tell('Süper silah kuruldu')}e.pr=1}else if(v!=null&&(o>=1||Math.abs(v-o)>.05))e.pr=v;return e.k=='kap'}
@@ -70,37 +96,39 @@ function degis(m){sonG=performance.now();let rb=0;const dt=m.t-G.t;G.t=Math.abs(
 /* ---------- iletiler ---------- */
 const uyari=t=>{if(ekrn)hata(t);else if(lob)uyar(t);else tell(t,1)};
 function mesaj(s){let m;try{m=JSON.parse(s)}catch{return}if(!m||typeof m!='object')return;
- if(rol=='ev'){sus=performance.now();if(m.c=='katil'){if(m.v!==SURUM){yaz_({c:'red',t:'İki cihazda da aynı sürüm olmalı. Kuran cihazda '+SURUM+' var'});setTimeout(()=>nat('kes'),400);return}bag=true;ark=m.ad=='Telefon'?'Telefon':'Bilgisayar';if(oyunda()&&!G.over){tam();bota(false);return}ulke(m.f);sfx('ok');if(lob)savas();return}
+ if(rol=='ev'){sus=performance.now();if(m.c=='katil'){if(m.v!==SURUM){yaz_({c:'red',t:'İki cihazda da aynı sürüm olmalı. Kuran cihazda '+SURUM+' var'});setTimeout(()=>{nat('kes');if(!bag)kan=''},400);return}bag=true;ark=m.ad=='Telefon'?'Telefon':'Bilgisayar';if(oyunda()&&!G.over){tam();bota(false);return}ulke(m.f);sfx('ok');if(lob)savas();return}
   if(!bag)return;if(m.c=='f'){ulke(m.f);if(lob)savas()}else if(m.c=='a'){ack=Math.max(ack,say(m.n));bota(false)}else if(m.c=='k'&&oyunda())yap(m);return}
- if(rol!='mis')return;if(m.c=='red'){nat('kapat');rol='';bag=false;ekran();return hata(String(m.t).slice(0,90))}if(m.c=='lob'){lbl=m;if(ekrn=='bagli')bagliEkr();return}if(m.c=='basla')return girdi(m);if(!MIS)return;
+ if(rol!='mis')return;if(m.c=='bitti'){netKapa();return gel(kan,'koptu','')}if(m.c=='red'){nat('kapat');kan='';rol='';bag=false;ekran();return hata(String(m.t).slice(0,90))}if(m.c=='lob'){lbl=m;if(ekrn=='bagli')bagliEkr();return}if(m.c=='basla')return girdi(m);if(!MIS)return;
  if(m.c=='d'){if(!G.over)degis(m)}else if(m.c=='mes'){tell(String(m.t).slice(0,90));if(m.s=='para')sfx('para')}else if(m.c=='son'){G.over=m.w==1?1:2;finish()}}
 const ulke=f=>{if(OYN.includes(f)&&kad[1].ins)kad[1].f=f};let lbl=null;
-window.agGel=(t,v)=>{if(t=='mesaj')return mesaj(v);
+window.agGel=(t,v)=>gel('yer',t,v);
+function gel(y,t,v){if(t=='mesaj')return y==kan?mesaj(v):0;
+ if(rol=='ev'){if(t=='bagli'){if(kan&&kan!=y){const f=y=='net'?net:yer;return f('kes')}kan=y}else if(t=='koptu'){if(kan!=y)return;kan=''}else if(t=='hata'&&y=='yer'&&SUN()){adr='-';if(lob)savas();return}}else if(rol=='mis'&&y!=kan&&t!='bulundu'&&t!='arandi')return;
  if(t=='hazir'){adr=v.split(',').filter(a=>/^[\d.]+$/.test(a)).slice(0,2).join(' ya da ')||'bulunamadı, Wi-Fi açık mı?';if(lob)savas()}
  else if(t=='bulundu'){const[h,a]=v.split('|');if(/^[\d.]+$/.test(h)&&!bul.some(q=>q[0]==h)&&ekrn=='ara'){bul.push([h,a=='Telefon'?a:'Bilgisayar']);araEkr()}}
- else if(t=='arandi'){if(ekrn=='ara'){clearTimeout(araT);araT=setTimeout(()=>ekrn=='ara'&&nat('ara'),1500)}}
+ else if(t=='arandi'){if(ekrn=='ara'){clearTimeout(araT);araT=setTimeout(()=>ekrn=='ara'&&yer('ara'),1500)}}
  else if(t=='bagli'){if(rol=='mis'){bag=true;sonG=performance.now();yaz_({c:'katil',v:SURUM,ad:CIH(),f:pf});if(!oyunda()){lbl=null;bagliEkr()}}}
- else if(t=='koptu'){const o=bag;bag=false;if(rol=='ev'){if(!o)return;if(oyunda())bota(true);else if(lob){kad[1].f='rast';savas();uyar('Arkadaşın ayrıldı')}}
-  else if(rol=='mis'){const y=live&&MIS;rol='';if(y&&!G.over){birak();ekran();hata('Bağlantı koptu. Savaş sürüyorsa yeniden katılabilirsin')}else if(!y){ekran();hata('Arkadaşın savaşı kapattı')}}}
- else if(t=='hata'){if(lob){ayril();ekran()}else if(ekrn){rol='';katil()}uyari(v)}};
+ else if(t=='koptu'){/* internette misafir hemen vazgeçmez: karşı taraf geri gelebilir */if(y=='net'&&rol=='mis'&&W&&oyunda())return;const o=bag;bag=false;if(rol=='ev'){if(!o)return;if(oyunda())bota(true);else if(lob){kad[1].f='rast';savas();uyar('Arkadaşın ayrıldı')}}
+  else if(rol=='mis'){const y=live&&MIS;rol='';kan='';if(y&&!G.over){birak();ekran();hata('Bağlantı koptu. Savaş sürüyorsa yeniden katılabilirsin')}else if(!y){ekran();hata('Arkadaşın savaşı kapattı')}}}
+ else if(t=='hata'){if(lob){ayril();ekran()}else if(ekrn){rol='';katil()}uyari(v)}}
 /* ---------- ekranlar ---------- */
 const kutu_=(h,b)=>{ekr=()=>{};$('veil').hidden=false;$('box').className='cok';$('box').innerHTML=`<h2>${h}</h2>${b}<p class="uy" hidden></p>`},hata=t=>{const p=$('box').querySelector('.uy');if(p){p.textContent=t;p.hidden=false}else tell(t,1)},bas=(id,f)=>{const b=$(id);if(b)b.onclick=()=>{sfx('tik');f()}};
 function birak(){live=false;MIS=0;G.mp=0;sel=[];mode=null}
 function ekran(){ekrn='ana';if(!NAT()){kutu_('Arkadaşınla oyna','<p>Bu özellik telefon uygulamasında ve bilgisayar oyununda var, tarayıcıda çalışmaz.</p><button class="big" id="ag0">Geri</button>');return bas('ag0',cik)}
- kutu_('Arkadaşınla oyna',`<p>İki cihaz aynı Wi-Fi ağında olmalı. Birinde savaşı kur, öbüründe katıl. Bilgisayar varsa savaşı onda kurmak daha akıcı olur.</p><button class="big" id="ag1">Savaş kur</button><button class="big" id="ag2">Savaşa katıl</button><button id="ag0">Geri</button>`);bas('ag1',kur);bas('ag2',katil);bas('ag0',cik)}
+ kutu_('Arkadaşınla oyna',`<p>${SUN()?'Biriniz savaşı kurar, öbürü katılır. Aynı Wi-Fi\'da kendiliğinden bulunur, farklı yerdeyseniz oda kodu yeter.':'İki cihaz aynı Wi-Fi ağında olmalı. Birinde savaşı kur, öbüründe katıl.'} Bilgisayar varsa savaşı onda kurmak daha akıcı olur.</p><button class="big" id="ag1">Savaş kur</button><button class="big" id="ag2">Savaşa katıl</button>${SUN()&&OT?`<button id="ag4">Oturumu kapat (${esc(OT.e)})</button>`:''}<button id="ag0">Geri</button>`);bas('ag4',()=>{otYaz(null);ekran()});bas('ag1',()=>SUN()&&!OT?oturum(kur,'',kur):kur());bas('ag2',katil);bas('ag0',cik)}
 const cik=()=>{ekrn='';menu()};
-function kur(){ekrn='';rol='ev';bag=false;adr='';yed=JSON.stringify(kad);kad=kad.map((q,i)=>!i?{...q,m:1,p:-1}:i==1?{z:1,f:'rast',c:-1,m:2,p:-1,ins:1}:{...q,z:-1,p:-1,m:3});akt=0;lob=1;nat('kur',CIH());savas()}
+function kur(){ekrn='';rol='ev';bag=false;adr='';yed=JSON.stringify(kad);kad=kad.map((q,i)=>!i?{...q,m:1,p:-1}:i==1?{z:1,f:'rast',c:-1,m:2,p:-1,ins:1}:{...q,z:-1,p:-1,m:3});akt=0;lob=1;kan='';yer('kur',CIH());if(SUN())netAc('ev',yeniKod());savas()}
 function kapa(){lob=0;if(yed){kad=JSON.parse(yed);yed=null}}
-function ayril(){if(oyunda())birak();kapa();nat('kapat');rol='';bag=false;ekrn='';ekran()}
-function katil(){ekrn='ara';rol='';bag=false;bul=[];araEkr();nat('ara')}
-function araEkr(){const e=$('agi'),v=e?e.value:'',o=document.activeElement==e;kutu_('Savaşa katıl',`<p>${bul.length?'Katılacağın cihaza dokun':'Savaş aranıyor. Öbür cihazda Savaş kur düğmesine basın'}</p>${bul.map((q,i)=>`<button class="big" data-ag="${i}">${q[1]} (${q[0]})</button>`).join('')}<label for="agi">Listede çıkmıyorsa adresini yaz</label><div class="iki"><input id="agi" inputmode="decimal" autocomplete="off" placeholder="192.168.1.20" maxlength="15"><button id="ag3">Bağlan</button></div><button id="ag0">Geri</button>`);
+function ayril(){if(rol=='ev'&&bag&&kan=='net')yaz_({c:'bitti'});if(oyunda())birak();kapa();nat('kapat');kan='';rol='';bag=false;ekrn='';ekran()}
+function katil(){ekrn='ara';rol='';bag=false;bul=[];araEkr();yer('ara')}
+function araEkr(){const e=$('agi'),v=e?e.value:'',o=document.activeElement==e;kutu_('Savaşa katıl',`<p>${bul.length?'Katılacağın cihaza dokun':SUN()?'Aynı Wi-Fi\'daki savaş burada kendiliğinden çıkar':'Savaş aranıyor. Öbür cihazda Savaş kur düğmesine basın'}</p>${bul.map((q,i)=>`<button class="big" data-ag="${i}">${q[1]} (${q[0]})</button>`).join('')}<label for="agi">${SUN()?'Farklı yerdeyseniz 6 haneli oda kodunu yaz':'Listede çıkmıyorsa adresini yaz'}</label><div class="iki"><input id="agi" inputmode="decimal" autocomplete="off" placeholder="${SUN()?'Oda kodu':'192.168.1.20'}" maxlength="15"><button id="ag3">Bağlan</button></div><button id="ag0">Geri</button>`);
  const i=$('agi');i.value=v;if(o)i.focus();for(const b of $('box').querySelectorAll('[data-ag]'))b.onclick=()=>gir(bul[+b.dataset.ag][0]);bas('ag3',()=>gir($('agi').value.replace(/,/g,'.')));bas('ag0',()=>{nat('kapat');ekran()})}
-function gir(a){clearTimeout(araT);sfx('tik');rol='mis';ekrn='gir';kutu_('Bağlanıyor',`<p>${esc(a)} adresine bağlanılıyor</p><button id="ag0">Vazgeç</button>`);bas('ag0',ayril);nat('gir',a)}
+function gir(a){a=a.replace(/\s/g,'');const o=/^\d{6}$/.test(a);if(o&&!SUN())return hata('Adres 192.168.1.20 gibi olmalı');if(o&&!OT)return oturum(()=>gir(a));clearTimeout(araT);sfx('tik');rol='mis';kan=o?'net':'yer';ekrn='gir';kutu_('Bağlanıyor',`<p>${o?esc(a)+' kodlu odaya':esc(a)+' adresine'} bağlanılıyor</p><button id="ag0">Vazgeç</button>`);bas('ag0',ayril);if(o)netAc('mis',a);else yer('gir',a)}
 function bagliEkr(){ekrn='bagli';const l=lbl||{};kutu_('Bağlandın',`<p>${l.h?`Harita: ${esc(String(l.h).slice(0,60))}. ${l.t?'Arkadaşınla aynı takımdasın':'Arkadaşına karşı oynuyorsun'}${l.r>0?', '+(l.r|0)+' bilgisayar ordusu var':''}. `:''}Arkadaşın savaşı başlatınca oyun açılır. Ülkeni seç:</p><div class="ulk">${OYN.map(f=>`<button data-u="${f}" class="${f==pf?'on':''}" aria-pressed="${f==pf}"><img class="flg" src="${FLG[f]}" alt=""><span>${F[f].n}</span></button>`).join('')}</div><button id="ag0">Ayrıl</button>`);
  for(const b of $('box').querySelectorAll('[data-u]'))b.onclick=()=>{sfx('tik');pf=kad[0].f=b.dataset.u;kadYaz();yaz_({c:'f',f:pf});MUS.play(pf);bagliEkr()};bas('ag0',ayril)}
 return{/* iki oyuncu eşit başlar, değiştirilemez */PARA:50000,get lob(){return lob},get bagli(){return bag},ekran,ayril,
  /* kurma ekranının üst satırı ve misafire giden özet */
- ust:()=>`<h2>Arkadaşınla savaş</h2><span>${bag?`<b>${ark} bağlandı</b>, savaşı başlatabilirsin`:adr?`Arkadaşın bekleniyor. Bu cihazın adresi <b>${adr}</b>`:'Bağlantı hazırlanıyor'}</span>`,
+ ust:()=>`<h2>Arkadaşınla savaş</h2><span>${bag?`<b>${ark} bağlandı</b>, savaşı başlatabilirsin`:adr||W&&W.readyState==1?`${W&&W.readyState==1?`Oda kodu <b class="kod">${kod}</b>`:'Arkadaşın bekleniyor'}${/^\d/.test(adr)?`. Aynı Wi-Fi'daysanız kendiliğinden bulunur (${adr})`:''}`:'Bağlantı hazırlanıyor'}</span>`,
  lobi(){if(lob&&bag)yaz_({c:'lob',h:(HARI[theme]?HARI[theme].n:'Rastgele')+', '+BOY.find(b=>b[0]==msz)?.[1],t:kad[0].m&&kad[0].m==kad[1].m?1:0,r:acik().length-2})},
  basla(){if(!lob)return;kapa();sus=performance.now();tam()},
  /* misafirin emri ev sahibine gider */
@@ -113,5 +141,5 @@ return{/* iki oyuncu eşit başlar, değiştirilemez */PARA:50000,get lob(){retu
  son(){const p=G.p[0],w=G.over==1,g=G;setTimeout(()=>{if(G!=g||!live)return;const t=`<p>${Math.floor(G.t/60)} dakika ${Math.floor(G.t%60)} saniye sürdü. ${p.kill} hedef yok ettin, ${p.lost} kayıp verdin.</p>`,m=rol=='mis';kutu_(w?'Ova senin':'Üssün düştü',t+(m&&bag?'<p>Arkadaşın yeni savaş başlatırsa kendiliğinden katılırsın.</p>':'')+(m?'':'<button class="big" id="ag1">Yeni savaş</button>')+'<button id="ag0">Ayrıl</button>');ekrn=m?'son':'';bas('ag0',ayril);bas('ag1',()=>{birak();if(!rol)return kur();const b=bag,a=adr,f=G.p[1].f;yed=JSON.stringify(kad);kad=kad.map((q,i)=>!i?{...q,m:1,p:-1}:i==1?{z:1,f:b?f:'rast',c:-1,m:2,p:-1,ins:1}:{...q,z:-1,p:-1,m:3});akt=0;lob=1;savas()})},1600)},
  menu(){const e=rol=='ev';kutu_('Savaş sürüyor',`<p>Arkadaşınla oynarken savaş durmaz.${e?' Sen ayrılırsan savaş biter.':' Ayrılırsan ordunu bilgisayar yönetir, geri dönebilirsin.'}</p><button class="big" id="ag1">Oyuna dön</button><button class="ac" data-a="a" aria-haspopup="true" aria-expanded="false"><span>Ses, ekran</span><b class="ok">▾</b></button><button id="ag0">Savaştan ayrıl</button>`);ekr=()=>AGB.menu();kutuBag();bas('ag1',()=>{$('veil').hidden=true;$('box').className=''});bas('ag0',ayril)},
  /* pencere arkada kalınca tarayıcı çizimi durdurur; savaş misafir için sürsün */
- arka(){if(rol!='ev'||!oyunda()||G.over)return;const n=performance.now(),d=Math.min(.6,(n-Math.max(lt,arkT))/1000);if(n-lt<300)return;arkT=n;for(let i=Math.round(d*30*(G.hz||1));i-->0;)step(1/30);AGB.tik()}}})();
+ arka(){if(kan=='net'&&oyunda()&&!G.over){const s=rol=='mis'?AGB.bekle():bag&&performance.now()-sus>5e3;nQ=s?nQ+1:0;if(nQ%100==80&&nQ<600&&W&&W.readyState==1)netTaze();if(nQ>650&&rol=='mis'){nQ=0;netKapa();return gel('net','koptu','')}}if(rol!='ev'||!oyunda()||G.over)return;const n=performance.now(),d=Math.min(.6,(n-Math.max(lt,arkT))/1000);if(n-lt<300)return;arkT=n;for(let i=Math.round(d*30*(G.hz||1));i-->0;)step(1/30);AGB.tik()}}})();
 let arkT=0;setInterval(()=>AGB.arka(),100);

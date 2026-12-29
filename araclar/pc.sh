@@ -1,5 +1,5 @@
 #!/bin/bash
-# PC paketi: internetsiz, kurulumsuz, OYNA.html çift tıklanınca açılır. Kullanım: araclar/pc.sh pc/KizilOva3B-PC.zip
+# PC paketi: internetsiz, kurulumsuz tek exe ve onu taşıyan zip. Kullanım: araclar/pc.sh pc/KizilOva3B-PC.zip
 set -e
 cd "$(dirname "$0")/.."; OUT=$(realpath -m "${1:?çıktı yolu}"); T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 K="$T/Kizil-Ova-3B"; mkdir -p "$K/oyun/doku" "$(dirname "$OUT")"; cp *.js android/ek/* "$K/oyun"
@@ -19,4 +19,10 @@ assert not re.search(r'(src|href)="https?:',s)
 open(K+'/OYNA.html','w',encoding='utf8').write(s)
 open(K+'/OKU.txt','w',encoding='utf-8-sig').write(open('araclar/pc-oku.txt',encoding='utf8').read().replace('\n','\r\n'))
 P
-rm -f "$OUT"; (cd "$T" && zip -qr9 "$OUT" Kizil-Ova-3B); ls -la "$OUT"
+# tek dosyalık exe: oyun içine gömülür (gerekenler: go, go-winres)
+SUR=$(grep -oP 'versionName="\K[^"]+' android/AndroidManifest.xml); E="$T/exe"; cp -r araclar/exe "$E"
+(cd "$K" && zip -qr9 "$E/paket.zip" OYNA.html oyun)
+(cd "$E" && "${WINRES:-go-winres}" simply --arch amd64 --icon "$OLDPWD/android/res/mipmap-xxxhdpi/simge.png" --manifest gui --product-name "Kizil Ova 3B" --file-description "Kizil Ova 3B" --product-version "$SUR" --file-version "$SUR" && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui -s -w" -o "$T/KizilOva3B.exe" .)
+cp "$T/KizilOva3B.exe" "$(dirname "$OUT")/KizilOva3B.exe"
+P="$T/paket/Kizil-Ova-3B"; mkdir -p "$P/exe acilmazsa"; cp "$T/KizilOva3B.exe" "$K/OKU.txt" "$P/"; cp -r "$K/OYNA.html" "$K/oyun" "$P/exe acilmazsa/"
+rm -f "$OUT"; (cd "$T/paket" && zip -qr9 "$OUT" Kizil-Ova-3B); ls -la "$(dirname "$OUT")"

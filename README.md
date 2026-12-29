@@ -16,9 +16,9 @@ Adres: http://localhost:8123 (three.js internetten yüklenir; `index.html` doğr
 
 Hazır paket: [`apk/KizilOva3B.apk`](apk/KizilOva3B.apk). İnternetsiz çalışır, Android 7.0 ve üstü gerekir. Yeniden üretmek için `android/yap.sh` (gerekenler dosyanın başında yazar). İmza anahtarı depoda tutulmaz.
 
-## PC (zip)
+## PC (exe)
 
-`pc/KizilOva3B-PC.zip`: ayıkla, `OYNA.html` dosyasına çift tıkla. Kurulum ve internet gerekmez. Paketi `araclar/pc.sh` üretir.
+`pc/KizilOva3B.exe`: çift tıkla, oyun kendi penceresinde açılır. Kurulum ve internet gerekmez. Exe oyunu `%LOCALAPPDATA%\KizilOva3B` klasörüne açar ve Windows'taki Edge'i (yoksa Chrome) oyun penceresi olarak başlatır. `pc/KizilOva3B-PC.zip` içinde exe, kullanım notu ve yedek `OYNA.html` bulunur. İkisini de `araclar/pc.sh` üretir, exe'nin kaynağı `araclar/exe/main.go`.
 
 ## Dosyalar
 

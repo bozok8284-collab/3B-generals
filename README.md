@@ -49,6 +49,9 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.24
+- Birlik üretilince komutan artık "hazır" demiyor, yalnız kısa bir bildirim sesi çalar
+
 ## 1.23
 - Komutan sesi yalnız cihazda Türkçe ses varsa konuşur, cümleler yarıda kesilmez, "hazır" haberleri seyrekleşti, telsiz cızırtısı kalktı
 - Ayarlarda komutan sesini kapatma düğmesi

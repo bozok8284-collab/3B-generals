@@ -6,3 +6,5 @@ __pycache__/
 *.jks
 *.keystore
 android/doku-astc/
+.wrangler/
+.dev.vars

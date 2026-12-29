@@ -1,0 +1,9 @@
+// Oda sunucusunun kurulum ayarı: Cloudflare bu depoya bağlı, kökten kurar. Kod sunucu/src içinde.
+{
+  "name": "3b-generals",
+  "main": "sunucu/src/index.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "ODA", "class_name": "Oda" }, { "name": "HESAP", "class_name": "Hesap" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Oda", "Hesap"] }]
+}

@@ -1,4 +1,4 @@
-SON KARARGÂH - PC sürümü 1.38
+SON KARARGÂH - PC sürümü 1.39
 
 NASIL AÇILIR
 SonKarargah.exe dosyasına çift tıkla. Kurulum ve internet gerekmez.
@@ -25,7 +25,8 @@ Tekerlek           yakınlaştır, uzaklaştır
 KLAVYE
 W A S D ya da oklar  haritayı kaydır
 Q  E                 kamerayı döndür
-Tab + fare           Tab basılıyken fareyi sağa sola oynat, kamera döner
+Tab + fare           Tab basılıyken fare sağa sola: kamera döner
+                     yukarı: daha yatay bakar, aşağı: daha tepeden bakar
 Tab (bir kez bas)    kamerayı ilk açısına getir
 B                    dozeri seç
 T                    bütün birlikleri seç

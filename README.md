@@ -49,6 +49,11 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.15
+
+- Duran araçlar yerinden oynamaz: giden araç ve asker çarpıp itmez, etrafından dolanır.
+- Patlamalarda beyaz kıvılcım yok; parlama turuncu.
+
 ## 1.14
 
 - Askerler binerken ve inerken araçlar yerinde durur; yaya artık aracı itemez, etrafından dolanır.

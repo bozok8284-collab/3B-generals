@@ -787,7 +787,7 @@ let shake=0,GF=[];const hedIz={};/* havadaki uzun menzilli mermilerin düşeceğ
 function boom(x,y,r,h=0){r=Math.min(r,1.55);for(const q of NK)if(q.t<4.5&&hyp(q.x-x,q.y-y)<6)r=Math.min(r,.7);if(!HG||!vz(x,y))return;const g=hAt(x,y)+h,R=Math.random,big=r>.55,Q=lvl>4?.5:PS.length>700?.6:1;
  const puff=(k,n,sp,sz,d,up,h0=.15)=>{n=Math.max(1,n*Q|0);for(let i=0;i<n;i++){const a=(i+R())/n*TAU,v=(.45+R()*.55)*sp;part(k,x+Math.cos(a)*v*.12,y+Math.sin(a)*v*.12,g+h0+R()*r*.35,sz*(.7+R()*.6),d*(.7+R()*.6),Math.cos(a)*v,Math.sin(a)*v,up*(.3+R()))}};
  /* kısa parlama: alevin biçimini örtmesin */
- part('m',x,y,g+.3,big?r*2.3:r*2.6,big?.09:.07);part('h',x,y,g+.25,r*3.2,.13+r*.09);part('H',x,y,g+r*.5,r*4.6,.35+r*.35);
+ part('M',x,y,g+.3,big?r*1.7:r*2,big?.09:.07);part('h',x,y,g+.25,r*3.2,.13+r*.09);part('H',x,y,g+r*.5,r*4.6,.35+r*.35);
  const top=(n,q,sz,d,v,yk)=>{n=Math.max(2,n*Q|0);for(let i=0;i<n;i++){const a=i*2.4+R()*.7,e=R(),w=v*(.55+R()*.6),c=Math.sqrt(1-e*e*.8);part('A',x+Math.cos(a)*q*c,y+Math.sin(a)*q*c,g+.12+q*e,sz*(.7+R()*.65),d*(.75+R()*.5),Math.cos(a)*w*c,Math.sin(a)*w*c,w*e*yk)}},
  /* uzun alev dilleri: aynı yönde art arda küçülen topaklar */
  dil=(n,v,sz,d)=>{n=n*Q|0;for(let i=0;i<n;i++){const a=(i+R())/n*TAU,u=.35+R()*.75;for(let j=0;j<3;j++){const w=v*(.55+j*.42);part('A',x+Math.cos(a)*r*.2*j,y+Math.sin(a)*r*.2*j,g+.15+r*.16*j*u,sz*(1-j*.24),d*(1-j*.12),Math.cos(a)*w,Math.sin(a)*w,w*u)}}},
@@ -799,13 +799,12 @@ function boom(x,y,r,h=0){r=Math.min(r,1.55);for(const q of NK)if(q.t<4.5&&hyp(q.
   if(!h&&lvl<7){const m=lvl>4?3:4+r*3|0;for(let i=0;i<m&&GF.length<34;i++){const a=(i+R())/m*TAU,q=r*(.75+R()*.95),X=x+Math.cos(a)*q,Y=y+Math.sin(a)*q;setT.push({t:.08+q*.12,f:()=>{if(GF.length<34&&inn(X,Y))GF.push({x:X,y:Y,r:.3+R()*.28,t:0,d:1.8+R()*2.2,i:R()*9,sm:1})}})}}
   RW.push({x,y,r:r*4.2,t:0,d:.42});light(x,y,g+r+.4,4+r*3.4,1.8+r*2,D*.8,[1,.58,.27])}
  else{top(5,r*.25,r*2.1,.75,r*4.4,1.25);if(r>.2)dil(3,r*6,r*1.1,.55);if(!h&&r>.2)toprak(5,r*3.6,r*.75);puff('q',2,r*2.2,r*2.4,1.3,.3);if(r>.2)light(x,y,g+.5,2.6,5,.25)}
- if(r>.2){const n=big?10+r*12:5;for(let i=0;i<n&&DB.length<150;i++){const a=R()*TAU,v=1+R()*3.6;DB.push({x,y,h:g+.25,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vh:3.4+R()*5.4*Math.min(r+.2,1.4),t:0,r:R()*6,s:big?.8+R()*R()*2:.6,sm:big&&i%5==0,pl:big&&i%3})}
-  for(let i=0;i<(big?9+r*10:6)&&DB.length<158;i++){const a=R()*TAU,v=2.5+R()*6;DB.push({x,y,h:g+.2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vh:1.5+R()*5,t:1.2+R()*.5,r:0,s:0,sp:1})}}
+ if(r>.2){const n=big?10+r*12:5;for(let i=0;i<n&&DB.length<150;i++){const a=R()*TAU,v=1+R()*3.6;DB.push({x,y,h:g+.25,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vh:3.4+R()*5.4*Math.min(r+.2,1.4),t:0,r:R()*6,s:big?.8+R()*R()*2:.6,sm:big&&i%5==0,pl:big&&i%3})}}
  /* yeri yalayan toz halkası */
  if(big&&!h)puff('d',12+r*4,r*4.6,r*.72,1.05,.12,.08);
  if(big){if(!h){scorch(x,y,Math.min(2,r*1.7));if(GF.length<20)GF.push({x,y,r:Math.min(1.3,r*1.1),t:0,d:2.2+r*2,i:R()*9})}const q=hyp(x-cam.x,y-cam.y);if(r>1&&q<16)shake=Math.min(.35,shake+r*.09)}sfx(r<.35?'pk':r<.95?'po':'pb',{x,y},r<.35?1:.7+r*.35,r<.35?1:1.12-r*.12)}
 /* içerideki mühimmat sonradan patlar */
-function cook(x,y,h){const R=Math.random;part('m',x,y,h,.9,.08);light(x,y,h+.4,3,4,.3);part('H',x,y,h+.2,3.2,.7);for(let i=0;i<5;i++){const a=R()*TAU;part('A',x,y,h+.1,.55+R()*.35,.6+R()*.3,Math.cos(a)*1.4,Math.sin(a)*1.4,2.6+R()*1.5)}for(let i=0;i<6&&DB.length<158;i++){const a=R()*TAU,v=1.5+R()*3;DB.push({x,y,h,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vh:3+R()*3,t:1.2+R()*.4,r:0,s:0,sp:1})}sfx('po',{x,y},.6,1.3)}
+function cook(x,y,h){const R=Math.random;part('M',x,y,h,.8,.08);light(x,y,h+.4,3,4,.3);part('H',x,y,h+.2,3.2,.7);for(let i=0;i<5;i++){const a=R()*TAU;part('A',x,y,h+.1,.55+R()*.35,.6+R()*.3,Math.cos(a)*1.4,Math.sin(a)*1.4,2.6+R()*1.5)}sfx('po',{x,y},.6,1.3)}
 /* namlu ateşi. t: sh top, art obüs, mg makineli, rkt füze, tur taret; a yön */
 function muz(t,x,y,h,a,ground){const c=Math.cos(a),s=Math.sin(a),R=Math.random,P=(...q)=>{const n=PS.length;part(...q);return PS.length>n?PS[n]:{}};
  if(t=='hvn'||t=='gl'){P('m',x,y,h+.1,.2,.05);for(let i=0;i<2;i++)P('s',x,y,h+.1+i*.06,.13,.7,c*.4,s*.4,.9).c=.5;return}
@@ -818,8 +817,8 @@ function muz(t,x,y,h,a,ground){const c=Math.cos(a),s=Math.sin(a),R=Math.random,P
  if(ground)for(let i=0;i<2;i++){const q=a+(i-.5)*1.1;P('d',x+Math.cos(q)*.15,y+Math.sin(q)*.15,hAt(x,y)+.05,.16*k,.6,Math.cos(q)*1.2,Math.sin(q)*1.2,.06)}}
 /* termobarik: yerde geniş alev */
 function burn(x,y){if(!vz(x,y))return;for(let i=0;i<7;i++){const a=i/7*TAU,v=1.5+Math.random()*2.2;part('y',x+Math.cos(a)*.3,y+Math.sin(a)*.3,hAt(x,y)+.25,.95,.75+Math.random()*.4,Math.cos(a)*v,Math.sin(a)*v,.35)}if(GF.length<26)GF.push({x,y,r:1.25,t:0,d:4.5,i:Math.random()*9})}
-/* mermi isabeti: kıvılcım ve yerden kalkan toz */
-function spk(x,y,h,hard){part('m',x,y,h,.3,.05);if(hard){if(DB.length<140)for(let i=0;i<2;i++){const a=Math.random()*TAU,v=1.5+Math.random()*2;DB.push({x,y,h,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vh:1+Math.random()*2,t:1.85,r:0,s:0,sp:1})}}else{part('d',x,y,h-.05,.24,.45,0,0,1.3)}}
+/* mermi isabeti: küçük parlama ve yerden kalkan toz */
+function spk(x,y,h,hard){part('m',x,y,h,.3,.05);if(!hard){part('d',x,y,h-.05,.24,.45,0,0,1.3)}}
 let setT=[],LT=[],FL=[];const light=(x,y,h,R,k,d,c=[1,.5,.17])=>{if(LT.length<40)LT.push({x,y,h,R,k,d,c,t:0})},glowAt=(x,y,h,R,k,id)=>{if(FL.length<40)FL.push({x,y,h,R,k:k*(.75+.25*Math.sin(G.t*17+id*5)+.15*Math.sin(G.t*31+id*3)),c:[1,.45,.13]})};
 function lights(d){for(const l of LT)l.t+=d;LT=LT.filter(l=>l.t<l.d);const A=[];for(const l of LT){const u=1-l.t/l.d;A.push({l,k:l.k*u*u})}for(const l of FL)A.push({l,k:l.k});for(const q of A)q.s=q.k*q.l.R/(4+hyp(q.l.x-cam.x,q.l.y-cam.y));A.sort((a,b)=>b.s-a.s);const n=UN.LN.value=Math.min(6,A.length);for(let i=0;i<n;i++){const{l,k}=A[i];UN.LP.value[i].set(l.x,l.h,l.y,l.R);UN.LC.value[i].set(l.c[0]*k,l.c[1]*k,l.c[2]*k)}FL=[]}
 /* süper silah sonu: mantar bulutu */
@@ -943,7 +942,7 @@ if(!see||hyp(e._x-cuX,e._y-cuY)>cuR)continue;
  surSon(d);
  flames(d);parts(d);lights(d);shake=Math.max(0,shake-d*.6)}
 function parts(d){let n=0;for(const p of PS){p.t+=d;p.x+=p.vx*d;p.y+=p.vy*d;p.h+=p.vh*d;p.vx*=1-d*1.6;p.vy*=1-d*1.6;if(p.k=='A'){const f=Math.max(0,1-d*2.6);p.vx*=f;p.vy*=f;p.vh=p.vh*f+d*1.1}else if(p.k=='Z')p.vh-=7.5*d}PS=PS.filter(p=>p.t<p.d);
- const fx_=camera.position,L=PS;for(const p of L)p.o='ghcmreiEHVWRJ'.includes(p.k)?-1:(p.x-fx_.x)**2+(p.y-fx_.z)**2+(p.h-fx_.y)**2;L.sort((a,b)=>b.o-a.o);
+ const fx_=camera.position,L=PS;for(const p of L)p.o='ghcmMreiEHVWRJ'.includes(p.k)?-1:(p.x-fx_.x)**2+(p.y-fx_.z)**2+(p.h-fx_.y)**2;L.sort((a,b)=>b.o-a.o);
  for(const p of L){if(n>=PN)break;const u=p.t/p.d;let r,g,b,a,add=0,s=p.s,fr=0;const K=p.k;
   if(K=='x'){r=.17;g=.15;b=.13;a=1-Math.pow(u,5);add=1;fr=u;s*=1.05+u*.35}
   else if(K=='f'){r=.09;g=.08;b=.07;a=(1-u*u*u)*Math.min(1,u*14);add=.85;fr=.15+u*.55;s*=.85+u*.75}
@@ -968,6 +967,8 @@ function parts(d){let n=0;for(const p of PS){p.t+=d;p.x+=p.vx*d;p.y+=p.vy*d;p.h+
   else if(K=='b'){const v=.5+u*.5;r=.2*v;g=.15*v;b=.09*v;a=.95*(1-u*u*u);fr=.5+u*.42;s*=.75+u*.7}
   else if(K=='q'){r=.5;g=.47;b=.42;a=.5*Math.pow(1-u,1.3)*Math.min(1,u*8);fr=.5+u*.46;s*=.55+Math.sqrt(u)*1.1}
   else if(K=='m'){r=15;g=8.6;b=5.6;a=Math.pow(1-u,1.3);add=3;s*=.75+u*.5}
+  /* M: patlama parlaması, beyaza kaçmayan turuncu */
+  else if(K=='M'){r=5.5;g=1.9;b=.35;a=.8*Math.pow(1-u,1.3);add=2;s*=.75+u*.5}
   else if(K=='r'){r=6;g=1.9;b=.35;a=(1-u)*(1-u);add=2;s*=.7+u*.7}
   else if(K=='E'){r=5;g=17;b=26;a=(1-u)*(.55+.45*Math.sin(p.t*50+p.r*9));add=2;s*=1-u*.4}
   else if(K=='i'){r=1.2;g=9;b=2.6;a=Math.sin(Math.PI*u)*.9;add=2}

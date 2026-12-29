@@ -49,6 +49,11 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.23
+- Komutan sesi yalnız cihazda Türkçe ses varsa konuşur, cümleler yarıda kesilmez, "hazır" haberleri seyrekleşti, telsiz cızırtısı kalktı
+- Ayarlarda komutan sesini kapatma düğmesi
+- Ekranda görünmeyen yerdeki savaşın sesi iyice kısıldı
+
 ## 1.22
 - Sesler birbirine karışmıyor: aynı anda çalan ses sayısı üçte bire indi, bir asker kendi sesinin üstüne yeni seri başlatmıyor
 - Nişancı, havan, bombaatar ve alev silahının artık kendi sesi var

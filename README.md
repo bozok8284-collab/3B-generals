@@ -49,6 +49,12 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.17
+
+- Araçlar gerçekçi sürülür (`surus`): gövde yönünde gider, dönerken yavaşlar, hızlanır, frenler; paletli yerinde döner, kısa yolu geri geri alır.
+- Bekleyen araç, üstüne gelen dost araca kendi motoruyla çekilip yol verir (`yolAc`, `kenaraCek`). Asker binen araç çekilmez.
+- Grup emrinde herkes kendi tarafındaki yeri alır (`dizi`); öndekini takip eder.
+
 ## 1.16
 
 - Ağır mermilerin düşeceği yeri gösteren kırmızı halkalar kaldırıldı.

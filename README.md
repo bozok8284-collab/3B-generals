@@ -46,6 +46,14 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.8
+
+- Ayarlar'dan her ülke için kendi marşını seçebilirsin. Dosya yalnız senin cihazında durur, oyunla birlikte dağıtılmaz.
+- Patlamalar yeniden yapıldı: içi akkor, dışı isli alev topakları, alev dilleri, savrulan toprak ve yerde toz halkası.
+- Uçaklar, helikopterler ve dronlar biraz daha küçük.
+- Zor ordudan sonra üç seviye daha: çok zor, acımasız, efsane.
+- Savaş başlarken bir an ekranın ortasında uçak ve füze görünmesi düzeltildi.
+
 ## 1.7
 
 - Dokuz yeni ağır araç, her ülkede: dörtlü top, zırhlı dörtlü, koca tüp, Grad, füzeli kamyon, çift namlulu tank, komuta tankı, nükleer top, altılı top. Modeller `agir.js` içinde.

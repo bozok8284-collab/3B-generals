@@ -8,6 +8,8 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -20,6 +22,7 @@ import java.io.IOException;
 public class Oyun extends Activity {
     static final String ALAN = "oyun.kizilova.invalid", KOK = "https://" + ALAN + "/";
     WebView w;
+    ValueCallback<Uri[]> dosya;
     int hz = 60;
 
     @Override
@@ -61,6 +64,7 @@ public class Oyun extends Activity {
         s.setAllowContentAccess(false);
         s.setTextZoom(100);
         w.setWebViewClient(new Istemci());
+        w.setWebChromeClient(new Secici());
         setContentView(w);
         tamEkran();
         w.loadUrl(KOK + "index.html?hz=" + hz);
@@ -91,6 +95,26 @@ public class Oyun extends Activity {
             if (v == w) { v.destroy(); kur(); }
             return true;
         }
+    }
+
+    /** Ayarlar'daki "marşını seç" düğmesi için telefonun dosya seçicisini açar. */
+    class Secici extends WebChromeClient {
+        @Override
+        public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> c, FileChooserParams p) {
+            if (dosya != null) dosya.onReceiveValue(null);
+            dosya = c;
+            try {
+                startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("audio/*"), 1);
+            } catch (Exception e) { dosya = null; c.onReceiveValue(null); }
+            return true;
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int no, int sonuc, Intent d) {
+        if (no != 1 || dosya == null) return;
+        dosya.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(sonuc, d));
+        dosya = null;
     }
 
     static String tur(String y) {

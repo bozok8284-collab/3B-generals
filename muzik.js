@@ -74,9 +74,23 @@ async function piece(id0,p0,rep){const S=SONG[id0],id=S.st||id0,TR=S.tr||0,u=30/
   b+=4}
  return new Promise((ok,no)=>{c.oncomplete=e=>ok(e.renderedBuffer);const p=c.startRendering();if(p&&p.then)p.then(ok,no)})}
 let on=true,cx=null,src=null,gn=null,cur='',want='',buf={},busy='';try{on=localStorage.getItem('ko4-mz')!='0'}catch{}
-function halt(){if(src){const s=src,g=gn,t=cx.currentTime;g.gain.setTargetAtTime(0,t,.12);s.stop(t+.7);src=null}cur=''}
-async function play(id){if(id=='bozkir'||id=='golge')id='turk';want=id;if(!on||!SONG[id])return;if(!cx)try{cx=new(window.AudioContext||window.webkitAudioContext)()}catch{return}if(cx.state!='running')cx.resume().catch(()=>{});if(cur==id||busy==id)return;
+/* oyuncunun kendi seçtiği marşlar: yalnız bu cihazda durur (IndexedDB), hiçbir yere gönderilmez */
+const ken={},el=new Audio();el.loop=true;el.volume=.5;let kal=true;
+const db=(m,f)=>new Promise((ok,no)=>{const q=indexedDB.open('ko-mars',1);q.onupgradeneeded=()=>q.result.createObjectStore('m');q.onerror=()=>no(q.error);q.onsuccess=()=>{const d=q.result,t=d.transaction('m',m),v=f(t.objectStore('m'));t.oncomplete=()=>{d.close();ok(v)};t.onabort=t.onerror=()=>{d.close();no(t.error)}}});
+let hzr=(async()=>{try{await db('readonly',s=>{s.openCursor().onsuccess=e=>{const c=e.target.result;if(c){ken[c.key]=c.value;c.continue()}}})}catch{}hzr=null})();
+const adr=k=>k.u||(k.u=URL.createObjectURL(new Blob([k.b],{type:k.t||'audio/mpeg'})));
+/* dosya sınaması: oynatıcı açamazsa çözücü denenir */
+const sina=k=>new Promise(ok=>{const a=new Audio(),s=setTimeout(()=>bit(0),8000),bit=v=>{clearTimeout(s);a.oncanplay=a.onerror=null;a.removeAttribute('src');ok(v)};a.oncanplay=()=>bit(1);a.onerror=()=>bit(0);a.src=adr(k)});
+const coz=async k=>k.cz||(k.cz=await cx.decodeAudioData(k.b.slice(0)));
+async function sec(id,f){const k={n:f.name,t:f.type,b:await f.arrayBuffer()};if(!await sina(k)){try{ac0();await coz(k)}catch{return 0}k.d=1}if(ken[id]?.u)URL.revokeObjectURL(ken[id].u);ken[id]=k;kal=true;try{await db('readwrite',s=>s.put({n:k.n,t:k.t,b:k.b,d:k.d},id))}catch{kal=false}halt();if(!on)toggle(id);else play(id);return kal?2:1}
+async function sil(id){const k=ken[id];delete ken[id];halt();if(k?.u)URL.revokeObjectURL(k.u);play(id);try{await db('readwrite',s=>s.delete(id))}catch{}}
+const ac0=()=>{if(!cx)cx=new(window.AudioContext||window.webkitAudioContext)()};
+function bagla(b,son,v){src=cx.createBufferSource();gn=cx.createGain();src.buffer=b;src.loop=true;src.loopStart=0;src.loopEnd=son;gn.gain.setValueAtTime(0,cx.currentTime);gn.gain.linearRampToValueAtTime(v,cx.currentTime+.6);src.connect(gn).connect(cx.destination);src.start()}
+function halt(){el.pause();if(src){const s=src,g=gn,t=cx.currentTime;g.gain.setTargetAtTime(0,t,.12);s.stop(t+.7);src=null}cur=''}
+async function play(id){if(hzr){want='';await hzr}const k=ken[id];if(k){const c='*'+id;want=c;if(!on||cur==c&&(k.d||!el.paused))return;halt();cur=c;if(k.d){try{ac0();cx.resume().catch(()=>{});const b=await coz(k);if(want==c&&on&&!src)bagla(b,b.duration,.5)}catch{}return}if(el.src!=adr(k))el.src=adr(k);el.currentTime=0;el.play().catch(()=>{if(cur==c)cur=''});return}
+ if(id=='bozkir'||id=='golge')id='turk';want=id;if(!on||!SONG[id])return;if(!cx)try{cx=new(window.AudioContext||window.webkitAudioContext)()}catch{return}if(cx.state!='running')cx.resume().catch(()=>{});if(cur==id||busy==id)return;
  if(!buf[id]){busy=id;try{const q=await render(id);buf={[id]:q}}catch(e){console.warn('müzik',e)}if(busy==id)busy='';if(!buf[id])return}
- if(want!=id||!on)return;halt();src=cx.createBufferSource();gn=cx.createGain();src.buffer=buf[id].b;src.loop=true;src.loopStart=0;src.loopEnd=buf[id].L;gn.gain.setValueAtTime(0,cx.currentTime);gn.gain.linearRampToValueAtTime(.3,cx.currentTime+.6);src.connect(gn).connect(cx.destination);src.start();cur=id}
-addEventListener('visibilitychange',()=>{if(cx)document.hidden?cx.suspend():on&&cx.resume()});
-return{play,render,get on(){return on},get cur(){return cur},toggle(id){on=!on;try{localStorage.setItem('ko4-mz',on?'1':'0')}catch{}on?play(id):halt()}}})();
+ if(want!=id||!on)return;halt();bagla(buf[id].b,buf[id].L,.3);cur=id}
+addEventListener('visibilitychange',()=>{if(cx)document.hidden?cx.suspend():on&&cx.resume();if(cur[0]=='*'&&!ken[cur.slice(1)]?.d)document.hidden?el.pause():on&&el.play().catch(()=>{})});
+function toggle(id){on=!on;try{localStorage.setItem('ko4-mz',on?'1':'0')}catch{}on?play(id):halt()}
+return{play,render,sec,sil,ad:id=>ken[id]?.n,get on(){return on},get cur(){return cur},toggle}})();

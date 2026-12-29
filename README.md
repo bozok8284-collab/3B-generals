@@ -49,6 +49,9 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.27
+- Menüler ekranın boyuna göre şekil alır; "Savaşı başlat" her cihazda görünür, çentik payı bırakılır, büyük ekranda yazılar büyür
+
 ## 1.26
 - Mini harita: kontrol ettiğin topraklar ülkenin bayrağıyla loş kaplanır; bina çevresi ve birliklerin geçtiği yerler senin olur, rakip binasının çevresi onundur
 

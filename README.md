@@ -49,6 +49,14 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.20
+- Art arda atılan füzelerin ışığı artık birikmiyor. Işık her karede yeniden ekleniyordu, hızlı bilgisayarda üst üste binip ekranı beyazlatıyordu. Şimdi 30, 60 ve 144 FPS'te aynı
+- Art arda patlamalarda parlama kısılıyor
+- Füze izi düzgün bir duman şeridi, boncuk boncuk değil
+- Duman daha yumuşak, enkaz yanık renkte, turkuaz noktalar kalktı
+- Serbest savaşta ordu sınırı ayarı: 120, 240, 360, 480 ya da 600 birlik
+- Büyük ordularda oyun hesabı yaklaşık iki kat hızlı
+
 ## 1.19
 
 - Silah, top, roket, patlama ve yıkılma sesleri yenilendi: gerçek tüfeklerin açık arazi kayıtları (The Free Firearm Sound Library, CC0) ve OpenGameArt'taki CC0 patlama kayıtları. Betikler: `araclar/ses_malzeme.py`, `araclar/ses-kur.py`.

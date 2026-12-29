@@ -172,16 +172,17 @@ const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;r
 const terC=mk(2048,2048),terS=mk(1024,1024);let terTx=null,terMesh=null,rockM=null,bushM=null;
 const vn=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),h=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5;return v-Math.floor(v)};let f=x-i,g=y-j;f=f*f*(3-2*f);g=g*g*(3-2*g);return(h(i,j)*(1-f)+h(i+1,j)*f)*(1-g)+(h(i,j+1)*(1-f)+h(i+1,j+1)*f)*g};
 const isR=(x,y)=>x<0||y<0||x>=N||y>=N?0:G.map[y*N+x]=='1'?1:0,sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
-const rk5=(i,j)=>{let v=0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++)v+=isR(i+a,j+b)*(a||b?a&&b?.06:.11:.32);return v};
+const isRk=(x,y)=>isR(x,y)?TPH&&TPH[y*N+x]>0?.3:1:0,tpY=1.95,tpA=(i,j)=>i<0||j<0||i>=N||j>=N?0:TPH[j*N+i];
+const rk5=(i,j)=>{let v=0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++)v+=isRk(i+a,j+b)*(a||b?a&&b?.06:.11:.32);return v};
 const isW=(x,y)=>x<0||y<0||x>=N||y>=N?0:G.map[y*N+x]=='4'?1:0;let suV=0;
 function suY(x,y){const u=x-.5,v=y-.5,i=Math.floor(u),j=Math.floor(v);let f=u-i,g=v-j;f=f*f*(3-2*f);g=g*g*(3-2*g);const k=(a,b)=>{let s=0;for(let q=-1;q<2;q++)for(let p=-1;p<2;p++)s+=isW(a+p,b+q)*(p||q?p&&q?.05:.1:.4);return s};return(k(i,j)*(1-f)+k(i+1,j)*f)*(1-g)+(k(i,j+1)*(1-f)+k(i+1,j+1)*f)*g}
-function hgt(x,y){let h=(vn(x*.13+3,y*.13)-.5)*.6+(vn(x*.4,y*.4)-.5)*.1;const u=x-.5,v=y-.5,i=Math.floor(u),j=Math.floor(v);let f=u-i,g=v-j;f=f*f*(3-2*f);g=g*g*(3-2*g);const r=(rk5(i,j)*(1-f)+rk5(i+1,j)*f)*(1-g)+(rk5(i,j+1)*(1-f)+rk5(i+1,j+1)*f)*g;
+function hgt(x,y){let h=(vn(x*.13+3,y*.13)-.5)*.6+(vn(x*.4,y*.4)-.5)*.1;const u=x-.5,v=y-.5,i=Math.floor(u),j=Math.floor(v);let f=u-i,g=v-j;if(TPH){const T=(tpA(i,j)*(1-f)+tpA(i+1,j)*f)*(1-g)+(tpA(i,j+1)*(1-f)+tpA(i+1,j+1)*f)*g;h=h*(1-T*.7)+T*tpY}f=f*f*(3-2*f);g=g*g*(3-2*g);const r=(rk5(i,j)*(1-f)+rk5(i+1,j)*f)*(1-g)+(rk5(i,j+1)*(1-f)+rk5(i+1,j+1)*f)*g;
  if(r>.12)h+=sst(.12,.85,r)*(1.05+vn(x*.3,y*.3)*1.1)+sst(.25,.8,r)*((1-Math.abs(vn(x*.9+7,y*.9)*2-1))*.75-.3+(vn(x*2.3,y*2.3+4)-.5)*.35);const e=Math.max(-x,x-N,-y,y-N);if(e>-.4&&HR().dz){const c=1.25+vn(x*.21+9,y*.21)*2.6+vn(x*.9,y*.9+3)*.7;h-=sst(c,c+.85,e)*(2.9+vn(x*.7,y*.7)*.5)}else if(e>-.4)h+=sst(-.4,9,e)*(1.6+vn(x*.2,y*.2)*3.2);if(suV){const w=suY(x,y)+(vn(x*1.3,y*1.3)-.5)*.16;if(w>.04)h=h*(1-sst(.04,.5,w))-sst(.12,.8,w)*1.25}return h}
 /* köşeli kaya bloğu: yuvarlatılmış kutu üstüne serpilen noktaların dışbükey zarfı */
 function hull(q,n,fx=1,fy=.8,fz=1){const P=[];for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,a=i*2.39996+q()*.7,s=Math.sqrt(1-y*y);let v=[s*Math.cos(a),y,s*Math.sin(a)];const m=Math.pow(v.reduce((t,c)=>t+Math.abs(c)**5,0),-.2)*(.74+q()*.36)*.5;P.push([v[0]*m*fx,v[1]*m*fy,v[2]*m*fz])}const O=[],M=[],D=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++){const A=P[a],u=P[b].map((v,i)=>v-A[i]),w=P[c].map((v,i)=>v-A[i]);let k=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...k),e=0,f=0;if(l<1e-6)continue;k=k.map(v=>v/l);const d=D(k,A);for(let i=0;i<n;i++)if(i!=a&&i!=b&&i!=c)D(k,P[i])>d?e++:f++;if(e&&f)continue;const T=e?[P[a],P[c],P[b]]:[P[a],P[b],P[c]];if(e)k=k.map(v=>-v);for(const p of T){O.push(...p);const L=Math.hypot(...p);M.push(...k.map((v,i)=>v*.86+p[i]/L*.14))}}
  const g=new THREE.BufferGeometry;g.setAttribute('position',new THREE.Float32BufferAttribute(O,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(M,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(O.length/3*2),2));return g}
 let BLK=[];/* tepelerin kayalıkları */
-function crags(AR){for(const m of BLK){scene.remove(m);m.geometry.dispose()}BLK=[];const q=rng(G.seed*7+3),D=new THREE.Object3D,L=[[],[],[],[]],put=(x,y,s,sy,dn,i,j)=>{const a=(q()-.5)*.34,b=q()*TAU,c=(q()-.5)*.34;let sx=s*(.85+q()*.4),sz=s*(.85+q()*.4);const v=q()*4|0;
+function crags(AR){for(const m of BLK){scene.remove(m);m.geometry.dispose()}BLK=[];const q=rng(G.seed*7+3),D=new THREE.Object3D,L=[[],[],[],[]],put=(x,y,s,sy,dn,i,j)=>{if(TPH&&TPH[j*N+i]>0){s*=.72;sy*=.8}const a=(q()-.5)*.34,b=q()*TAU,c=(q()-.5)*.34;let sx=s*(.85+q()*.4),sz=s*(.85+q()*.4);const v=q()*4|0;
  /* blok kendi kayalık alanından yola taşmasın */
  const T=.06,l=isR(i-1,j),r=isR(i+1,j),u=isR(i,j-1),d=isR(i,j+1),en=Math.min(l||r?9:.5+T,u||d?9:.5+T),k=Math.min(1,en/(Math.max(sx,sz)*.62));sx*=k;sz*=k;const R=Math.max(sx,sz)*.62;x=clamp(x,l?-9:i-T+R,r?N+9:i+1+T-R);y=clamp(y,u?-9:j-T+R,d?N+9:j+1+T-R);
  D.position.set(x,hAt(x,y)+s*sy*.5-s*dn,y);D.rotation.set(a,b,c);D.scale.set(sx,s*sy,sz);D.updateMatrix();L[v].push(D.matrix.clone())};
@@ -216,7 +217,7 @@ function buildTer(){dirty=false;suV=G.map.includes('4');const W=N*HS+1;HG=new Fl
  const TS=TSZ(),L=LAY(N),AR=(N/48)**2;if(terC.width!=TS){terC.width=terC.height=TS;if(terTx)terTx.dispose()}const g=terC.getContext('2d'),r=rng(G.seed),k=TS/N,GR=!!HR().gr;UN.gr_.value=GR?1:0;UN.rA.value.setRGB(...(GR?[.1,.095,.055]:[.07,.055,.038]));UN.rB.value.setRGB(...(GR?[.27,.25,.14]:[.225,.178,.118]));isik();g.setTransform(k,0,0,k,0,0);g.globalAlpha=1;g.fillStyle=GR?'#566030':'#8c7654';g.fillRect(0,0,N,N);
  const PT=GR?['74,84,40','98,104,56','62,72,36','104,96,58','84,92,46']:['122,102,70','158,136,98','98,92,54','146,122,84','104,90,62'];
  for(let i=0;i<620*AR;i++){const x=r()*N,y=r()*N,R=.8+r()*4,q=g.createRadialGradient(x,y,0,x,y,R),c=PT[i%5];q.addColorStop(0,`rgba(${c},.4)`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;g.fillRect(x-R,y-R,R*2,R*2)}
- g.lineCap='round';const lane=()=>{g.beginPath();izC(g,L,N);g.stroke()};
+ g.lineCap='round';const lane=()=>{g.beginPath();izC(g,G.yl);g.stroke()};
  for(const[w,c]of[[2.3,GR?'rgba(98,84,54,.35)':'rgba(170,148,108,.3)'],[1.5,GR?'rgba(98,82,54,.6)':'rgba(166,142,100,.4)']]){g.strokeStyle=c;g.lineWidth=w;lane()}
  /* tekerlek oyukları ve palet izleri */
  g.save();for(const[a,b]of[[.2,.14],[-.2,-.14]]){g.save();g.translate(a,b);g.strokeStyle='rgba(56,42,26,.34)';g.lineWidth=.17;lane();g.strokeStyle='rgba(40,28,18,.22)';g.lineWidth=.07;lane();g.restore()}
@@ -226,7 +227,7 @@ function buildTer(){dirty=false;suV=G.map.includes('4');const W=N*HS+1;HG=new Fl
  if(suV)for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(isW(x,y)){const q=g.createRadialGradient(x+.5,y+.5,.2,x+.5,y+.5,1.9),c=HR().sv==1?'38,26,22':'92,80,54';q.addColorStop(0,`rgba(${c},.55)`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;g.fillRect(x-1.5,y-1.5,4,4)}
  /* taş avlu */
  for(const m of[0,1])for(let y=26.4+L.h;y<35+L.h;y+=.36)for(let x=17.6+L.h;x<26.2+L.h;x+=.46){const v=vn(x*.7+4,y*.7)*.7+vn(x*2.1,y*2.1)*.3;if(v<.46||r()<.12)continue;const X=x+(r()-.5)*.05+((y/.36|0)%2)*.2,s=130+r()*40|0;g.fillStyle=`rgba(${s-38},${s-41},${s-46},${.72+r()*.25})`;g.beginPath();const w=.4,h=.31,j=()=>(r()-.5)*.09,q=[[X+j(),y+j()],[X+w+j(),y+j()],[X+w+j(),y+h+j()],[X+j(),y+h+j()]].map(p=>m?[N-p[0],N-p[1]]:p);q.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.fill()}
- const G0=g,road=(w,c,d,g=G0)=>{g.strokeStyle=c;g.lineWidth=w;g.setLineDash(d||[]);g.beginPath();yolC(g,L,N);g.stroke();g.setLineDash([])};
+ const G0=g,road=(w,c,d,g=G0)=>{g.strokeStyle=c;g.lineWidth=w;g.setLineDash(d||[]);g.beginPath();yolC(g,G.yl);g.stroke();g.setLineDash([])};
  road(1.5,'rgba(110,96,72,.5)');road(1.2,'#7d7c79');road(1.08,'#3f3e3d');road(1.02,'#5b5a58');
  for(let i=0;i<1300*AR;i++){g.fillStyle=i%3?'rgba(58,46,32,.42)':'rgba(206,190,156,.45)';g.beginPath();g.arc(r()*N,r()*N,.02+r()*.05,0,TAU);g.fill()}
  g.strokeStyle='rgba(58,44,30,.24)';g.lineWidth=.03;for(let i=0;i<520*AR;i++){let x=r()*N,y=r()*N,a=r()*TAU;g.beginPath();g.moveTo(x,y);for(let j=0;j<5;j++){a+=(r()-.5)*1.6;x+=Math.cos(a)*.35;y+=Math.sin(a)*.35;g.lineTo(x,y)}g.stroke()}

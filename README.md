@@ -49,6 +49,13 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.25
+- Yollar haritaya göre kuruluyor: kayanın, suyun ve tepelerin çevresinden dolaşır, üsleri, kasabaları, madenleri ve kuyuları birbirine bağlar (20 harita)
+- Çıkılabilen tepeler: rampalı toprak yolla tepeye araç ve asker çıkar, üstüne bina kurulur, tepeden kenar kayaların üstünden ateş edilir
+- Komutan yalnız saldırı uyarılarında konuşur
+- Menüde sürüm numarası
+- PC: oyun kendi penceresinde, tam ekran açılır (WebView2), tarayıcı açılmaz; F11 pencere, menüde "Oyundan çık"; önceki kayıtlar taşınır. WebView2 yoksa Edge ya da Chrome ile açılır
+
 ## 1.24
 - Birlik üretilince komutan artık "hazır" demiyor, yalnız kısa bir bildirim sesi çalar
 

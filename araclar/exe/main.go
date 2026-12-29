@@ -1,5 +1,5 @@
 // Son Karargâh, Windows: tek dosyalık exe. Gömülü oyunu kullanıcının kendi klasörüne açar
-// ve Windows'ta hazır gelen Edge'i (yoksa Chrome) adres çubuksuz oyun penceresi olarak başlatır.
+// ve kendi tam ekran penceresinde gösterir (pencere.go). WebView2 yoksa Edge ya da Chrome'u oyun penceresi olarak başlatır.
 // İnternet, kurulum ve yönetici izni gerekmez.
 package main
 
@@ -96,7 +96,15 @@ func main() {
 		p = "/" + p
 	}
 	adres := (&url.URL{Scheme: "file", Path: p}).String()
-	arg := []string{"--app=" + adres, "--user-data-dir=" + filepath.Join(kok, "kayit"), "--start-maximized", "--no-first-run",
+	eski := func() { tarayici(kok, adres, sayfa) }
+	if !pencere(kok, adres, eski) {
+		eski()
+	}
+}
+
+// yedek yol: bilgisayarda WebView2 yoksa
+func tarayici(kok, adres, sayfa string) {
+	arg := []string{"--app=" + adres, "--user-data-dir=" + filepath.Join(kok, "kayit"), "--start-fullscreen", "--no-first-run",
 		"--no-default-browser-check", "--autoplay-policy=no-user-gesture-required", "--force_high_performance_gpu", "--disable-features=Translate"}
 	for _, t := range []string{`Microsoft\Edge\Application\msedge.exe`, `Google\Chrome\Application\chrome.exe`} {
 		for _, d := range []string{"ProgramFiles(x86)", "ProgramFiles", "ProgramW6432", "LOCALAPPDATA"} {

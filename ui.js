@@ -1,7 +1,7 @@
 /* Son Karargâh: arayüz, girdi, kayıt ve ana döngü. */
 /* ---------- arayüz ---------- */
 /* komutan sesi: yalnız gerçek bir Türkçe ses varsa konuşur (yoksa yabancı ses Türkçeyi anlaşılmaz okur). Cümle yarıda kesilmez; "hazır" haberleri seyrektir */
-const SURUM='1.33';let voK=true;try{voK=localStorage.getItem('ko8-vo')!='0'}catch{}
+const SURUM='1.34';let voK=true;try{voK=localStorage.getItem('ko8-vo')!='0'}catch{}
 const vo=(()=>{let last=-1e9,kt=0,son=null,hz=-1e9;const S=window.speechSynthesis,ses=()=>{try{const L=S.getVoices().filter(v=>/^tr([-_]|$)/i.test(v.lang));return L.find(v=>v.localService)||L[0]}catch{}};try{S&&S.getVoices()}catch{}
  return(t,acil)=>{/* yalnız saldırı uyarıları konuşulur; birlik cevapları ve haberler yazıyla gelir */if(!acil||!ac||!S||!voK)return;const n=performance.now(),V=ses();if(!V||n-last<2500&&!acil)return;const uret=/ hazır$/.test(t);if(uret&&n-hz<12000)return;if(son){if(!acil||son.a)return;try{S.cancel()}catch{}}
   try{const u=new SpeechSynthesisUtterance(t);u.voice=V;u.lang=V.lang;u.rate=1.05;u.pitch=.95;u.volume=.7;u.a=acil?1:0;last=n;if(uret)hz=n;clearTimeout(kt);SES.konus(1);const bt=()=>{if(son!=u)return;son=null;clearTimeout(kt);SES.konus(0)};u.onend=u.onerror=bt;son=u;kt=setTimeout(bt,2500+t.length*110);S.speak(u)}catch{}}})();
@@ -91,17 +91,20 @@ const yuk=e=>e.k=='jet'?.15+(e.ld?0:(e.alt||0)*JALT):ud(e).q=='air'?ALT:.25;
 /* ekran noktasına en yakın varlık */
 function pickAt(sx,sy,tol){let b=null,bd=1e9;const g=ground(sx,sy);for(const e of G.e){if(!seen(e)||(e.o>=NU&&e.k!='ev'))continue;let d;const h=hAt(e.x,e.y);if(isB(e)){const s=B[e.k].s,p=proj(e.x,e.y,h+.5),q=proj(e.x+Math.cos(cam.yaw)*s*.5,e.y-Math.sin(cam.yaw)*s*.5,h+.5),R=hyp(q[0]-p[0],q[1]-p[1]),l=hyp(p[0]-sx,p[1]-sy);if(l>R*1.05&&dist({x:g[0],y:g[1]},e)>.05)continue;d=tol*.85}else{const p=proj(e.x,e.y,h+yuk(e));d=hyp(p[0]-sx,p[1]-sy);if(d>tol)continue}if(e.o>0&&e.o<NU)d-=3;if(d<bd){bd=d;b=e}}return b}
 const onScr=e=>{const p=proj(e.x,e.y,hAt(e.x,e.y)+(isB(e)?0:yuk(e)));return p[0]>0&&p[0]<vw&&p[1]>0&&p[1]<vh};
+/* çift dokunuş: o türün hepsi, tim üyesiyse bütün tim. İkinci dokunuşta birlik yürümüş olabilir, yere bakılır */
+let cft=null;
 function tap(sx,sy,touch,ek){const[x,y]=ground(sx,sy);if(!inn(x,y))return;if(mode?.t=='b'){const s=B[mode.k].s;mode.x=Math.round(x-s/2);mode.y=Math.round(y-s/2);if(!touch)build();return refresh()}
  if(mode?.t=='s'){const m=mode,X=x-(m.a[0]+m.b[0])/2,Y=y-(m.a[1]+m.b[1])/2;surBas_([m.a[0]+X,m.a[1]+Y],[m.b[0]+X,m.b[1]+Y],m.sk);return refresh()}
  if(mode?.t=='g'){mode=null;const L=selU().filter(u=>!SV[u.k]&&u.k!='kmk');if(L.length){bolge(L,x,y);AGB.emr('bolge',x,y);fx.push({k:'hl',x,y,r:2,t:0,d:.5});vo('Bölge korunuyor')}return refresh()}
  if(mode?.t=='p'){if(usePw(0,mode.k,x,y))mode=null;return refresh()}
+ {const c=cft,u=c&&!ek&&performance.now()-c.t<420&&hyp(sx-c.x,sy-c.y)<34&&I.get(c.id);cft=null;if(u&&!u.dead&&!u.o){sel=G.e.filter(e=>!e.o&&!isB(e)&&!e.dead&&(u.tn?e.tn==u.tn:e.k==u.k)).map(e=>e.id);star=false;tell((u.tn?'Bütün tim':nm(u))+' seçildi: '+sel.length);sfx('tik');return refresh()}}
  let t=pickAt(sx,sy,touch?30:20);if(t&&!t.o&&isS(t.k)&&selU().some(u=>u.k!='doz'))t=null;
  if(t&&!t.o&&!isB(t)&&ud(t).yer&&selU().some(u=>ud(u).q=='inf')&&(t.yc||[]).length<ud(t).yer){bindir(selU(),[t]);return refresh()}
  if(t&&t.k=='ev'&&!foe({o:0},t)){if(selU().some(u=>ud(u).q=='inf'))order(t.x,t.y,t);else if(t.o==0){sel=[t.id];star=false}else tell('Asker seçip bu binaya sokabilirsin')}
  else if(t&&t.o==0&&isB(t)&&selU().some(u=>u.k=='doz')&&(t.pr<1||t.hp<maxhp(t)-1))order(t.x,t.y,null);
  else if(t&&foe({o:0},t)){if(selU().length)order(x,y,t)}
  else if(t&&t.o){if(selU().length)order(x,y);else tell('Müttefikin '+F[G.p[t.o].f].n+' birliği')}
- else if(t){/* dokunuş yalnız o birliği seçer; aynı tür ve tim alttaki düğmelerden, Shift ile ekle ya da çıkar */if(ek&&!isB(t)&&selU().length)sel=sel.includes(t.id)?sel.filter(i=>i!=t.id):[...sel,t.id];else sel=[t.id];star=false;if(!isB(t))vo(rnd(SEL[t.k]));sfx('tik')}
+ else if(t){/* dokunuş yalnız o birliği seçer; aynı tür ve tim alttaki düğmelerden, Shift ile ekle ya da çıkar */if(ek&&!isB(t)&&selU().length)sel=sel.includes(t.id)?sel.filter(i=>i!=t.id):[...sel,t.id];else{sel=[t.id];if(!isB(t))cft={id:t.id,x:sx,y:sy,t:performance.now()}}star=false;if(!isB(t))vo(rnd(SEL[t.k]));sfx('tik')}
  else if(selU().length)order(x,y);else{const b=selB();if(b&&Object.values(U).some(u=>u.from==b.k)){const q=freeNear(x,y);b.rx=q[0];b.ry=q[1];AGB.emr('topla',b.id,q[0],q[1]);tell('Toplanma noktası ayarlandı')}}refresh()}
 /* ---------- girdi ---------- */
 const pts=new Map;let drag=null,pinch=null;/* dik tutulan telefonda bütün oyun yan yatar; dokunuşlar da çevrilir */

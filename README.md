@@ -49,6 +49,11 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.34
+- Birliğe çift tıklayınca (telefonda çift dokununca) aynı türün hepsi, tim üyesinde bütün tim seçilir
+- Uzaktan ateş eden düşman aracı artık görünür: birliğini vuran araç sisin içinde de olsa birkaç saniye aydınlanır
+- Telefonda en uzak bakışta ekran köşesinde kalan birlikler ve ağaçlar da çizilir
+
 ## 1.33
 - Arkadaşınla oyna: aynı Wi-Fi'da iki cihaz (telefon ve PC karışık), karşılıklı ya da aynı takımda, istenirse bilgisayar ordularıyla. Kod: `ag.js` (eşitleme), `Ag.java` ve `araclar/exe/ag.go` (bağlantı, kapı 47624)
 - Çok oyunculu savaşta başlangıç parası sabit 50.000

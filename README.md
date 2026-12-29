@@ -49,6 +49,13 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.41
+
+- Yere ateş: bilgisayarda Ctrl basılıyken tıkla, telefonda "Yere ateş" komutu ya da ekran tuşu
+- Füzelerin arkasında duman, daha ince alev ve ışık
+- Namlu alevi her mermide yanıp söner, yere hafif ışık vurur
+- Kısa mermi izleri, merminin değdiği noktada ufak kıvılcım
+
 ## 1.40
 - Telefonda kamera kolu: sağa sola döndürür, yukarı aşağı bakış açısını eğer, iki kez dokununca ilk haline döner
 - Telefonda yürütme kolu: seçili birlikleri ittiğin yöne yürütür, seçim yoksa haritayı kaydırır

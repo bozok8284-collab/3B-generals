@@ -42,7 +42,7 @@ const yeniKod=()=>String(1e5+crypto.getRandomValues(new Uint32Array(1))[0]%9e5);
 /* eşitlenen alanlar; dizi ve nesne olanlar yazı olarak karşılaştırılır */
 const AL_=['k','o','hp','ord','tg','kl','car','dl','pi','am','ld','hb','sl','gd','tn','yc','job','jl','hold','gn','pr','q','qp','rx','ry','rep','g','cs'],NS=new Set(['ord','gd','yc','jl','q','g']),y2=v=>Math.round(v*100)/100;
 const deg=(e,f)=>{const v=e[f];if(f=='hp')return Math.ceil(v);if(f=='pr')return v==null?null:v>=1?1:Math.floor(v*50)/50;if(f=='qp'||f=='rx'||f=='ry')return v==null?null:Math.round(v*20)/20;
- if(NS.has(f)){if(!v||Array.isArray(v)&&!v.length&&f!='q'&&f!='g')return null;if(f=='ord')return JSON.stringify([v.id||0,y2(v.x||0),y2(v.y||0),v.fx==null?null:y2(v.fx),v.fy==null?null:y2(v.fy),v.m||0,v.en||0,v.bin||0,v.gz||0,v.z||0]);if(f=='gd')return JSON.stringify(v.map(y2));if(f=='g')return JSON.stringify(v.map(q=>q.k));return JSON.stringify(v)}return v===undefined?null:v};
+ if(NS.has(f)){if(!v||Array.isArray(v)&&!v.length&&f!='q'&&f!='g')return null;if(f=='ord')return JSON.stringify([v.id||0,y2(v.x||0),y2(v.y||0),v.fx==null?null:y2(v.fx),v.fy==null?null:y2(v.fy),v.m||0,v.en||0,v.bin||0,v.gz||0,v.z||0,v.at||0]);if(f=='gd')return JSON.stringify(v.map(y2));if(f=='g')return JSON.stringify(v.map(q=>q.k));return JSON.stringify(v)}return v===undefined?null:v};
 const temiz=e=>{const q={};for(const k in e)if(k[0]!='_'&&k!='seen')q[k]=e[k];return q};
 const OF=['inc','rt','rk','xp','pts','sc','up','kill','lost','lb','out'],oyn=p=>{const q={pw:p.pw};for(const f of OF)if(p[f]!=null)q[f]=p[f];return q};
 /* ---------- ev sahibi ---------- */
@@ -66,10 +66,10 @@ const KOM={
  kapi:(k,i)=>{const e=bn(i);if(e&&e.k=='sur')kapiYap(e)},uret:(k,t,i)=>UD[G.p[1].f][t]&&train(1,t,bn(i)),aras:(k,t,i)=>UP[t]&&bn(i)?.k==UP[t].from&&bn(i).pr>=1&&research(1,t,bn(i)),vaz:(k,i)=>bn(i)&&abort(bn(i)),iptal:(k,i)=>cancel(1,bn(i)),sat:(k,i)=>bn(i)&&bn(i).k!='ev'&&sat(1,bn(i)),
  bosalt:(k,i)=>{const e=bn(i);if(e&&e.k=='ev')evict(e)},in:(k,i)=>{const v=I.get(i);if(v&&v.o==1&&!isB(v)){inis(v);v.ord=null}},bin:(k,L)=>Array.isArray(L)&&binE(k,L.map(i=>I.get(i)).filter(v=>v&&v.o==1&&!isB(v)&&ud(v).yer)),
  guc:(k,t,x,y)=>(t=='sw'||PW[t])&&usePw(1,t,say(x,0,N),say(y,0,N)),gucAc:(k,t)=>PW[t]&&gucAc(1,t),topla:(k,i,x,y)=>{const e=bn(i);if(e){e.rx=say(x,0,N-.01);e.ry=say(y,0,N-.01)}},
- grup:(k,n)=>{n=say(n,0,9)|0;for(const e of G.e)if(e.o==1&&e.gn==n)e.gn=0;for(const u of k)u.gn=n},mevzi:k=>mevzi(k),dagil:k=>dagil(k),dur:k=>dur(k),birak:k=>{for(const u of k){u.ord=null;u.tg=0}},bolge:(k,x,y)=>bolge(k.filter(u=>!SV[u.k]&&u.k!='kmk'),say(x,0,N),say(y,0,N))};
+ grup:(k,n)=>{n=say(n,0,9)|0;for(const e of G.e)if(e.o==1&&e.gn==n)e.gn=0;for(const u of k)u.gn=n},mevzi:k=>mevzi(k),yer:(k,x,y)=>yerEmir(k,say(x,0,N-.01),say(y,0,N-.01)),dagil:k=>dagil(k),dur:k=>dur(k),birak:k=>{for(const u of k){u.ord=null;u.tg=0}},bolge:(k,x,y)=>bolge(k.filter(u=>!SV[u.k]&&u.k!='kmk'),say(x,0,N),say(y,0,N))};
 const bn=i=>{const e=I.get(i);return e&&isB(e)&&e.o==1&&!e.dead?e:null};
 function yap(m){if(!Object.hasOwn(KOM,m.k)||!Array.isArray(m.a)||!Array.isArray(m.s)||G.over||G.p[1].out)return;KS=m.s.filter(i=>{const e=I.get(i);return e&&e.o==1&&!e.dead});if(m.k=='git'){m.a[0]=say(m.a[0],0,N-.01);m.a[1]=say(m.a[1],0,N-.01)}
- const us=KS.map(i=>I.get(i)).filter(e=>!isB(e));try{if(us.length||!/^(git|mevzi|dagil|dur|birak|bolge|grup|bin)$/.test(m.k))KOM[m.k](us,...m.a)}catch(x){console.error(x)}KS=[]}
+ const us=KS.map(i=>I.get(i)).filter(e=>!isB(e));try{if(us.length||!/^(git|yer|mevzi|dagil|dur|birak|bolge|grup|bin)$/.test(m.k))KOM[m.k](us,...m.a)}catch(x){console.error(x)}KS=[]}
 /* misafir gidince ordusunu bilgisayar sürdürür, dönerse geri alır */
 function bota(v){if(!oyunda()||rol!='ev'||G.over||G.p[1].out||!!G.ai[1]==v)return;if(v){G.ai[1]={n:1,atk:G.t+90,hit:null};G.p[1].z=1;tell('Arkadaşın yok, ordusunu bilgisayar yönetiyor',1)}else{G.ai[1]=null;delete G.p[1].z;tell('Arkadaşın geri döndü')}}
 const oyunda=()=>live&&G&&!!G.mp;
@@ -84,7 +84,7 @@ function uyg(e,i,v){const f=AL_[i];if(!f)return 0;if(f=='o'||f=='cs')v=sw(v);
  if(f=='pr'){const o=e.pr;if(v>=1){if(o<1){finishB(e);if(!e.o&&e.k=='sup')tell('Süper silah kuruldu')}e.pr=1}else if(v!=null&&(o>=1||Math.abs(v-o)>.05))e.pr=v;return e.k=='kap'}
  if(f=='qp'){if(v!=null&&Math.abs(v-e.qp)>.09)e.qp=v;return 0}
  if(deg(e,f)===v)return 0;
- if(f=='ord'){if(!v){e.ord=null;return 0}const q=JSON.parse(v),o={x:q[1],y:q[2],bt:0};['id',0,0,'fx','fy','m','en','bin','gz','z'].forEach((k,j)=>{if(k&&q[j])o[k]=q[j]});if(o.id){delete o.x;delete o.y}e.ord=o;e.st=0;return 0}
+ if(f=='ord'){if(!v){e.ord=null;return 0}const q=JSON.parse(v),o={x:q[1],y:q[2],bt:0};['id',0,0,'fx','fy','m','en','bin','gz','z','at'].forEach((k,j)=>{if(k&&q[j])o[k]=q[j]});if(o.id){delete o.x;delete o.y}e.ord=o;e.st=0;return 0}
  if(f=='g'){e.g=JSON.parse(v||'[]').map(k=>({k,cd:0}));return 0}
  if(f=='k'){if(!B[v]&&!UD[G.p[e.o]?.f]?.[v])return 0;e.k=v;return 1}
  if(f=='o'&&v!=NU&&!G.p[v])return 0;

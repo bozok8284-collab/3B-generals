@@ -49,6 +49,11 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.28
+- Görüntü: aşınmış doğal kayalar, doğal kenarlı toprak yollar, belirgin yamaç dokusu, sık çimen, aydınlık araçlar, yeni renk tonu
+- Bilgisayarda köşe gölgeleri tam çözünürlükte
+- Haritalarda çok daha az tepe ve kayalık
+
 ## 1.27
 - Menüler ekranın boyuna göre şekil alır; "Savaşı başlat" her cihazda görünür, çentik payı bırakılır, büyük ekranda yazılar büyür
 

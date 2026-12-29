@@ -1,4 +1,4 @@
-/* Kızıl Ova 3B: kurallar, ekonomi, savaş ve bilgisayar rakip. */
+/* Son Karargâh: kurallar, ekonomi, savaş ve bilgisayar rakip. */
 let N=48;
 const $=i=>document.getElementById(i),TAU=Math.PI*2,hyp=Math.hypot,clamp=(v,a,b)=>v<a?a:v>b?b:v;
 /* ---------- veri ---------- */

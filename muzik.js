@@ -1,4 +1,4 @@
-/* Kızıl Ova 3B: ülke marşları. Kayıt yok: her parça bir kez çevrimdışı üretilir, sonra döngüyle çalar, oyun sırasında işlemciyi yormaz. */
+/* Son Karargâh: ülke marşları. Kayıt yok: her parça bir kez çevrimdışı üretilir, sonra döngüyle çalar, oyun sırasında işlemciyi yormaz. */
 const MUS=(()=>{
 const NT={C:0,'C#':1,Db:1,D:2,Eb:3,E:4,F:5,'F#':6,G:7,'G#':8,Ab:8,A:9,Bb:10,B:11},midi=n=>{const m=/^([A-G][#b]?)(\d)$/.exec(n);return NT[m[1]]+12*(+m[2]+1)},hz=m=>440*2**((m-69)/12);
 /* ezgiler: nota ve süre (sekizlik); her ölçü 8 birim. Hepsi bu oyun için yazıldı. */

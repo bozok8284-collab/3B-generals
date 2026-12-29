@@ -1,4 +1,4 @@
-/* Kızıl Ova 3B: ses. Silah, patlama, yıkım ve ateş gerçek kayıtlardan gelir (ses-kayit.js); kalan birkaç ses hesaplanır. Motor ve egzoz sesi yoktur. */
+/* Son Karargâh: ses. Silah, patlama, yıkım ve ateş gerçek kayıtlardan gelir (ses-kayit.js); kalan birkaç ses hesaplanır. Motor ve egzoz sesi yoktur. */
 const SES=(()=>{
 /* üretici: arka planda (Worker) da çalışabilsin diye kendi kendine yeter */
 const MK=()=>{const SR=32000,R=Math.random,E=Math.exp,P2=Math.PI*2;

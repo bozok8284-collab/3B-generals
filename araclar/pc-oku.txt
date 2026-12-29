@@ -1,7 +1,7 @@
-KIZIL OVA 3B - PC sürümü 1.8
+SON KARARGÂH - PC sürümü 1.9
 
 NASIL AÇILIR
-KizilOva3B.exe dosyasına çift tıkla. Kurulum ve internet gerekmez.
+SonKarargah.exe dosyasına çift tıkla. Kurulum ve internet gerekmez.
 Windows "bilgisayarınızı korudu" derse: Ek bilgi, sonra Yine de çalıştır.
 (Exe'nin ücretli yayıncı imzası olmadığı için sorar.)
 Tam ekran: F11. Kapatmak için pencerenin X'i ya da Alt+F4.

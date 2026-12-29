@@ -1,4 +1,4 @@
-// Kızıl Ova 3B, Windows: tek dosyalık exe. Gömülü oyunu kullanıcının kendi klasörüne açar
+// Son Karargâh, Windows: tek dosyalık exe. Gömülü oyunu kullanıcının kendi klasörüne açar
 // ve Windows'ta hazır gelen Edge'i (yoksa Chrome) adres çubuksuz oyun penceresi olarak başlatır.
 // İnternet, kurulum ve yönetici izni gerekmez.
 package main
@@ -26,7 +26,7 @@ var paket []byte
 
 func ileti(s string) {
 	t, _ := syscall.UTF16PtrFromString(s)
-	b, _ := syscall.UTF16PtrFromString("Kızıl Ova 3B")
+	b, _ := syscall.UTF16PtrFromString("Son Karargâh")
 	syscall.NewLazyDLL("user32.dll").NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(t)), uintptr(unsafe.Pointer(b)), 0x30)
 }
 

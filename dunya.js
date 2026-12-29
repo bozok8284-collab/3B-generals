@@ -1,4 +1,4 @@
-/* Kızıl Ova 3B: ülkeler ve harita çeşitleri. sim.js'ten önce yüklenir. */
+/* Son Karargâh: ülkeler ve harita çeşitleri. sim.js'ten önce yüklenir. */
 /* c renk, m model ailesi, u: başka aileden gelen araçlar, cam kamuflaj, pal boya (h açık, d koyu, w duvar), bp bina boyası, z ülke farkı, ad birlik adları */
 const ULK={
  cin:{n:'Çin',c:'#ff3b24',d:'#9c1408',t:'Ucuz ve kalabalık ordu',sw:'Dongfeng füzeleri',m:'demir',u:{oz:'atlas',ek:'turk',jet:'atlas',cip:'turk',hel:'turk'},cam:3,ek:1,pal:{h:'#6d7a52',d:'#3b4630',w:'#8a8270'},bp:{h:'#8a5148',d:'#4a3a34',w:'#a09684'},z:{all:{c:.86},inf:{t:.8}},

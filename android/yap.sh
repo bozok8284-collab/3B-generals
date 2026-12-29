@@ -1,7 +1,7 @@
 #!/bin/bash
 # APK üretir. Gerekenler (Ubuntu): apt install aapt apksigner zipalign dalvik-exchange android-sdk-platform-23
 # Kullanım: ANAHTAR=/yol/anahtar.jks PAROLA=... android/yap.sh cikti.apk   (anahtar depoya konmaz)
-# android/doku-astc/ depoda yok (büyük, araclar/doku3.py üretir); hazır hali APK içinde: unzip -j apk/KizilOva3B.apk "assets/oyun/doku/*.astc" -d android/doku-astc
+# android/doku-astc/ depoda yok (büyük, araclar/doku3.py üretir); hazır hali APK içinde: unzip -j apk/SonKarargah.apk "assets/oyun/doku/*.astc" -d android/doku-astc
 set -e
 cd "$(dirname "$0")"; OUT=$(realpath -m "${1:?çıktı yolu}"); T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 J=/usr/lib/android-sdk/platforms/android-23/android.jar

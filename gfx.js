@@ -1,4 +1,4 @@
-/* Kızıl Ova 3B: görüntü katmanı (three.js r128). Harita x,y → dünya x,z; yükseklik y. */
+/* Son Karargâh: görüntü katmanı (three.js r128). Harita x,y → dünya x,z; yükseklik y. */
 const cv=$('cv'),ov=$('ov'),o2=ov.getContext('2d');
 const R3=new THREE.WebGLRenderer({canvas:cv,antialias:(()=>{try{return localStorage.getItem('ko5-q')=='haf'}catch{return false}})(),alpha:true,powerPreference:'high-performance'});
 R3.outputEncoding=THREE.sRGBEncoding;R3.toneMapping=THREE.ACESFilmicToneMapping;R3.toneMappingExposure=.36;R3.shadowMap.enabled=true;R3.shadowMap.autoUpdate=false;R3.shadowMap.type=THREE.PCFSoftShadowMap;

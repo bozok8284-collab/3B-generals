@@ -1,4 +1,4 @@
-/* Kızıl Ova 3B: bölümler, madalya, kalıcı seviyeler ve kilit açma. İlerleme bu tarayıcıda saklanır. */
+/* Son Karargâh: bölümler, madalya, kalıcı seviyeler ve kilit açma. İlerleme bu tarayıcıda saklanır. */
 const st5=(x,y,R,a=0)=>'M'+[...Array(10).keys()].map(i=>{const q=a+i*Math.PI/5,r=i%2?R*.382:R;return(x+Math.cos(q)*r).toFixed(2)+' '+(y+Math.sin(q)*r).toFixed(2)}).join('L')+'z';
 const BOL=(()=>{
 /* [ad, harita, rakipler (g Gölge, 1 ve 2 öbür iki ülke), zorluk, dayanma dakikası ya da 0, yıldız süresi (dk), yıldız için en çok kayıp] */
@@ -8,7 +8,7 @@ const M=[
 ['Tuz gölü',48,'1',1,0,12,50],['Kervan yolu',72,'g2',0,0,18,65],['Rüzgârlı geçit',48,'2',1,8,0,50],['Çelik yağmuru',72,'1',1,0,16,65],['Kara burç',72,'12',1,0,20,80],
 ['Yanık ova',48,'g',1,0,12,60],['Çift cephe',72,'g1',1,0,20,85],['Son sığınak',48,'1',2,8,0,65],['Bozkır fırtınası',72,'2',1,0,16,75],['Üç bayrak',96,'g12',0,0,24,110],
 ['Taş köprü',48,'2',2,0,14,70],['Kum denizi',72,'g2',1,0,20,95],['Çember',72,'12',1,10,0,80],['Yıldırım',48,'1',2,0,13,75],['Demir dağ',72,'12',1,0,20,105],
-['Sessiz şehir',72,'g1',2,0,20,110],['Uzun gece',72,'2',2,12,0,90],['Kırık kalkan',72,'g2',2,0,20,110],['Son geçit',72,'12',2,0,22,120],['Kızıl Ova',96,'g12',2,0,28,160]];
+['Sessiz şehir',72,'g1',2,0,20,110],['Uzun gece',72,'2',2,12,0,90],['Kırık kalkan',72,'g2',2,0,20,110],['Son geçit',72,'12',2,0,22,120],['Son Karargâh',96,'g12',2,0,28,160]];
 /* hangi araç kaçıncı bölüm bitince açılır */
 const UNL={dtk:3,krt:6,grd:7,fzk:6,zdt:8,ckt:12,kkt:17,nkt:16,nk6:18,mkn:1,haf:2,bmc:3,rob:5,alt:6,tes:8,agr:9,avc:9,rmp:13,bal:15,kes:2,sih:2,zpt:3,onr:4,hsv:5,hvn:5,alv:7,kmk:7,emp:11,tar:1,tic:2,obu:3,hav:4,hel:4,fuz:5,jet:6,oz:8,ek:10,top:12,laz:14,sup:16};
 const TRK=[['er','Piyade'],['rok','Roketçi'],['cip','Zırhlı araç'],['tan','Tank'],['obu','Obüs'],['kam','Kamyon ve dozer'],['hel','Helikopter'],['jet','Savaş uçağı'],['oz',''],['ek',''],['sav','Savunma','tar'],['hq','Binalar','hq']];

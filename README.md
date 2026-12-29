@@ -1,6 +1,6 @@
 # 3B-generals
 
-**Kızıl Ova 3B**: tarayıcıda çalışan, C&C Generals tarzında 3 boyutlu strateji oyunu. Çizimler, modeller ve isimler özgündür; EA dosyası içermez.
+**Son Karargâh**: tarayıcıda çalışan, C&C Generals tarzında 3 boyutlu strateji oyunu. Çizimler, modeller ve isimler özgündür; EA dosyası içermez.
 
 ## Çalıştırma
 
@@ -14,11 +14,11 @@ Adres: http://localhost:8123 (three.js internetten yüklenir; `index.html` doğr
 
 ## Android (APK)
 
-Hazır paket: [`apk/KizilOva3B.apk`](apk/KizilOva3B.apk). İnternetsiz çalışır, Android 7.0 ve üstü gerekir. Yeniden üretmek için `android/yap.sh` (gerekenler dosyanın başında yazar). İmza anahtarı depoda tutulmaz.
+Hazır paket: [`apk/SonKarargah.apk`](apk/SonKarargah.apk). İnternetsiz çalışır, Android 7.0 ve üstü gerekir. Yeniden üretmek için `android/yap.sh` (gerekenler dosyanın başında yazar). İmza anahtarı depoda tutulmaz.
 
 ## PC (exe)
 
-`pc/KizilOva3B.exe`: çift tıkla, oyun kendi penceresinde açılır. Kurulum ve internet gerekmez. Exe oyunu `%LOCALAPPDATA%\KizilOva3B` klasörüne açar ve Windows'taki Edge'i (yoksa Chrome) oyun penceresi olarak başlatır. `pc/KizilOva3B-PC.zip` içinde exe, kullanım notu ve yedek `OYNA.html` bulunur. İkisini de `araclar/pc.sh` üretir, exe'nin kaynağı `araclar/exe/main.go`.
+`pc/SonKarargah.exe`: çift tıkla, oyun kendi penceresinde açılır. Kurulum ve internet gerekmez. Exe oyunu `%LOCALAPPDATA%\KizilOva3B` klasörüne açar ve Windows'taki Edge'i (yoksa Chrome) oyun penceresi olarak başlatır. `pc/SonKarargah-PC.zip` içinde exe, kullanım notu ve yedek `OYNA.html` bulunur. İkisini de `araclar/pc.sh` üretir, exe'nin kaynağı `araclar/exe/main.go`.
 
 ## Dosyalar
 
@@ -45,6 +45,10 @@ Hazır paket: [`apk/KizilOva3B.apk`](apk/KizilOva3B.apk). İnternetsiz çalış�
 Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının kaynakları `ses-kayit.js` dosyasının başında yazar.
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
+
+## 1.9
+
+- Oyunun yeni adı Son Karargâh (eskisi Kızıl Ova 3B). Kayıtlar kaybolmasın diye Android paket kimliği ve PC kayıt klasörü eski adıyla kaldı.
 
 ## 1.8
 

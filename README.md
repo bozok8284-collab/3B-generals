@@ -16,6 +16,10 @@ Adres: http://localhost:8123 (three.js internetten yüklenir; `index.html` doğr
 
 Hazır paket: [`apk/KizilOva3B.apk`](apk/KizilOva3B.apk). İnternetsiz çalışır, Android 7.0 ve üstü gerekir. Yeniden üretmek için `android/yap.sh` (gerekenler dosyanın başında yazar). İmza anahtarı depoda tutulmaz.
 
+## PC (zip)
+
+`pc/KizilOva3B-PC.zip`: ayıkla, `OYNA.html` dosyasına çift tıkla. Kurulum ve internet gerekmez. Paketi `araclar/pc.sh` üretir.
+
 ## Dosyalar
 
 | Dosya | İçerik |

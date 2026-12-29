@@ -1,0 +1,27 @@
+KIZIL OVA 3B - PC sürümü 1.4
+
+NASIL AÇILIR
+1. Zip dosyasına sağ tıkla, "Tümünü ayıkla" de. Zip'in içinden açma, çalışmaz.
+2. Klasördeki OYNA.html dosyasına çift tıkla.
+Kurulum ve internet gerekmez. Chrome ya da Edge önerilir. Tam ekran: F11.
+
+FARE
+Sol tık            seç, bas
+Sol tuşla sürükle  kutu çizip birlik seç
+Sağ tık            seçili birlikleri gönder ya da saldırt
+Sağ tuşla sürükle  haritayı kaydır
+Orta tuşla sürükle kamerayı döndür
+Tekerlek           yakınlaştır, uzaklaştır
+
+KLAVYE
+W A S D ya da oklar  haritayı kaydır
+Q  E                 kamerayı döndür
+B                    dozeri seç
+T                    bütün birlikleri seç
+H                    üsse dön
+X                    seçili birlikleri durdur
+P                    oyunu duraklat
+Esc                  seçimi bırak
+
+Görüntü takılırsa menüden "Otomatik" ya da "Hafif" kaliteyi seç.
+Kayıtlar tarayıcıda durur: klasörü taşırsan ya da başka tarayıcıyla açarsan görünmez.

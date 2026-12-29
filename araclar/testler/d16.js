@@ -1,0 +1,9 @@
+// kalabalık savaş yükü: node d16.js PORT adet
+const{chromium}=require('playwright');const fs=require('fs');const[,,PORT,n]=process.argv;
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});const p=await(await b.newContext({viewport:{width:745,height:395}})).newPage();
+await p.route('**/three.min.js',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync('/home/user/3b-generals/android/ek/three.min.js')}));await p.route('**/fonts.g*/**',r=>r.abort());p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,600)));
+await p.addInitScript(()=>{window.__lockQ=1;window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),window.__dur?1e8:window.__doku==1?1e3:400)});
+await p.goto('http://localhost:'+PORT+'/index.html');await p.waitForFunction(()=>window.__doku==1&&typeof newGame!='undefined',null,{timeout:45000,polling:250});
+console.log(PORT,JSON.stringify(await p.evaluate(n=>{window.__dur=1;setL(2);newGame('turk',1,1234,72,1);live=true;document.querySelector('#veil').hidden=true;const h=G.e.find(e=>e.k=='hq'&&!e.o),x=h.x+8,y=h.y-8,K=['tan','tan','obu','zpt','cip','er','rok','hel','oz','jet'];
+for(let i=0;i<n;i++)for(const o of[0,1]){const e=addU(o,K[i%10],x+(i%10)*.7-3+o*5,y+(i/10|0)*.8-(o*5))||G.e[G.e.length-1];e.hp=1e6}
+cam.x=x+1;cam.y=y;const R={};R3.info.autoReset=false;for(const z of[11,18]){cam.z=z;setCam();fog();vis.fill(1);draw(.016);let s=0,g=performance.now();for(let i=0;i<30;i++)step(1/30);s=(performance.now()-g)/30;vis.fill(1);R3.info.reset();g=performance.now();for(let i=0;i<4;i++)draw(.016);R['z'+z]={ucgen:R3.info.render.triangles/4|0,cizim:R3.info.render.calls/4|0,js:+((performance.now()-g)/4).toFixed(1),adim:+s.toFixed(2)}}return R},+n)));await b.close()})()

@@ -45,6 +45,15 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.5 sürümü
+
+- Savaş uçakları ve helikopterler baştan çizildi: yuvarlak hatlı gövde, gerçek kanat biçimleri, ülkeye göre ayrı tipler; dönüşte yana yatarlar
+- Tanklar, zırhlı araçlar, obüsler, Korkut ve kamyonlar baştan çizildi; bütün araçların lastiği, paleti, camı ve farı yenilendi
+- Uçak, araç ve askerler küçüldü; namlu ateşi sadeleşti
+- Hava düğmesi (`U` tuşu): önce uçakları, sonra helikopterleri, sonra ikisini birden seçer
+- Alan koruma: uçakları seç, Koru'ya bas, haritaya dokun. Bölgede döner, gireni vurur, cephanesini doldurup geri gelirler
+- Menüde ülke, harita ve diğer seçenekler açılır kutu oldu
+
 ## 1.4 sürümü
 
 - 20 harita çeşidi (`dunya.js` içindeki `HAR`): çöl, çayır, nehir, göller, kar, volkan, kanyon, bataklık, takımada, gece ve diğerleri. Su, lav ve buzdan kara birlikleri geçemez, yollar geçit olur

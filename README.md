@@ -49,6 +49,12 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.40
+- Telefonda kamera kolu: sağa sola döndürür, yukarı aşağı bakış açısını eğer, iki kez dokununca ilk haline döner
+- Telefonda yürütme kolu: seçili birlikleri ittiğin yöne yürütür, seçim yoksa haritayı kaydırır
+- Kolların ve tuşların görünürlüğü ayarlanır, istenirse kapatılır
+- Telefonda ekran tuşları: altı tuşa kendi seçtiğin komutu ata (Ayarlar, Ekran tuşları ya da tuşa basılı tut)
+
 ## 1.39
 - PC'de Tab basılıyken fareyi yukarı aşağı oynatmak kameranın bakış açısını eğer: yukarı daha yatay, aşağı daha tepeden
 

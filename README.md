@@ -49,6 +49,10 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.21
+- Araçlar vardıkları yerde birbirinin etrafında dönüp durmuyor: yeri doluysa en yakın boş yerde durur
+- "Koru" emrinde de araçlar yerine yerleşip bekler, araçlar daha aralıklı dizilir
+
 ## 1.20
 - Art arda atılan füzelerin ışığı artık birikmiyor. Işık her karede yeniden ekleniyordu, hızlı bilgisayarda üst üste binip ekranı beyazlatıyordu. Şimdi 30, 60 ve 144 FPS'te aynı
 - Art arda patlamalarda parlama kısılıyor

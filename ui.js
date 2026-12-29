@@ -87,7 +87,7 @@ const onScr=e=>{const p=proj(e.x,e.y,hAt(e.x,e.y)+(isB(e)?0:yuk(e)));return p[0]
 let lastTap=[0,0];
 function tap(sx,sy,touch){const[x,y]=ground(sx,sy);if(!inn(x,y))return;if(mode?.t=='b'){const s=B[mode.k].s;mode.x=Math.round(x-s/2);mode.y=Math.round(y-s/2);if(!touch)build();return refresh()}
  if(mode?.t=='s'){const m=mode,X=x-(m.a[0]+m.b[0])/2,Y=y-(m.a[1]+m.b[1])/2;surBas_([m.a[0]+X,m.a[1]+Y],[m.b[0]+X,m.b[1]+Y],m.sk);return refresh()}
- if(mode?.t=='g'){mode=null;const L=selU().filter(u=>!SV[u.k]&&u.k!='kmk');L.forEach((u,i)=>{const r=u.k=='jet'||L.length<2?0:Math.sqrt(i)*.8;u.ord=null;u.tg=0;u.zt=0;u.gd=[clamp(x+Math.cos(i*2.4)*r,1,N-1),clamp(y+Math.sin(i*2.4)*r,1,N-1)]});if(L.length){fx.push({k:'hl',x,y,r:2,t:0,d:.5});vo('Bölge korunuyor')}return refresh()}
+ if(mode?.t=='g'){mode=null;const L=selU().filter(u=>!SV[u.k]&&u.k!='kmk');const ar=clamp(Math.max(0,...L.map(u=>ud(u).q=='veh'?ud(u).z:0))*2.05,.8,1.12);dizi(L,[x,y],ar).forEach((u,i)=>{const r=u.k=='jet'||L.length<2?0:Math.sqrt(i)*ar;u.ord=null;u.tg=0;u.zt=0;u.gd=[clamp(x+Math.cos(i*2.4)*r,1,N-1),clamp(y+Math.sin(i*2.4)*r,1,N-1)]});if(L.length){fx.push({k:'hl',x,y,r:2,t:0,d:.5});vo('Bölge korunuyor')}return refresh()}
  if(mode?.t=='p'){if(usePw(0,mode.k,x,y))mode=null;return refresh()}
  let t=pickAt(sx,sy,touch?30:20);if(t&&!t.o&&isS(t.k)&&selU().some(u=>u.k!='doz'))t=null;
  if(t&&!t.o&&!isB(t)&&ud(t).yer&&selU().some(u=>ud(u).q=='inf')&&(t.yc||[]).length<ud(t).yer){bindir(selU(),[t]);return refresh()}

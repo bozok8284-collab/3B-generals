@@ -261,15 +261,16 @@ function unit(u,dt){const D=ud(u);u.cd-=dt;u.shot=Math.max(0,u.shot-dt);u.rec=Ma
  let o=u.ord,t=u.tg&&I.get(u.tg);if(t&&(t.dead||hidden(t)))t=null;
  if(o&&o.id){t=I.get(o.id);if(!t||t.dead||hidden(t)){u.ord=o=null;t=null}}
  else if(u.sc<=0){u.sc=.35+Math.random()*.15;const R=o&&o.m?D.r:Math.max(D.r+1.5,5.5);const n=acquire(u,R);if(!t||dist(u,t)>R+1||(n&&isB(t)&&!isB(n)))t=n}
- if(t&&u.gd&&!o&&hyp(u.x-u.gd[0],u.y-u.gd[1])>6.5)t=null;if(!t&&!o&&u.gd&&!biner(u)&&hyp(u.x-u.gd[0],u.y-u.gd[1])>1.4)u.ord=o={x:u.gd[0],y:u.gd[1]};
+ if(t&&u.gd&&!o&&hyp(u.x-u.gd[0],u.y-u.gd[1])>6.5)t=null;if(!t&&!o&&u.gd&&!biner(u)&&hyp(u.x-u.gd[0],u.y-u.gd[1])>1.4)u.ord=o={x:u.gd[0],y:u.gd[1],gz:1};
  if(u.dv){const w=I.get(u.dv);if(!w||w.dead||G.t>u.dvt||!o&&!t)u.dv=0;else{u.st=0;if(o)o.bt=0;if(!t||t.id==w.id||dist(u,t)>D.r)t=w}}
  u.tg=t?t.id:0;
  if(t){const d=dist(u,t),inR=d<=D.r&&gorS(u,t);u.ta=turn(u.ta,Math.atan2(t.y-u.y,t.x-u.x),dt*7);if(inR&&u.cd<=0&&can(u,t))shoot(u,t);
   if(!(o&&o.m)){if(!inR)go(u,isB(t)?clamp(u.x,t.x-1,t.x+1):t.x,isB(t)?clamp(u.y,t.y-1,t.y+1):t.y,dt,t);return}}
  else u.ta=turn(u.ta,u.a,dt*4);
- if(o)u.yl=null;if(o&&!o.id){const d=hyp(o.x-u.x,o.y-u.y);if(d<.25){u.ord=null;if(o.m)u.gd=[o.x,o.y];return}const x=u.x,y=u.y;if(d<(o.bd??1e9)-.15){o.bd=d;o.bt=0}else o.bt+=dt*(u.dn?.3:1);go(u,o.x,o.y,dt,o);
-  if(hyp(u.px-u.x||0,u.py-u.y||0)<D.v*dt*.35)u.st+=dt*(u.dn?.3:1);else u.st=Math.max(0,u.st-dt);if(u.st>(d<2.5?.5:o.m?20:5)||d<4.5&&o.bt>2){u.st=0;u.ord=null;if(o.m&&d<4.5)u.gd=[u.x,u.y]}u.px=x;u.py=y}else if(!o&&u.yl)cekil(u,dt)}
-function cekil(u,dt){const q=u.yl;if(u.ord||G.t>q.t||G.t<q.t-9||hyp(q.x-u.x,q.y-u.y)<.14){u.yl=null;if(u.gd)u.gd=[u.x,u.y];return}go(u,q.x,q.y,dt)}
+ if(o)u.yl=null;if(o&&!o.id){const d=hyp(o.x-u.x,o.y-u.y);if(d<(D.q=='veh'?.32:.25)){u.ord=null;if(o.m)u.gd=[o.x,o.y];return}const x=u.x,y=u.y,a0=u.a;if(d<(o.bd??1e9)-.15){o.bd=d;o.bt=0}else o.bt+=dt*(u.dn&&d>2.5?.3:1);go(u,o.x,o.y,dt,o);
+  /* varacağı yer doluysa etrafında dönüp durmaz: yakınında bir tam dönüşe varmadan durur */if(D.q=='veh'&&d<4.5)o.dv=(o.dv||0)+Math.abs(turn(0,u.a-a0,9));
+  if(hyp(u.px-u.x||0,u.py-u.y||0)<D.v*dt*.35)u.st+=dt*(u.dn?.3:1);else u.st=Math.max(0,u.st-dt);if(u.st>(d<2.5?.5:o.m?20:5)||d<4.5&&o.bt>2||d<1.7&&o.bt>.9||o.dv>(d<2.6?3.2:3.8)){u.st=0;u.ord=null;/* koruduğu yer de burası olur, yoksa sürekli geri dönmeye çalışır */if((o.m||o.gz)&&d<4.5)u.gd=[u.x,u.y]}u.px=x;u.py=y}else if(!o&&u.yl)cekil(u,dt)}
+function cekil(u,dt){const q=u.yl;if(u.ord||G.t>q.t||G.t<q.t-9||hyp(q.x-u.x,q.y-u.y)<.14){u.yl=null;if(u.gd)u.gd=[u.x,u.y];return}const a=u.a;go(u,q.x,q.y,dt);q.dv=(q.dv||0)+Math.abs(turn(0,u.a-a,9));if(q.dv>1.8)q.t=0}
 /* dozer: şantiyeye gider, kurar ya da onarır */
 function finishB(e){e.pr=1;fc.clear();KPT=-2;if(!e.o&&isS(e.k)){if(!G.e.some(q=>!q.o&&isS(q.k)&&q.pr<1)){sfx('ok');vo('Surlar hazır')}}else if(!e.o){sfx('ok');vo(ud(e).n+' hazır')}if(e.k=='ikm')addU(e.o,'kam',...exit(e))}
 const jobOf=(u,id)=>{const j=I.get(id);return j&&!j.dead&&j.o==u.o&&(j.pr<1||j.hp<maxhp(j))?j:null},jobs=u=>(u.job?1:0)+(u.jl?u.jl.length:0),taken=(u,id)=>G.e.some(q=>q.k=='doz'&&q.o==u.o&&q!=u&&!q.dead&&(q.job==id||q.jl&&q.jl.includes(id)));

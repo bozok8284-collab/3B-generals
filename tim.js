@@ -1,8 +1,6 @@
 /* Türkiye'nin özel birlikleri: iki komutanlık binası, zırhlı araçları ve 17 kişilik timleri.
    Modeller özgündür, gerçek kurum arması kullanılmaz. */
 let TIM=null;/* model kurulurken: {b:'okk'|'poh', r:rol} */
-/* rol: ad, kişi sayısı, silahı hangi askerin modelinden gelir */
-const TROL={ko:{n:'Tim komutanı',a:1,k:'er'},kn:{n:'Keskin nişancı',a:2,k:'kes'},rk:{n:'Roketatarcı',a:2,k:'rok'},mk:{n:'Makineli tüfekçi',a:2,k:'mkn'},sh:{n:'Sıhhiyeci',a:2,k:'sih'},ta:{n:'Taarruzcu',a:8,k:'er'}};
 const TBIR={okk:{n:'Özel Kuvvetler Komutanlığı',h:'#77765a',d:'#3a3c2c',w:'#8d8a78',a:'#7d2436'},poh:{n:'Polis Özel Harekât Daire Başkanlığı',h:'#2c3a52',d:'#171d29',w:'#a9adb0',a:'#2f62b8'}};
 for(const q in TBIR){PAINT[TBIR[q].h]=2;PAINT[TBIR[q].d]=2;PAINT[TBIR[q].w]=1;PAINT[TBIR[q].a]=.5}
 /* kutulardan yazı: 5x7 nokta harfler, yan yana noktalar tek kutu */
@@ -22,7 +20,7 @@ function timBina(k,h){const{b,p,pad,wall,blk,gate,tower,lampP,crate,drum,sand,fa
   /* yazı levhası */
   b.box('#2b2d22',1.5,.865,1.74,2.3,.19,.03);b.box(p.a,1.5,.85,1.745,2.3,.018,.035);yazi(b,'ÖZEL',.72,.955,1.762,.021,GO);yazi(b,'KUVVETLER',2.28,.955,1.762,.0135,GO);
   /* çatı helikopter pisti */
-  b.cyl('#4c4d47',.86,.845,1.02,.5,.05,.5,28);b.add(new THREE.TorusGeometry(.42,.014,6,36).rotateX(Math.PI/2),'#e6e2d2',.86,.9,1.02);for(const s of[-1,1])b.box('#e6e2d2',.86+s*.12,.894,1.02,.05,.012,.38);b.box('#e6e2d2',.86,.894,1.02,.24,.012,.05);for(let i=0;i<8;i++){const a=i*TAU/8;b.box('#ffce5a',.86+Math.cos(a)*.48,.895,1.02+Math.sin(a)*.48,.022,.02,.022)}
+  b.cyl('#4c4d47',.86,.845,1.02,.5,.05,.5,28);const hl=new THREE.TorusGeometry(.42,.014,LD?3:6,LD?16:36).rotateX(Math.PI/2);hl.userData.k=1;b.add(hl,'#e6e2d2',.86,.9,1.02);for(const s of[-1,1])b.box('#e6e2d2',.86+s*.12,.894,1.02,.05,.012,.38);b.box('#e6e2d2',.86,.894,1.02,.24,.012,.05);for(let i=0;i<8;i++){const a=i*TAU/8;b.box('#ffce5a',.86+Math.cos(a)*.48,.895,1.02+Math.sin(a)*.48,.022,.02,.022)}
   acu(2.05,.84,.75,.3,.22);acu(2.45,.84,.75,.26,.22);fan(2.3,.85,1.3,.12);b.cyl(K2,2.55,.84,1.3,.03,.12);b.cyl(ST,2.55,.95,1.3,.016,.75);for(let i=0;i<3;i++)b.rod(ST,2.44,1.35+i*.1,1.3,2.66,1.35+i*.1,1.3,.007);
   for(const x of[.34,2.66])tower(x,2.6,.62,.36);sand(.62,2.82,1.05,2.82);sand(1.95,2.82,2.38,2.82);crate(.4,2.05);crate(.4,2.24,'#5a4a34');drum(2.7,2.12);flag(2.72,.06,.3);lampP(.18,.2);lad(2.8,1.3,.8);
   const d=mb();d.box(K2,0,0,0,.08,.14,.16);d.add(new THREE.SphereGeometry(.22,16,6,0,TAU,0,1),'#85837a',.08,.17,0,0,0,Math.PI/2+.45);part(d,2.1,.86,1.12,'spin');

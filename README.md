@@ -29,6 +29,9 @@ Hazır paket: [`apk/SonKarargah.apk`](apk/SonKarargah.apk). İnternetsiz çalı�
 | `sim.js` | Oyun kuralları, birlikler, rakip zekâsı |
 | `gfx.js` | Çizim: modeller, zemin, efektler |
 | `agir.js` | Ağır araç modelleri |
+| `asker.js` | Asker modelleri |
+| `tim.js` | Özel tim araçları ve binaları |
+| `yapi.js` | Kepçe ve çelik surlar |
 | `ui.js` | Menü, dokunma, komutlar, kayıt |
 | `bolum.js` | Bölümler ve seviyeler |
 | `ses.js`, `ses-kayit.js`, `muzik.js` | Sesler ve müzik |
@@ -45,6 +48,14 @@ Hazır paket: [`apk/SonKarargah.apk`](apk/SonKarargah.apk). İnternetsiz çalı�
 Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının kaynakları `ses-kayit.js` dosyasının başında yazar.
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
+
+## 1.13
+
+- Bütün askerler gerçeğe yakın, yumuşak hatlı yeni modellerle çizilir.
+- Türkiye'ye Özel Kuvvetler Komutanlığı ve Polis Özel Harekât Daire Başkanlığı geldi. Her biri 17 kişilik tim ve 2 zırhlı araç çıkarır; timler araca biner, iner. Normal askerden yaklaşık 2,6 kat dayanıklı, 1,65-1,8 kat güçlüdür.
+- Dozerin yerini kolu çalışan kepçe aldı.
+- Çelik sur, burç ve kapı: uçlar sürüklenerek yer seçilir, çizgi ya da kale biçiminde kurulur. Kapı dosta açılır; düşman duvarı yıkmadan geçemez.
+- Binalar küçüldü, santral öbürlerinden daha küçük.
 
 ## 1.12
 

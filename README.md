@@ -49,6 +49,9 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.31
+- Haritalar düzleşti: en çok iki çıkılabilen tepe (en büyük boylarda dört), kayalıklar yarıdan aza indi
+
 ## 1.30
 - Haritalarda tepe ve kayalık daha da azaldı
 - Telefonda zemindeki yatay çizgiler giderildi (derinlik tam hassasiyetle okunur); çözünürlük yeni görüntüye göre bir kez yeniden ayarlanır

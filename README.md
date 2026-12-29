@@ -49,6 +49,12 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.19
+
+- Silah, top, roket, patlama ve yıkılma sesleri yenilendi: gerçek tüfeklerin açık arazi kayıtları (The Free Firearm Sound Library, CC0) ve OpenGameArt'taki CC0 patlama kayıtları. Betikler: `araclar/ses_malzeme.py`, `araclar/ses-kur.py`.
+- Üst üste binebilen atış sayısı artırıldı.
+- Kamera sıradan patlamalarda oynamaz, yalnız nükleerde yumuşak salınır; gezinirken küçük tümseklerde hoplamaz (`kamH`).
+
 ## 1.18
 
 - Bilgisayarda sahne 2 kata kadar büyük çizilip küçültülür (`keskin`, `ssK`): savaş başında denenir, 90 karenin altına düşürmeyen en keskin ayar kalır.

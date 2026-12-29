@@ -805,7 +805,7 @@ function boom(x,y,r,h=0){r=Math.min(r,1.55);for(const q of NK)if(q.t<4.5&&hyp(q.
  if(r>.2){const n=big?10+r*12:5;for(let i=0;i<n&&DB.length<150;i++){const a=R()*TAU,v=1+R()*3.6;DB.push({x,y,h:g+.25,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vh:3.4+R()*5.4*Math.min(r+.2,1.4),t:0,r:R()*6,s:big?.8+R()*R()*2:.6,sm:big&&i%5==0,pl:big&&i%3})}}
  /* yeri yalayan toz halkası */
  if(big&&!h)puff('d',12+r*4,r*4.6,r*.72,1.05,.12,.08);
- if(big){if(!h){scorch(x,y,Math.min(2,r*1.7));if(GF.length<20)GF.push({x,y,r:Math.min(1.3,r*1.1),t:0,d:2.2+r*2,i:R()*9})}const q=hyp(x-cam.x,y-cam.y);if(r>1&&q<16)shake=Math.min(.35,shake+r*.09)}sfx(r<.35?'pk':r<.95?'po':'pb',{x,y},r<.35?1:.7+r*.35,r<.35?1:1.12-r*.12)}
+ if(big){if(!h){scorch(x,y,Math.min(2,r*1.7));if(GF.length<20)GF.push({x,y,r:Math.min(1.3,r*1.1),t:0,d:2.2+r*2,i:R()*9})}}sfx(r<.35?'pk':r<.95?'po':'pb',{x,y},r<.35?1:.7+r*.35,r<.35?1:1.12-r*.12)}
 /* içerideki mühimmat sonradan patlar */
 function cook(x,y,h){const R=Math.random;part('M',x,y,h,.8,.08);light(x,y,h+.4,3,4,.3);part('H',x,y,h+.2,3.2,.7);for(let i=0;i<5;i++){const a=R()*TAU;part('A',x,y,h+.1,.55+R()*.35,.6+R()*.3,Math.cos(a)*1.4,Math.sin(a)*1.4,2.6+R()*1.5)}sfx('po',{x,y},.6,1.3)}
 /* namlu ateşi. t: sh top, art obüs, mg makineli, rkt füze, tur taret; a yön */
@@ -864,7 +864,10 @@ let rsK=1,rsD=0,rsS=0,rsW=0,rsB=0,rsA=0,VS=+(/[?&]hz=(\d+)/.exec(location.search
 const rsYaz=()=>{try{localStorage.setItem('ko5-rs',JSON.stringify({k:rsK,d:devicePixelRatio||1}))}catch{}};let AL=null;/* iki oyun adımı arasındaki yer */
 let W0=1,H0=1,QL=LVL[lvl][4];UN.dt.value=QL<2?1:0;const V=new THREE.Vector3,ray=new THREE.Raycaster,v2=new THREE.Vector2;
 function size(){const w=$('stage').clientWidth,h=$('stage').clientHeight;if(!w)return;W0=vw=w;H0=vh=h;const d0=Math.min(dpr_(),LVL[lvl][0]),d=pq=='yuk'&&!PCK?d0*rsK:d0;R3.setPixelRatio(d);R3.setSize(vw,vh,false);const e=Math.min(devicePixelRatio||1,lvl>4?1.25:2.2);ov.width=vw*e;ov.height=vh*e;o2.setTransform(e,0,0,e,0,0);camera.aspect=vw/vh;camera.updateProjectionMatrix();pM.uniforms.k.value=vh*d*1.45;postSize()}
-function setCam(){cam.x=clamp(cam.x,1,N-1);cam.y=clamp(cam.y,1,N-1);cam.z=clamp(cam.z,5.5,36);const p=.78+.22*sst(8,32,cam.z),h=HG?hAt(cam.x,cam.y):0,c=Math.cos(p)*cam.z,sx=(Math.random()-.5)*shake,sy=(Math.random()-.5)*shake;camera.position.set(cam.x+Math.sin(cam.yaw)*c+sx,h+Math.sin(p)*cam.z+sy,cam.y+Math.cos(cam.yaw)*c);camera.lookAt(cam.x+sx,h+sy,cam.y);camera.updateMatrixWorld();
+/* kamera yüksekliği çevredeki ortalama zemini yumuşakça izler: küçük tümsekte hoplamaz. Uzak bir yere sıçrayınca hemen oturur */
+let yumH=0,yumT=0,yumX=-99,yumY=0;
+function kamH(){if(!HG)return 0;let h=0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++)h+=hAt(clamp(cam.x+i*2.5,0,N-.01),clamp(cam.y+j*2.5,0,N-.01));h/=9;const t=performance.now(),d=Math.min(.1,(t-yumT)/1000);if(hyp(cam.x-yumX,cam.y-yumY)>5)yumH=h;else yumH+=(h-yumH)*(1-Math.exp(-d*5));yumT=t;yumX=cam.x;yumY=cam.y;return yumH}
+function setCam(){cam.x=clamp(cam.x,1,N-1);cam.y=clamp(cam.y,1,N-1);cam.z=clamp(cam.z,5.5,36);const p=.78+.22*sst(8,32,cam.z),h=kamH(),c=Math.cos(p)*cam.z,/* yalnız nükleerde, yavaş ve yumuşak bir salınım */ws=performance.now()/1000,sx=Math.sin(ws*19)*shake*.22,sy=Math.sin(ws*23+1)*shake*.22;camera.position.set(cam.x+Math.sin(cam.yaw)*c+sx,h+Math.sin(p)*cam.z+sy,cam.y+Math.cos(cam.yaw)*c);camera.lookAt(cam.x+sx,h+sy,cam.y);camera.updateMatrixWorld();
  const e=Math.ceil(clamp(cam.z*.95,11,30)/2)*2,S=sun.shadow.camera;if(S.right!=e){S.left=S.bottom=-e;S.right=S.top=e;S.near=1;S.far=90;S.updateProjectionMatrix()}
  /* gölge ızgarası ışığın baktığı düzlemde tam piksele oturur, kamera kayarken kenarlar kıpırdamaz */
  {const q=e*2/(sun.shadow.mapSize.x||2048),X=cam.x-Math.sin(cam.yaw)*cam.z*.14,Y=cam.y-Math.cos(cam.yaw)*cam.z*.14,a=Math.round((X*GX.x+Y*GX.z)/q)*q,b=Math.round((X*GY.x+Y*GY.z)/q)*q,c=X*GZ.x+Y*GZ.z;sun.target.position.set(0,0,0).addScaledVector(GX,a).addScaledVector(GY,b).addScaledVector(GZ,c);sun.position.copy(sun.target.position).addScaledVector(GZ,34.77)}}

@@ -48,7 +48,7 @@ const LPS={
  ruz:()=>loop(6,(o,d)=>{nz(o,0,d,1,99,'l',380,undefined,1,.7,.01,t=>.55+.3*Math.sin(t*P2/6*2)+.15*Math.sin(t*P2/6*5));nz(o,0,d,.25,99,'b',800,undefined,1,3,.01,t=>.4+.6*Math.sin(t*P2/6*3)**2)})};
 return{SR,RCP,LPS,hp}};const{SR,RCP,LPS,hp}=MK(),R=Math.random,E=Math.exp;
 /* çalma: kaç ses üst üste binebilir, en kısa ara, ana ses düzeyi */
-const CFG={tuf:[3,.14,.32],mgv:[3,.16,.36],flak:[3,.1,.5],tank:[5,.05,.8],obus:[3,.08,.9],rok:[3,.12,.45],las:[3,.09,.3],pk:[3,.12,.45],po:[4,.1,1.05],pb:[3,.12,1.15],yik:[2,.3,.8],nuk:[1,1,1.5],sek:[2,.18,.2],dus:[2,.35,.3],siren:[1,3,.4],ucak:[1,1,.7],insa:[2,.1,.35],para:[1,.15,.2],tik:[2,.05,.25],ok:[1,.12,.3],tel:[1,.3,.16]};
+const CFG={tuf:[5,.14,0.42],mgv:[5,.16,0.47],flak:[4,.1,0.55],tank:[7,.05,0.91],obus:[4,.08,1.21],rok:[4,.12,0.57],las:[3,.09,.3],pk:[5,.12,0.35],po:[5,.1,1.33],pb:[3,.12,1.63],yik:[2,.3,0.80],nuk:[1,1,1.93],sek:[2,.18,.2],dus:[2,.35,.3],siren:[1,3,.4],ucak:[1,1,.7],insa:[2,.1,.35],para:[1,.15,.2],tik:[2,.05,.25],ok:[1,.12,.3],tel:[1,.3,.16]};
 let ac=null,out=null,B={},A={},live=0;const V={},last={};
 const toB=a=>{const b=ac.createBuffer(1,a.length,SR);b.copyToChannel(a,0);return b},RAW={};
 /* sesler sayfa açılınca hesaplanır; önce sık duyulanlar. Worker yasaksa ana iş parçacığında küçük parçalarla */
@@ -66,7 +66,7 @@ function start(c){ac=c;live=0;for(const k in V)delete V[k];B={};A={};const cp=ac
  for(const q of J)put(q);for(const k in KY)rec(k)}
 /* uzaklık ve yön: ekranın ortasından ve kameranın yüksekliğinden */
 function hear(x,y){const dx=x-cam.x,dy=y-cam.y,d=Math.hypot(dx,dy,cam.z*.55),v=1/(1+(d/9)**2),p=(dx*Math.cos(cam.yaw)-dy*Math.sin(cam.yaw))/(cam.z*.75+3);return[v,clamp(p,-1,1)*.75,d]}
-function play(k,at,vol=1,rate=1){if(!ac||!B[k])return;const C=CFG[k],n=ac.currentTime;let v=C[2]*vol,pan=0,d=0;if(at){if(!inn(at.x,at.y)||!vis[ix(at.x,at.y)])return;[v,pan,d]=hear(at.x,at.y);v*=C[2]*vol*1.35}if(v<.012)return;if(n-(last[k]||-9)<C[1]||(V[k]||0)>=C[0]||live>=(C[2]>.6||!at?28:19))return;last[k]=n;
+function play(k,at,vol=1,rate=1){if(!ac||!B[k])return;const C=CFG[k],n=ac.currentTime;let v=C[2]*vol,pan=0,d=0;if(at){if(!inn(at.x,at.y)||!vis[ix(at.x,at.y)])return;[v,pan,d]=hear(at.x,at.y);v*=C[2]*vol*1.35}if(v<.012)return;if(n-(last[k]||-9)<C[1]||(V[k]||0)>=C[0]||live>=(C[2]>.6||!at?38:28))return;last[k]=n;
  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=B[k][R()*B[k].length|0];s.playbackRate.value=rate*(.94+R()*.12);g.gain.value=v*(.88+R()*.24);let e=s;if(d>7){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=Math.max(500,15000*E(-(d-7)/7));e.connect(f);e=f}e.connect(g);if(at&&ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;g.connect(p).connect(out)}else g.connect(out);
  V[k]=(V[k]||0)+1;live++;s.onended=()=>{if(s.c9)return;s.c9=1;V[k]=Math.max(0,(V[k]||0)-1);live=Math.max(0,live-1);g.disconnect()};s.start(n+Math.min(.22,Math.max(0,d-6)*.012))}
 /* sürekli sesler: yalnız rüzgâr ve yangın */

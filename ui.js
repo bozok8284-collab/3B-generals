@@ -1,7 +1,7 @@
 /* Son Karargâh: arayüz, girdi, kayıt ve ana döngü. */
 /* ---------- arayüz ---------- */
 /* komutan sesi: yalnız gerçek bir Türkçe ses varsa konuşur (yoksa yabancı ses Türkçeyi anlaşılmaz okur). Cümle yarıda kesilmez; "hazır" haberleri seyrektir */
-const SURUM='1.25';let voK=true;try{voK=localStorage.getItem('ko8-vo')!='0'}catch{}
+const SURUM='1.26';let voK=true;try{voK=localStorage.getItem('ko8-vo')!='0'}catch{}
 const vo=(()=>{let last=-1e9,kt=0,son=null,hz=-1e9;const S=window.speechSynthesis,ses=()=>{try{const L=S.getVoices().filter(v=>/^tr([-_]|$)/i.test(v.lang));return L.find(v=>v.localService)||L[0]}catch{}};try{S&&S.getVoices()}catch{}
  return(t,acil)=>{/* yalnız saldırı uyarıları konuşulur; birlik cevapları ve haberler yazıyla gelir */if(!acil||!ac||!S||!voK)return;const n=performance.now(),V=ses();if(!V||n-last<2500&&!acil)return;const uret=/ hazır$/.test(t);if(uret&&n-hz<12000)return;if(son){if(!acil||son.a)return;try{S.cancel()}catch{}}
   try{const u=new SpeechSynthesisUtterance(t);u.voice=V;u.lang=V.lang;u.rate=1.05;u.pitch=.95;u.volume=.7;u.a=acil?1:0;last=n;if(uret)hz=n;clearTimeout(kt);SES.konus(1);const bt=()=>{if(son!=u)return;son=null;clearTimeout(kt);SES.konus(0)};u.onend=u.onerror=bt;son=u;kt=setTimeout(bt,2500+t.length*110);S.speak(u)}catch{}}})();
@@ -135,7 +135,7 @@ let yawT=null;
 let ac=null;
 const sndB=document.createElement('button');sndB.id='snd';sndB.textContent='Ses: kapalı';
 const sndClick=()=>{if(ac){SES.stop();ac.close();ac=null;try{speechSynthesis.cancel()}catch{}}else try{ac=new(window.AudioContext||webkitAudioContext)();SES.start(ac)}catch{}sndB.textContent=ac?'Ses: açık':'Ses: kapalı';sfx('tik')};
-const pack=()=>({...G,ex:[...G.ex].join('')});
+const pack=()=>({...G,ex:[...G.ex].join(''),tk:tkG==G?Array.from(TK,v=>v.toString(36)).join(''):G.tk});
 function unpack(s){/* eski kayıtta sahipsizin numarası 2 idi */if(!(s.v>2)){const y=s.p.length==2?2:9;for(const e of s.e){if(e.o==y||e.o==9)e.o=NU;if(e.cs==y||e.cs==9)e.cs=NU}s.v=2.5}setN(s.n||48);G={...s,ex:Uint8Array.from(s.ex,Number)};sel=[];mode=null;fx=[];init();$('home').click();live=true;$('veil').hidden=true}
 function save(){if(live&&G&&!G.over)try{localStorage.setItem('ko4-save',JSON.stringify(pack()))}catch{}}
 function load(){try{const s=JSON.parse(localStorage.getItem('ko4-save'));return s&&s.v>=2&&s.v<=3?s:null}catch{return null}}

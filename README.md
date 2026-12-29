@@ -49,6 +49,9 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.26
+- Mini harita: kontrol ettiğin topraklar ülkenin bayrağıyla loş kaplanır; bina çevresi ve birliklerin geçtiği yerler senin olur, rakip binasının çevresi onundur
+
 ## 1.25
 - Yollar haritaya göre kuruluyor: kayanın, suyun ve tepelerin çevresinden dolaşır, üsleri, kasabaları, madenleri ve kuyuları birbirine bağlar (20 harita)
 - Çıkılabilen tepeler: rampalı toprak yolla tepeye araç ve asker çıkar, üstüne bina kurulur, tepeden kenar kayaların üstünden ateş edilir

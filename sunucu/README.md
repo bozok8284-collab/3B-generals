@@ -1,6 +1,6 @@
 # Oda sunucusu
 
-Farklı ağdaki iki oyuncuyu 6 haneli kodla buluşturur. Cloudflare'ın ücretsiz planında çalışır. Oyuncular e-postayla oturum açar; giriş kodunu [Brevo](https://www.brevo.com) gönderir. E-posta adresi saklanmaz, özeti en çok bir gün durur.
+Farklı ağdaki iki oyuncuyu 6 haneli kodla buluşturur. Cloudflare'ın ücretsiz planında çalışır. Oyuncular e-postayla oturum açar; giriş kodunu [Brevo](https://www.brevo.com) gönderir. İlk kez kayıt olan herkes için `GONDEREN` adresine onay postası gider; sahibi onaylamadan o kişi oda açamaz ve katılamaz. E-posta adresi saklanmaz, onay kaydı adresin özetiyle durur.
 
 Kurulum sayfası iki gizli değer sorar: `BREVO_KEY` (Brevo API anahtarı) ve `GONDEREN` (Brevo'da doğrulanmış gönderen adresi). Bunları depoya yazma.
 

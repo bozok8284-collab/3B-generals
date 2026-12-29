@@ -49,6 +49,11 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.36
+- Oyun ilk açıldığında e-postayla oturum ekranı gelir, bir kez girince 180 gün sormaz
+- İlk kez kayıt olan herkes için oyunun sahibine onay postası gider, onaylanmayan internetten oynayamaz
+- Giriş kodu gönderilemezse nedeni yazar
+
 ## 1.35
 - Farklı yerdeki arkadaşınla internetten oyna: 6 haneli oda kodu, e-postayla oturum
 - Bağlantı kopunca oyun kendiliğinden yeniden bağlanır

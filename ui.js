@@ -1,7 +1,7 @@
 /* Son Karargâh: arayüz, girdi, kayıt ve ana döngü. */
 /* ---------- arayüz ---------- */
 /* komutan sesi: yalnız gerçek bir Türkçe ses varsa konuşur (yoksa yabancı ses Türkçeyi anlaşılmaz okur). Cümle yarıda kesilmez; "hazır" haberleri seyrektir */
-const SURUM='1.35';let voK=true;try{voK=localStorage.getItem('ko8-vo')!='0'}catch{}
+const SURUM='1.36';let voK=true;try{voK=localStorage.getItem('ko8-vo')!='0'}catch{}
 const vo=(()=>{let last=-1e9,kt=0,son=null,hz=-1e9;const S=window.speechSynthesis,ses=()=>{try{const L=S.getVoices().filter(v=>/^tr([-_]|$)/i.test(v.lang));return L.find(v=>v.localService)||L[0]}catch{}};try{S&&S.getVoices()}catch{}
  return(t,acil)=>{/* yalnız saldırı uyarıları konuşulur; birlik cevapları ve haberler yazıyla gelir */if(!acil||!ac||!S||!voK)return;const n=performance.now(),V=ses();if(!V||n-last<2500&&!acil)return;const uret=/ hazır$/.test(t);if(uret&&n-hz<12000)return;if(son){if(!acil||son.a)return;try{S.cancel()}catch{}}
   try{const u=new SpeechSynthesisUtterance(t);u.voice=V;u.lang=V.lang;u.rate=1.05;u.pitch=.95;u.volume=.7;u.a=acil?1:0;last=n;if(uret)hz=n;clearTimeout(kt);SES.konus(1);const bt=()=>{if(son!=u)return;son=null;clearTimeout(kt);SES.konus(0)};u.onend=u.onerror=bt;son=u;kt=setTimeout(bt,2500+t.length*110);S.speak(u)}catch{}}})();
@@ -243,7 +243,7 @@ let rf=0,vn_=0,mn_=0;function frame(t){requestAnimationFrame(frame);{const q=t-r
  noteT-=d;ft-=d;if(mn_){mn_=0;mini()}if(ft<=0){ft=.25;fog();mn_=1}ut-=d;if(ut<=0){ut=.2;panel();grCiz();SES.amb(run);const q=showF?fps+' FPS, '+cv.width+'×'+cv.height:'';if($('fps').textContent!=q)$('fps').textContent=q}fogStep(d);draw(paused?0:d);quality(rd)}
 addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 function boot(d){size();if(pq!='oto')applyQ();const ro=new ResizeObserver(size);ro.observe($('stage'));
- if(d&&d.s){unpack(d.s)}else{newGame(pf,1,7,48,1);for(const[k,x,y]of[['san',4,40],['kis',11,38],['fab',7,34],['tar',13,35],['ikm',11,41],['hav',2,32]]){if(okSpot(0,k,x,y))addB(0,k,x,y,1)}for(const[k,x,y]of[['tan',12,33],['tan',13.3,33.6],['oz',11.4,31.9],['hel',9,32],['er',14.4,37],['er',15,37.5],['rok',14.6,38]])addU(0,k,x,y);fog();cam.x=10;cam.y=37;cam.z=14;panel(1);menu()}
+ if(d&&d.s){unpack(d.s)}else{newGame(pf,1,7,48,1);for(const[k,x,y]of[['san',4,40],['kis',11,38],['fab',7,34],['tar',13,35],['ikm',11,41],['hav',2,32]]){if(okSpot(0,k,x,y))addB(0,k,x,y,1)}for(const[k,x,y]of[['tan',12,33],['tan',13.3,33.6],['oz',11.4,31.9],['hel',9,32],['er',14.4,37],['er',15,37.5],['rok',14.6,38]])addU(0,k,x,y);fog();cam.x=10;cam.y=37;cam.z=14;panel(1);menu();AGB.ilk()}
  requestAnimationFrame(frame)}
 window.__ko={BOL,setN,jobs,abort,LAY,get N(){return N},set msz(v){msz=v},fogStep,mini,boom,mush,scene,quality,setL,get lvl(){return lvl},get G(){return G},newGame,step,set live(v){live=v},cam,fog,panel,think,place,findSpot,train,usePw,addU,okSpot,evict,research,cancel,I,get sel(){return sel},set sel(v){sel=v;panel(1)},proj,hAt,ground,setCam,R3,step3:d=>draw(d)};
 const hot=window.claude?.hot;hot?.snapshot(()=>live&&!G.over?{s:pack()}:{});

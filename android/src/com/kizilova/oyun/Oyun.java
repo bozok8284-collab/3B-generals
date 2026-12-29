@@ -24,6 +24,7 @@ public class Oyun extends Activity {
     WebView w;
     ValueCallback<Uri[]> dosya;
     int hz = 60;
+    Ag ag;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -65,9 +66,25 @@ public class Oyun extends Activity {
         s.setTextZoom(100);
         w.setWebViewClient(new Istemci());
         w.setWebChromeClient(new Secici());
+        ag = new Ag(new Ag.Cikis() {
+            public void gel(final String t, final String v) {
+                runOnUiThread(new Runnable() { public void run() {
+                    if (w != null) w.evaluateJavascript("window.agGel&&agGel('" + t + "'," + org.json.JSONObject.quote(v) + ")", null);
+                } });
+            }
+        });
+        w.addJavascriptInterface(new Kopru(ag), "AGN");
         setContentView(w);
         tamEkran();
         w.loadUrl(KOK + "index.html?hz=" + hz);
+    }
+
+    /** Sayfanın ağ parçasına açılan tek kapısı (çok oyunculu savaş). */
+    static class Kopru {
+        final Ag ag;
+        Kopru(Ag a) { ag = a; }
+        @android.webkit.JavascriptInterface
+        public void ag(String op, String v) { if (op != null) ag.komut(op, v == null ? "" : v); }
     }
 
     class Istemci extends WebViewClient {
@@ -92,7 +109,7 @@ public class Oyun extends Activity {
 
         /** Bellek yetmeyip çizim süreci ölürse uygulama kapanmaz, oyun yeniden açılır (API 26+). */
         public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
-            if (v == w) { v.destroy(); kur(); }
+            if (v == w) { ag.komut("kapat", ""); v.destroy(); kur(); }
             return true;
         }
     }
@@ -135,7 +152,7 @@ public class Oyun extends Activity {
     @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) tamEkran(); }
     @Override protected void onPause() { w.onPause(); w.pauseTimers(); super.onPause(); }
     @Override protected void onResume() { super.onResume(); w.resumeTimers(); w.onResume(); tamEkran(); }
-    @Override protected void onDestroy() { w.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() { ag.komut("kapat", ""); w.destroy(); w = null; super.onDestroy(); }
 
     /** Geri tuşu: savaştayken menüyü açar, menüdeyken uygulamayı arkaya alır. */
     @Override

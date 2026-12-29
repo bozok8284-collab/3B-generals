@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"io"
 	"log"
 	"os"
@@ -105,7 +106,7 @@ func pencere(kok, adres string, yedek func()) (oldu bool) {
 	veri := filepath.Join(kok, "pencere")
 	tasi(filepath.Join(kok, "kayit"), filepath.Join(veri, "EBWebView"))
 	os.Setenv("WEBVIEW2_DEFAULT_BACKGROUND_COLOR", "0xFF0C0F0C")
-	os.Setenv("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", strings.TrimSpace("--autoplay-policy=no-user-gesture-required --force_high_performance_gpu --disable-features=Translate,msSmartScreenProtection "+os.Getenv("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS")))
+	os.Setenv("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", strings.TrimSpace("--autoplay-policy=no-user-gesture-required --force_high_performance_gpu --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows --disable-features=Translate,msSmartScreenProtection,CalculateNativeWinOcclusion "+os.Getenv("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS")))
 	g, _, _ := olcu.Call(0)
 	y, _, _ := olcu.Call(1)
 	w := webview2.NewWithOptions(webview2.WebViewOptions{DataPath: veri, AutoFocus: true,
@@ -146,6 +147,13 @@ func pencere(kok, adres string, yedek func()) (oldu bool) {
 	gec()
 	w.Bind("pcTam", func() { w.Dispatch(gec) })
 	w.Bind("pcCik", func() { w.Dispatch(w.Destroy) })
+	/* çok oyunculu savaş */
+	n := &ag{gel: func(t, v string) {
+		b, _ := json.Marshal(v)
+		w.Dispatch(func() { w.Eval("window.agGel&&agGel('" + t + "'," + string(b) + ")") })
+	}}
+	defer n.kapat()
+	w.Bind("agN", func(op, v string) { n.komut(op, v) })
 	/* tarayıcı kısayolları oyunu yenilemesin, büyütmesin */
 	w.Init(`addEventListener('keydown',e=>{const k=e.key;if(k=='F11'||k=='Enter'&&e.altKey){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)pcTam()}else if(k=='F5'||k=='F3'||k=='F7'||e.ctrlKey&&/^[rpfgjuo+=0-]$/i.test(k)&&!/^(Digit|Numpad)[1-9]$/.test(e.code))e.preventDefault()},true);addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{capture:true,passive:false})`)
 	w.Navigate(adres)

@@ -49,6 +49,11 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.33
+- Arkadaşınla oyna: aynı Wi-Fi'da iki cihaz (telefon ve PC karışık), karşılıklı ya da aynı takımda, istenirse bilgisayar ordularıyla. Kod: `ag.js` (eşitleme), `Ag.java` ve `araclar/exe/ag.go` (bağlantı, kapı 47624)
+- Çok oyunculu savaşta başlangıç parası sabit 50.000
+- Hiç yürümeden vurulan aracın kaybolması düzeltildi
+
 ## 1.32
 - Tepeler yumuşak eğimli: kaya duvarı yok, her yandan çıkılır, üstüne bina kurulur
 - Kayalıklar alçaldı, tepe gibi görünmez

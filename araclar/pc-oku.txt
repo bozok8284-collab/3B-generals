@@ -1,4 +1,4 @@
-SON KARARGÂH - PC sürümü 1.32
+SON KARARGÂH - PC sürümü 1.33
 
 NASIL AÇILIR
 SonKarargah.exe dosyasına çift tıkla. Kurulum ve internet gerekmez.
@@ -6,6 +6,10 @@ Windows "bilgisayarınızı korudu" derse: Ek bilgi, sonra Yine de çalıştır.
 (Exe'nin ücretli yayıncı imzası olmadığı için sorar.)
 Oyun kendi penceresinde, tam ekran açılır. F11 pencereye küçültür ve geri büyütür.
 Kapatmak için ana menüde "Oyundan çık" ya da Alt+F4.
+
+ARKADAŞINLA OYNA
+İki cihaz aynı Wi-Fi ağında olmalı. Birinde "Savaş kur", öbüründe "Savaşa katıl".
+Windows güvenlik duvarı sorarsa "İzin ver" de, yoksa telefon bağlanamaz.
 
 Exe açılmazsa: zip'i "Tümünü ayıkla" ile çıkar, "exe acilmazsa" klasöründeki
 OYNA.html dosyasına çift tıkla. Chrome ya da Edge önerilir.

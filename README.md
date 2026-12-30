@@ -49,6 +49,13 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.50
+
+- Konvoy düzeni: birlikte yollanan araçlar tek yolu paylaşır, şeridini ve sırasını korur, dar yerde sıraya girer (`konvoyKur`, `kolTik`, `kol`)
+- Varışta tanklar öne, uzun menzilliler arkaya park eder, hepsi aynı yöne bakar
+- Ağırlık hissi: ağır araç geç kalkar ve geç durur, gövde yaylanır, kule ağırlığına göre döner
+- Hareket eden aracın tekerlek ve paletlerinden hafif toz kalkar (`tekToz`)
+
 ## 1.49
 
 - Her haritanın kendi üs dizilişi var (`DZL`, `DZN`, `usYer`); yollar, kasabalar, madenler ve kuyular buna göre dağılır

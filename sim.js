@@ -97,7 +97,7 @@ MOD.bozkir={tan:MOD.demir.tan,oz:MOD.demir.oz};
  const A={turk:{dtk:'Gökdeniz',krt:'Boran',grd:'Sakarya',fzk:'Sungur',ckt:'Kurtboğan',kkt:'Serdar'},demir:{krt:'Uragan',fzk:'Neva',ckt:'Mamut',kkt:'Voyvoda'},atlas:{ckt:'Goliath',kkt:'Marshal'},golge:{dtk:'Dörtlü pikap',krt:'Yaban arısı'}};for(const f in A)for(const k in A[f])MOD[f][k]={...MOD[f][k],n:A[f][k]};
  /* yeni ülkeler: özel araçlar model ailesinden, adlar kendilerinden */
  for(const f in ULK){const L=ULK[f];MOD[f]={};for(const k of['oz','ek'])MOD[f][k]={...MOD[L.u[k]||L.m][k]};for(const k in L.ad)MOD[f][k]={...MOD[f][k],n:L.ad[k]}}}
-const UD={};for(const f in F){UD[f]={};for(const k in U){if(k=='ek'&&!MOD[f].ek)continue;const u=UD[f][k]={...U[k],...(MOD[f][k]||{})};u.see=U[k].see||6;/**/if(f=='atlas')u.see=8;if(k=='ek')u.see=8;if(f=='golge')u.v*=1.2;const z=F[f].z;if(z)for(const g in z)if(g=='all'||g==u.q||TUR[g]?.includes(k))for(const p in z[g])if(u[p]!=null)u[p]=p=='see'?u[p]+z[g][p]:p=='c'?Math.round(u.c*z[g].c/10)*10:u[p]*z[g][p]}}
+const UD={};for(const f in F){UD[f]={};for(const k in U){if(k=='ek'&&!MOD[f].ek)continue;const u=UD[f][k]={...U[k],...(MOD[f][k]||{})};u.see=U[k].see||6;/**/if(f=='atlas')u.see=8;if(k=='ek')u.see=8;if(f=='golge')u.v*=1.2;const z=F[f].z;if(z)for(const g in z)if(g=='all'||g==u.q||TUR[g]?.includes(k))for(const p in z[g])if(u[p]!=null)u[p]=p=='see'?u[p]+z[g][p]:p=='c'?Math.round(u.c*z[g].c/10)*10:u[p]*z[g][p];/* kara birlikleri ağırbaşlı yürür (1.52): asker ve araç %20, ikmal kamyonu %10 yavaş */if(u.q!='air'&&u.v)u.v*=k=='kam'?.9:.8}}
 /* ülkeye özel savunma */
 const BM_={turk:{fuz:{n:'Hisar',ra:1.25,i:'Seri ateşli hava savunma füzesi'},laz:{n:'Gökberk',ra:2.5,dm:30,i:'Hızlı atan lazer, SİHA ve helikopter avcısı'},mak:{n:'Sarp kulesi',r:6.2}},
  atlas:{fuz:{n:'Patriot',dm:62,i:'Uçağa ve tanka karşı güçlü füze'},laz:{n:'Lazer kulesi',r:7.6}},
@@ -272,7 +272,7 @@ function go(u,tx,ty,dt,t){ /* t: hedef varlık (bina) ya da {fx,fy} grup noktas�
 /* araç sürüşü: gövdenin baktığı yöne gider, dönerken yavaşlar, kalkarken hızlanır, varırken frenler. Paletli yerinde döner, tekerlekli yürürken döner, kısa yolu geri geri alır */
 const TEKR={kam:1,cip:1,emp:1,hsv:1,bal:1,grd:1,fzk:1,dtk:1,krt:1,okkar:1,pohar:1};
 /* ağırlık: 0 cip, 1 ağır tank. Ağır araç geç kalkar, geç durur, gövdesi ağır döner */
-const agr_=D=>clamp((2.7-D.v)/1.6,0,1);
+const agr_=D=>clamp((2.7-D.v*1.25)/1.6,0,1);
 function surus(u,want,dl,dt,D){const kam=u.k=='kam',v=D.v*(kam?1.2:1),tk=TEKR[u.k],gA=kam?0:agr_(D);if(!(Math.abs(G.t-(u.ht??-9))<.1)||!isFinite(u.hz)){u.hz=0;u.rv=0;u.wz=0}u.ht=G.t;const kc=u.kc||0;u.kc=Math.abs(kc)>.03?kc*.86:0;want+=kc;
  let df=turn(0,want-u.a,9);u.rv=dl<(u.rv?2:1.5)&&Math.abs(df)>(u.rv?1.3:2.1)?1:0;if(u.rv)df=turn(0,df+Math.PI,9);
  const yer=dl<.6&&Math.abs(df)>.8,wr=kam?5:tk?(1.5+v*.7)*(yer?1:.5+.5*Math.min(1,Math.abs(u.hz)/(v*.45))):1.3+v*.75;const ad=Math.abs(df),iv=kam?30:tk?16-5*gA:13-4*gA,wh=Math.sign(df)*Math.min(wr,ad*7,Math.sqrt(1.3*iv*ad));u.wz=(u.wz||0)+clamp(wh-(u.wz||0),-iv*dt,iv*dt);u.a+=u.wz*dt;

@@ -25,7 +25,7 @@ Hazır paket: [`apk/SonKarargah.apk`](apk/SonKarargah.apk). İnternetsiz çalı�
 | Dosya | İçerik |
 |---|---|
 | `index.html` | Sayfa ve arayüz görünümü |
-| `dunya.js` | Ülkeler ve 20 harita çeşidi |
+| `dunya.js` | Ülkeler ve 31 harita çeşidi |
 | `sim.js` | Oyun kuralları, birlikler, rakip zekâsı |
 | `gfx.js` | Çizim: modeller, zemin, efektler |
 | `agir.js` | Ağır araç modelleri |
@@ -48,6 +48,15 @@ Hazır paket: [`apk/SonKarargah.apk`](apk/SonKarargah.apk). İnternetsiz çalı�
 Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının kaynakları `ses-kayit.js` dosyasının başında yazar.
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
+
+## 1.45
+
+- 11 yeni harita: Boğaz, Su kalesi, Kaya labirenti, Kraterler, Pirinç tarlaları, Kiraz bahçeleri, Fiyortlar, Lav nehirleri, Zehirli bölge, Antik kent ve Sekiz tepe
+- Sekiz tepe: 8 oyuncu, her tepenin tek çıkışı var, kenarları uçurum
+- Süzme tepeler üçte bir daha yüksek
+- Nükleer füze kalkışında yerden kabaran bulut ve duman sütunu
+- Roketin çıktığı yerde duman, patlayan yerde hafif toz bulutu
+- Uzun, ince, kuyruğu sönen mermi izi; seste duyulan her el için ayrı iz ve namlu alevi
 
 ## 1.44
 
@@ -132,7 +141,7 @@ APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulu
 - Mini harita: kontrol ettiğin topraklar ülkenin bayrağıyla loş kaplanır; bina çevresi ve birliklerin geçtiği yerler senin olur, rakip binasının çevresi onundur
 
 ## 1.25
-- Yollar haritaya göre kuruluyor: kayanın, suyun ve tepelerin çevresinden dolaşır, üsleri, kasabaları, madenleri ve kuyuları birbirine bağlar (20 harita)
+- Yollar haritaya göre kuruluyor: kayanın, suyun ve tepelerin çevresinden dolaşır, üsleri, kasabaları, madenleri ve kuyuları birbirine bağlar (31 harita)
 - Çıkılabilen tepeler: rampalı toprak yolla tepeye araç ve asker çıkar, üstüne bina kurulur, tepeden kenar kayaların üstünden ateş edilir
 - Komutan yalnız saldırı uyarılarında konuşur
 - Menüde sürüm numarası
@@ -261,7 +270,7 @@ APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulu
 
 ## 1.4 sürümü
 
-- 20 harita çeşidi (`dunya.js` içindeki `HAR`): çöl, çayır, nehir, göller, kar, volkan, kanyon, bataklık, takımada, gece ve diğerleri. Su, lav ve buzdan kara birlikleri geçemez, yollar geçit olur
+- 31 harita çeşidi (`dunya.js` içindeki `HAR`): çöl, çayır, nehir, göller, kar, volkan, kanyon, bataklık, takımada, gece ve diğerleri. Su, lav ve buzdan kara birlikleri geçemez, yollar geçit olur
 - Harita boyutları 72, 96, 120 ve 144
 - 10 ülke (`ULK`): Türkiye, ABD, Rusya, Çin, Almanya, İngiltere, Fransa, Azerbaycan, Pakistan, Güney Kore. Her birinin bayrağı, boyası, birlik adları, üstünlüğü ve bu oyun için yazılmış marşı var
 - 8 yeni birlik: hafif tank, ağır tank, tank avcısı, alev tankı, robot araç, balistik füze, makineli, bombacı

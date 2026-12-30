@@ -49,6 +49,16 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.52
+
+- Bilgisayar için yeni **Ultra** görüntü kalitesi (menüde "Görüntü kalitesi"): yumuşak gölge, sık çimen, daha ayrıntılı zemin. Çözünürlük ekran kartının gücüne göre ayarlanır.
+- Araçlar: köşeler yuvarlatıldı, boya matlaştı, namlu ve jantlar düz koyu boya oldu, parlak bantlar kısıldı.
+- Uçak ve helikopterler: pas ve çamur kalktı, solmuş mat boya, is izi ve açık karın geldi.
+- Asker ve kara araçları daha yavaş (yaklaşık %20, kamyon %10); uçakların hızı aynı.
+- 31 haritada zemindeki tekrar eden kare desen giderildi, karanlık haritalar açıldı, lav yenilendi.
+- Patlamalarda koyu duman sütunu ve daha doğal parça izleri; füzeler daha yuvarlak.
+- Bilgisayarda savaş içindeki takılmalar azaltıldı.
+
 ## 1.51
 
 - Sinematik görünüm: alçak ve ılık güneş, uzun gölgeler, film renkleri, uzakta hafif pus (`SNM`, `isik`, `gunYon`)

@@ -49,6 +49,12 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.51
+
+- Sinematik görünüm: alçak ve ılık güneş, uzun gölgeler, film renkleri, uzakta hafif pus (`SNM`, `isik`, `gunYon`)
+- Tepe yamaçları: güneşli yüz aydınlık, arka yüz gölgeli, yumuşak geçişli kaya ve küme küme çalı (zayıf cihazda kaya hesabı kapalı: `cnK`)
+- Ana menüde "Görünüm" ayarı: Sinematik / Doğal
+
 ## 1.50
 
 - Konvoy düzeni: birlikte yollanan araçlar tek yolu paylaşır, şeridini ve sırasını korur, dar yerde sıraya girer (`konvoyKur`, `kolTik`, `kol`)

@@ -1,4 +1,4 @@
-SON KARARGÂH - PC sürümü 1.50
+SON KARARGÂH - PC sürümü 1.51
 
 NASIL AÇILIR
 SonKarargah.exe dosyasına çift tıkla. Kurulum ve internet gerekmez.

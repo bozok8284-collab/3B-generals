@@ -58,6 +58,8 @@ APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulu
 - 31 haritada zemindeki tekrar eden kare desen giderildi, karanlık haritalar açıldı, lav yenilendi.
 - Patlamalarda koyu duman sütunu ve daha doğal parça izleri; füzeler daha yuvarlak.
 - Bilgisayarda savaş içindeki takılmalar azaltıldı.
+- Su, sandık, kaya ve sıcak haritaların rengi daha doğal; insansız uçak ve ABD araçları bembeyaz görünmüyor; dronda gerçek pervane.
+- Toz ve duman haritanın ışığına uyuyor (gece daha koyu), karda kare kenar görünmüyor.
 
 ## 1.51
 

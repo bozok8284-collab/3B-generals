@@ -1246,7 +1246,7 @@ function setQ(q){const X=q<0;LVL[0]=X?[3,2,PCK?4096:2560,VS>=110&&!ult()?2:1,0]:
 let kfL=[],kfT=0,gpQ=null,gpE=null,gpA=[];
 function kareHazir(t){if(!PCK||pq!='yuk'||!R3.capabilities.isWebGL2)return true;if(t-kfT<5.3)return false;const gl=R3.getContext();while(kfL.length&&(gl.getSyncParameter(kfL[0].s,gl.SYNC_STATUS)==gl.SIGNALED||t-kfL[0].t>250))gl.deleteSync(kfL.shift().s);if(kfL.length>1)return false;kfT=t;return true}
 function kareCiz(d,t){if(!PCK||pq!='yuk'||!R3.capabilities.isWebGL2)return draw(d);const gl=R3.getContext();if(gpE===null)gpE=gl.getExtension('EXT_disjoint_timer_query_webgl2')||0;let o=0;
- if(gpE){if(gpQ&&gl.getQueryParameter(gpQ,gl.QUERY_RESULT_AVAILABLE)){const v=gl.getQueryParameter(gpQ,gl.QUERY_RESULT)/1e6;if(!gl.getParameter(gpE.GPU_DISJOINT_EXT)&&v>.2&&v<400)gpA.push(v);gl.deleteQuery(gpQ);gpQ=null}if(!gpQ){gpQ=gl.createQuery();gl.beginQuery(gpE.TIME_ELAPSED_EXT,gpQ);o=1}}
+ if(gpE){if(gpQ&&gl.getQueryParameter(gpQ,gl.QUERY_RESULT_AVAILABLE)){const v=gl.getQueryParameter(gpQ,gl.QUERY_RESULT)/1e6;if(v>.2&&v<400)gpA.push(v);/* GPU_DISJOINT sorulmaz: ekran kartını bekletir, aykırı değeri orta değer eler */gl.deleteQuery(gpQ);gpQ=null}if(!gpQ){gpQ=gl.createQuery();gl.beginQuery(gpE.TIME_ELAPSED_EXT,gpQ);o=1}}
  draw(d);if(o)gl.endQuery(gpE.TIME_ELAPSED_EXT);kfL.push({s:gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0),t});gl.flush()}
 /* ekran kartının gerçek süresinden tek adımda en keskin çözünürlük seçilir */
 function keskinG(g){const B=[2,1.75,1.5,1.25,1],M=k=>.4+.6*k*k,git=k=>{ssK=k;ssT=0;size()},H=ult()?7.4:6.4;if(++ssT<2)return;

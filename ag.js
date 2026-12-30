@@ -48,7 +48,7 @@ const OF=['inc','rt','rk','xp','pts','sc','up','kill','lost','lb','out'],oyn=p=>
 /* ---------- ev sahibi ---------- */
 let kay=new Map,sq=0,ack=0,son_=0,bnd='',mad=[],vur=new WeakSet,sus=0;
 function tam(){kay=new Map;sq=ack=0;vur=new WeakSet;mad=G.piles.map(p=>p.a);bnd='';for(const e of G.e)kaydet(e);for(const s of G.strikes)vur.add(s);
- yaz_({c:'basla',n:N,G:{v:G.v,n:N,th:G.th,seed:G.seed,lv:G.lv,t:G.t,hz:G.hz,om:G.om,ys:G.ys,mp:1,map:G.map,yl:G.yl,p:G.p,piles:G.piles,crates:G.crates||[],e:G.e.filter(e=>!e.dead).map(temiz)}})}
+ yaz_({c:'basla',n:N,G:{v:G.v,yer:G.yer,n:N,th:G.th,seed:G.seed,lv:G.lv,t:G.t,hz:G.hz,om:G.om,ys:G.ys,mp:1,map:G.map,yl:G.yl,p:G.p,piles:G.piles,crates:G.crates||[],e:G.e.filter(e=>!e.dead).map(temiz)}})}
 const kaydet=e=>{const r={e,v:AL_.map(f=>deg(e,f)),x:0,y:0,a:0,n:0};kay.set(e.id,r);return r};
 function gonder(){const t=performance.now();if(t-son_<95||sq-ack>15)return;son_=t;sq++;const P=[],Y=[],D=[],E={},m={c:'d',n:sq,t:y2(G.t)};
  for(const e of G.e){if(e.dead)continue;let r=kay.get(e.id);if(!r){kaydet(e);Y.push(temiz(e));continue}

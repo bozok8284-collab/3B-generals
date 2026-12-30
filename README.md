@@ -56,6 +56,9 @@ APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulu
 - Süzme tepeler üçte bir daha yüksek
 - Nükleer füze kalkışında yerden kabaran bulut ve duman sütunu
 - Roketin çıktığı yerde duman, patlayan yerde hafif toz bulutu
+- Her haritanın yerleşimi kendine özgü: kasaba düzeni, ev türü, para ve kuyu yerleri (`YT`, `KOY`, `yerlesim`)
+- Zeminde kabartma ve doğal renk; yapı ve araçlarda daha güçlü kontrast
+- Yapılar, araçlar ve askerler bir tık daha küçük
 - Uzun, ince, kuyruğu sönen mermi izi; seste duyulan her el için ayrı iz ve namlu alevi
 
 ## 1.44

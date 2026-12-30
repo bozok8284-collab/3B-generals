@@ -75,7 +75,7 @@ function inj(m,kind,ex){m.customProgramCacheKey=()=>kind;m.onBeforeCompile=s=>{O
  vec3 k1=PHh(rp*.34,4.,1.,qx*.34,qy*.34),k2=PHg(rp.yx*.93+.31,4.,qx.yx*.93,qy.yx*.93),k3=PHh(rp*.21+.17,5.,2.,qx*.21,qy*.21);float kl=dot(k1,vec3(.33))*.62+dot(k2,vec3(.33))*.38;vec3 rt=mix(mix(vec3(.25,.2,.135),vec3(.27,.262,.225),gr_),vec3(.33,.32,.29),gr_*smoothstep(-.1,-.7,vW.y));
  rk=rt*(.18+4.4*kl)*mix(vec3(1.),k3*5.2,.35);rk*=1.-.3*smoothstep(.82,.98,ld)*(1.-top);rk=mix(rk,rk*vec3(.72,.86,.5),gr_*top*smoothstep(.45,.75,rr.a)*.8);rk=mix(rk,sd,.55*smoothstep(.86,.99,up_));}
  #endif
-diffuseColor.rgb=rk*zK;if(zS>0.)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.455,.5),smoothstep(.45,.75,up_+(b_.r-.5)*.5)*zS);}`:`vec2 w_=vW.xz;vec4 a_=texture2D(nzT,w_*.043),b_=texture2D(nzT,w_*.19),c_=texture2D(nzT,w_*.83);
+diffuseColor.rgb=rk*zK;if(zS>0.)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.455,.5),smoothstep(.45,.75,up_+(b_.r-.5)*.5)*zS);}`:`vec2 w_=vW.xz;vec4 a_=texture2D(nzT,w_*.043),b_=texture2D(nzT,w_*.19),c_=texture2D(nzT,vec2(w_.x*.68-w_.y*.47,w_.x*.47+w_.y*.68)+(b_.rg-.5)*1.1+a_.ga*2.6);/* c_ kıvrılır: ince gürültü uzaktan kare kare tekrar etmez */
  float up_=normalize(vN).y;float sl=smoothstep(.21,.38,1.-up_+(b_.r-.5)*.16);float kb_=1.;
  #ifdef PHON
  /* zemin kabartması: dokunun yüksekliğine göre bakış yönünde kayar, güneşe bakmayan çukur kararır */

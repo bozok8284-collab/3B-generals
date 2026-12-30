@@ -49,6 +49,11 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.43
+
+- Füzelerin duman izi araçtan hedefe kadar kesintisiz ve ince; kalabalık savaşta da kaybolmaz
+- Kamera uzaktayken roket gövdesi de seçilir
+
 ## 1.42
 
 - Bütün füzeler küçük bir roket gövdesiyle uçar, alev yalnız arkasından çıkar

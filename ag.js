@@ -76,7 +76,7 @@ const oyunda=()=>live&&G&&!!G.mp;
 /* ---------- misafir ---------- */
 const gec_=e=>e&&typeof e=='object'&&typeof e.id=='number'&&(B[e.k]||e.k=='oil'||UD[G.p[sw(e.o)]?.f]?.[e.k])&&(e.o==NU||G.p[e.o]);
 function ekle(e){e.o=sw(e.o);if(e.cs!=null)e.cs=sw(e.cs);for(const f of['x','y','hp'])e[f]=say(e[f]);G.e.push(e);I.set(e.id,e);return e}
-function girdi(m){const q=m.G;if(!q||!Array.isArray(q.p)||!Array.isArray(q.e)||!HARI[q.th]||!(q.n>=48&&q.n<=400)||q.map.length!=q.n*q.n||!/^[0-9a-u]+$/.test(q.map)||q.p.some(p=>!F[p.f]||!/^#[0-9a-f]{3,8}$/i.test(p.c)))return hata('Savaş açılamadı');const oyunda_=!!MIS&&live&&G.mp&&G.seed==q.seed&&!G.over;
+function girdi(m){const q=m.G;if(!q||!Array.isArray(q.p)||!Array.isArray(q.e)||!HARI[q.th]||!(q.n>=48&&q.n<=400)||q.map.length!=q.n*q.n||!/^[0-9a-v]+$/.test(q.map)||q.p.some(p=>!F[p.f]||!/^#[0-9a-f]{3,8}$/i.test(p.c)))return hata('Savaş açılamadı');const oyunda_=!!MIS&&live&&G.mp&&G.seed==q.seed&&!G.over;
  [q.p[0],q.p[1]]=[q.p[1],q.p[0]];for(const p of q.p)delete p.lv;const L=q.e;setN(q.n);vis.fill(0);G={...q,id:1,e:[],sh:[],strikes:[],ai:[],over:0,mp:1,ex:new Uint8Array(q.n*q.n)};MIS=1;I.clear();for(const e of L)if(gec_(e))ekle(e);
  const ayni=live&&oyunda_;fx=[];sel=[];mode=null;boxM=false;star=false;paused=false;kapa();init();if(!ayni){$('home').click();cam.z=vw&&vw<vh?17:14.4}live=true;ekrn='';sonG=performance.now();$('veil').hidden=true;$('box').className='';if(!ac&&!mute)sndClick();MUS.play(G.p[0].f);panel(1);if(!ayni)tell('Üssünü kur komutan')}
 /* bir alanı uygula; kendi benzetimimiz zaten aynı yerdeyse dokunma */

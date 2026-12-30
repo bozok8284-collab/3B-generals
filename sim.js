@@ -437,9 +437,11 @@ function think(o,a){const p=G.p[o],lv=p.z??G.lv,agg=LV[lv][3],Kd=kad_(o),gt=G.t*
  if(p.pw.par===0&&lv){const b=en[Math.random()*en.length|0];usePw(o,'par',b.x+4,b.y);for(const u of G.e)if(u.dr)u.atk=1}}
 /* ---------- sis ---------- */
 /* uzağa düşen kendi mermin çevresini kısa süre aydınlatır, isabet görünür */
-function daire(x,y,r){x|=0;y|=0;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r+1&&inn(x+i,y+j))vis[ix(x+i,y+j)]=1}
+function daire(x,y,r){x|=0;y|=0;for(let j=-r;j<=r;j++){if(y+j<0||y+j>=N)continue;const w=Math.sqrt(r*r+1-j*j)|0,a=Math.max(0,x-w),b=Math.min(N-1,x+w);if(a<=b)vis.fill(1,(y+j)*N+a,(y+j)*N+b+1)}}
+/* açılan alanın yarıçapı. Yalnız görüntü içindir; hedef seçme menzili ud().see olarak kalır */
+const gorM=e=>{if(e.k=='oil')return 6;if(e.pr<1)return 3;const s=ud(e).see||5;return Math.round(isS(e.k)?s:isB(e)?s*1.4:ud(e).q=='air'?s*1.6+2:s*1.7)};
 function hedAyd(x,y,r,s=5){const L=G.gz||(G.gz=[]),q=L.find(z=>hyp(z.x-x,z.y-y)<1.2);if(q)q.t=Math.max(q.t,G.t+s);else L.push({x,y,r,t:G.t+s});daire(x,y,r)}
-function fog(){vis.fill(0);if(G.gz){G.gz=G.gz.filter(z=>z.t>G.t);for(const z of G.gz)daire(z.x,z.y,z.r)}for(const e of G.e){const o=e.k=='oil'?e.cs:e.o;if(o>=NU||!al(0,o))continue;const r=e.k=='oil'?4:e.pr<1?2:ud(e).see||5;const x=e.x|0,y=e.y|0;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r+1&&inn(x+i,y+j))vis[ix(x+i,y+j)]=1}
+function fog(){vis.fill(0);if(G.gz){G.gz=G.gz.filter(z=>z.t>G.t);for(const z of G.gz)daire(z.x,z.y,z.r)}for(const e of G.e){const o=e.k=='oil'?e.cs:e.o;if(o>=NU||!al(0,o))continue;daire(e.x,e.y,gorM(e))}
  for(let i=0;i<N*N;i++)if(vis[i])G.ex[i]=1;
  for(const e of G.e)if(isB(e)&&e.o!=0&&vis[ix(e.x,e.y)])e.seen=1}
 const seen=e=>e.o<NU&&al(0,e.o)||(isB(e)?e.seen||(e.k=='oil'||e.k=='ev')&&G.ex[ix(e.x,e.y)]:vis[ix(e.x,e.y)]&&!hidden(e));

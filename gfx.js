@@ -1131,7 +1131,7 @@ function overlay(){o2.clearRect(0,0,vw,vh);const pp=vh/2/Math.tan(camera.fov*Mat
 const fogC=mk(N,N),fogc=fogC.getContext('2d');
 /* harita boyutu değişince bütün ızgaralar yeniden açılır */
 function setN(n){if(n==N)return;N=n;const q=n*n;blk=new Int32Array(q);vis=new Uint8Array(q);fogA=new Uint8Array(q).fill(112);fogV=new Float32Array(q).fill(112);fogTx.image={data:fogA,width:n,height:n};fogTx.needsUpdate=true;fogC.width=fogC.height=n;UN.fogN.value=n;HG=null;fc.clear();dirty=true}
-function fogStep(d){const k=Math.min(1,d*5);for(let i=0;i<N*N;i++){const t=vis[i]?255:G.ex[i]?224:150;fogV[i]+=(t-fogV[i])*k;fogA[i]=fogV[i]}fogTx.needsUpdate=true}
+function fogStep(d){const k=Math.min(1,d*11);for(let i=0;i<N*N;i++){const t=vis[i]?255:G.ex[i]?224:150;fogV[i]+=(t-fogV[i])*k;fogA[i]=fogV[i]}fogTx.needsUpdate=true}
 const mc=$('mini').getContext('2d');
 /* mini haritada kontrol ettiğin topraklar: binaların çevresi ve birliklerinin geçtiği yerler senin olur, rakip binasının çevresi onundur. TK: hücrenin sahibi+1 */
 let TK=new Uint8Array(0),tkT=-9,tkG=null,tkK='';const tkC=mk(384,384),tkM=mk(2,2),tkI={};

@@ -62,7 +62,7 @@ const mk=q=>q[0]=='~'?LPS[q.slice(1)]():RCP[q.slice(0,-1)][1]();
 /* kayıtlar: mp3 çözülür, baştaki boşluk kırpılır; çözülemezse hesaplanan ses devreye girer */
 function rec(k){if(DC[k])return DC[k].forEach(b=>use(k,b));DC[k]=[];KY[k].forEach((t,i)=>{const C=ac,bad=()=>{const q=k[0]=='~'?k:k+i;got(q,mk(q))};try{C.decodeAudioData(Uint8Array.from(atob(t),c=>c.charCodeAt(0)).buffer,b=>{const x=b.getChannelData(0);let n=0;if(k[0]!='~')while(n<x.length&&Math.abs(x[n])<.03)n++;n=Math.max(0,n-24);const y=C.createBuffer(1,x.length-n,b.sampleRate);y.copyToChannel(x.subarray(n),0);DC[k].push(y);if(ac==C)use(k,y)},bad)}catch{bad()}})}
 function put(q){const a=RAW[q];if(ac&&a)use(q[0]=='~'?q:q.slice(0,-1),toB(a))}
-function use(q,b){if(!ac)return;if(q[0]=='~'){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g).connect(out);s.start();A[q.slice(1)]={g,s}}else(B[q]=B[q]||[]).push(b)}
+function use(q,b){if(!ac)return;if(q[0]=='~'){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;g.gain.value=0;/* yangının çıtırtısı 3 saniyede bir aynı tıs tıs diye tekrarlıyordu: yalnız derin uğultusu kalır */if(q=='~ates'){let e=s;for(let i=0;i<3;i++){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=320;f.Q.value=.6;e.connect(f);e=f}e.connect(g).connect(out)}else s.connect(g).connect(out);s.start();A[q.slice(1)]={g,s}}else(B[q]=B[q]||[]).push(b)}
 const got=(q,a)=>{if(!RAW[q]){RAW[q]=a;put(q)}};let slow=0;const byHand=()=>{if(slow)return;slow=1;const go=()=>{const q=J.find(q=>!RAW[q]);if(!q)return;got(q,mk(q));setTimeout(go,40)};setTimeout(go,300)};
 function warm(){try{const u=URL.createObjectURL(new Blob(['const M=('+MK+')();onmessage=e=>{for(const q of e.data){const a=q[0]=="~"?M.LPS[q.slice(1)]():M.RCP[q.slice(0,-1)][1]();postMessage([q,a],[a.buffer])}close()}'],{type:'text/javascript'})),w=new Worker(u);w.onmessage=e=>got(e.data[0],e.data[1]);w.onerror=e=>{e.preventDefault&&e.preventDefault();byHand()};w.postMessage(J);setTimeout(()=>{if(!RAW[J[0]])byHand()},4000)}catch{byHand()}}
 if(typeof window!='undefined')warm();
@@ -83,7 +83,7 @@ function kes(q,n){const L=V[q.k],i=L.indexOf(q);if(i>=0)L.splice(i,1);live=Math.
 function konus(a){if(!ac||!sav||kon==a)return;kon=a;sav.gain.setTargetAtTime(a?.5:1,ac.currentTime,a?.05:.25)}
 /* sürekli sesler: yalnız rüzgâr ve yangın */
 function amb(on){if(!ac)return;const S={ates:0,ruz:on?.5:0};if(on){for(const w of WR)if(w.t<9&&vz(w.x,w.y))S.ates+=hear(w.x,w.y)[0];for(const f of GF)if(vz(f.x,f.y))S.ates+=hear(f.x,f.y)[0]*(1-f.t/f.d)}
- const M={ates:.3,ruz:.05};for(const k in A)A[k].g.gain.setTargetAtTime(M[k]*Math.min(1.5,Math.sqrt(S[k])),ac.currentTime,.18)}
+ const M={ates:.2,ruz:.05};for(const k in A)A[k].g.gain.setTargetAtTime(M[k]*Math.min(1.5,Math.sqrt(S[k])),ac.currentTime,.18)}
 addEventListener('visibilitychange',()=>{if(ac&&ac.state!='closed')document.hidden?ac.suspend():ac.resume()});addEventListener('pointerdown',()=>{if(ac&&ac.state!='running'&&ac.state!='closed'&&!document.hidden)ac.resume()});
 return{hp,konus,start,stop(){ac=null;A={};B={}},play,amb,RCP,LPS,SR,get n(){return Object.keys(B).length+Object.keys(A).length},get live(){return live}}})();
 const sfx=SES.play;

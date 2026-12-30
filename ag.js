@@ -91,7 +91,7 @@ function uyg(e,i,v){const f=AL_[i];if(!f)return 0;if(f=='o'||f=='cs')v=sw(v);
  if(f=='cs'){if(!v&&e.cs)tell('Petrol kuyusu senin, düzenli gelir geliyor');else if(e.cs===0)tell('Rakip petrol kuyusunu aldı');e.cap=0}
  e[f]=NS.has(f)?JSON.parse(v||(f=='q'?'[]':'null')):v;if(e[f]===null&&f!='gd')delete e[f];return 0}
 function degis(m){sonG=performance.now();let rb=0;const dt=m.t-G.t;G.t=Math.abs(dt)>.4?m.t:G.t+dt*.1;
- for(const e of m.y||[])if(gec_(e)&&!I.has(e.id)){ekle(e);if(isB(e))rb=1;if(e.dr==null&&!isB(e)&&!e.o&&!SV[e.k])sfx('ok',null,.8,1.12)}
+ for(const e of m.y||[])if(gec_(e)&&!I.has(e.id)){ekle(e);if(isB(e))rb=1;}
  for(const id in m.e||{}){const e=I.get(+id),L=m.e[id];if(e)for(let i=0;i<L.length;i+=2)if(uyg(e,L[i],L[i+1]))rb=1}
  const P=m.p||[];for(let i=0;i<P.length;i+=4){const e=I.get(P[i]);if(!e||isB(e))continue;const x=P[i+1]/100,y=P[i+2]/100,a=P[i+3]/50,d=hyp(x-e.x,y-e.y),h=turn(0,a-e.a,9);if(d>1.3){e.x=e._qx=x;e.y=e._qy=y;e.a=a}else{const k=d>.5?.5:.35;e.x+=(x-e.x)*k;e.y+=(y-e.y)*k;e.a+=h*(Math.abs(h)>.8?.8:.35)}}
  for(const[id,ol,g]of m.d||[]){const e=I.get(id);if(!e)continue;if(ol){oldu(e);if(g&&!al(0,e.o)&&vis[ix(clamp(e.x,0,N-1),clamp(e.y,0,N-1))])fx.push({k:'tx',x:e.x,y:e.y,s:'+'+g,t:0,d:1})}e.dead=1;if(isB(e))reblockSoon=true}

@@ -269,7 +269,7 @@ function hurt(t,d,src){if(t.dead||t.o>=NU)return;if(!t.o&&!isB(t)&&G.t-(G.wa||-9
  if(t.hp<=0&&!MIS){t.dead=1;if(t.k=='ev'){const o=t.o;t.g.forEach((q,i)=>{if(i%2)return;const p=freeNear(t.x+Math.random()*2-1,t.y+1.6),n=addU(o,q.k,...p);n.hp*=.4})}const D=ud(t),big=isB(t);if(t.yc&&t.yc.length)inis(t,.55);oldu(t);G.p[t.o].lost++;if(big&&t.k!='ev'&&!isS(t.k))G.p[t.o].lb=(G.p[t.o].lb||0)+1;const o=src?src.o:-1;if(o!=t.o&&G.p[o]){const p=G.p[o];p.kill++;p.xp+=(D.c||2000)*.5;if(!G.over&&t.k!='ev')pay(o,t.gnl=Math.round((D.c||0)*.15/5)*5,'gan',vis[ix(t.x,t.y)]?t.x:null,t.y);if(src&&I.get(src.id))src.kl=(src.kl||0)+1;while(!G.ys&&p.rk<3&&p.xp>=RANK[p.rk]){p.rk++;p.pts++;if(!o)tell('Rütbe aldın, ★ düğmesinden yeni güç aç')}}
   if(big){reblockSoon=true}}}
 let reblockSoon=false;
-function oldu(t){const D=ud(t),big=isB(t);wreck(t);boom(t.x,t.y,big?B[t.k].s*.85:D.q=='inf'?.22:.8,D.q=='air'?ALT:0)}
+function oldu(t){const D=ud(t),big=isB(t);wreck(t);boom(t.x,t.y,big?B[t.k].s*.85:D.q=='inf'?.22:D.q=='veh'?clamp(.5+D.hp/4500,.56,.8):.8,D.q=='air'?ALT:0)}
 function splash(x,y,R,d,w,src,o){for(const t of G.e){if(t.o>=NU||al(o,t.o))continue;const q=dist({x,y},t);if(q<=R)hurt(t,d*(W[w][kind(t)]||0)*(1-.5*q/R),src)}}
 /* kısa süreli kilit: araçta motor ve silah durur, binada atış gecikir */
 function stun(t){if(isB(t)){if(dfn(t.k))t.cd=Math.max(t.cd||0,3)}else if(ud(t).q!='inf'&&t.k!='jet')t.stn=3;const h=hAt(t.x,t.y)+ehgt(t);for(let i=0;i<8;i++){const a=i*TAU/8;part('E',t.x+Math.cos(a)*.35,t.y+Math.sin(a)*.35,h,.3,.4,Math.cos(a),Math.sin(a),.3)}}

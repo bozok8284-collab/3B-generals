@@ -49,6 +49,14 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.46
+
+- Zırhlı araçlar yeniden çizildi: eğimli zırh, modüllü etek, uzun ince namlu (`agir.js`: `prz`, `govde`, `yuksek`, `yeniZirh`)
+- Ana tanklar ülkeye göre farklı: Türkiye köşeli kama kule, ABD tarzı geniş ve yassı, Rus tarzı alçak ve yuvarlak
+- Obüs, zırhlı taşıyıcı, uçaksavar, kurtarma aracı, ağır tank, çift namlulu tanklar ve nükleer toplar yenilendi
+- Araçlarda doğal kamuflaj, çamur, pas, çizik ve asker eşyaları; küçük gömme farlar
+- Namlu alevi yeni namluların tam ucundan çıkar (`NUC`)
+
 ## 1.45
 
 - 11 yeni harita: Boğaz, Su kalesi, Kaya labirenti, Kraterler, Pirinç tarlaları, Kiraz bahçeleri, Fiyortlar, Lav nehirleri, Zehirli bölge, Antik kent ve Sekiz tepe

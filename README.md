@@ -49,6 +49,11 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.42
+
+- Bütün füzeler küçük bir roket gövdesiyle uçar, alev yalnız arkasından çıkar
+- Roketatarlar ateşlerken arkalarını duman sarar
+
 ## 1.41
 
 - Yere ateş: bilgisayarda Ctrl basılıyken tıkla, telefonda "Yere ateş" komutu ya da ekran tuşu

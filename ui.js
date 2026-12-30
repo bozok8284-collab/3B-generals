@@ -209,7 +209,7 @@ const KUTU={
  p:{n:'Başlangıç paran',v:()=>bpa,L:()=>[[5000,'5.000'],[50000,'50.000'],[1e6,'1.000.000']],s:v=>{bpa=+v;yaz('ko4-bp',v)}},
  h:{n:'Oyun hızı',v:()=>ohz,L:()=>[[.7,'Yavaş'],[1,'Normal'],[1.4,'Hızlı'],[1.8,'Çok hızlı']],s:v=>{ohz=+v;kadYaz()}},
  o:{n:'Ordu sınırı',v:()=>omk,L:()=>[1,2,3,4,5].map(k=>[k,k*120+' birlik']),s:v=>{omk=+v;kadYaz()}},
- q:{n:'Görüntü kalitesi',v:()=>pq,L:()=>[['oto','Otomatik'],['yuk','En yüksek'],['haf','Hafif']],s:v=>{pq=v;yaz('ko5-q',v);applyQ()}},
+ q:{n:'Görüntü kalitesi',v:()=>ult()?'ult':pq,L:()=>[['oto','Otomatik'],...(PCK?[['ult','Ultra (güçlü ekran kartı)']]:[]),['yuk','En yüksek'],['haf','Hafif']],s:v=>{ulO=v=='ult'?1:0;yaz('ko9-ul',ulO);pq=ulO?'yuk':v;yaz('ko5-q',pq);applyQ()}},
  g:{n:'Görünüm',v:()=>SNM,L:()=>[[1,'Sinematik'],[0,'Doğal']],s:v=>{SNM=+v;yaz('ko9-sn',v);if(G&&HG)isik()}}};
 /* satır kutuları: z3 üçüncü rakibin zorluğu gibi */
 const kutu=k=>{if(KUTU[k])return KUTU[k];const i=+k[1],q=kad[i],T=k[0];return T=='z'?{v:()=>q.z,L:()=>i==1&&AGB.lob?ZOR.slice(1):ZOR,s:v=>{q.z=+v;if(q.z<0)q.p=-1;if(!acik().includes(akt))akt=0;boyAyar();kadYaz()}}

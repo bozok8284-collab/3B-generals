@@ -49,6 +49,13 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.48
+
+- Rakibin gücü seçilen kademeye göre değişir: savunma, ordu sınırı, kepçe, üretim, bina ve başlangıç parası (`KAD`, `planZ`)
+- Birlikler daha geniş ve daha çabuk alan açar (`gorM`)
+- Yapılar çeyrek kare adımla neredeyse bitişik kurulur, keşif şartı kalktı (`okYer`)
+- Hafif yamaca yapı kurulur, altı düzlenir (`duzle`, `G.dz`); rampadaki geçit kapatılamaz (`yanYol`)
+
 ## 1.47
 
 - Patlayan araçlar havaya savrulur, takla atar, yere vurunca toz kaldırır (`wreck`, `savrul`)

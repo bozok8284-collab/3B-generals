@@ -433,7 +433,7 @@ function unitModel(k,f){if(U[k].tim)k=U[k].tim+'ta';if(U[k].rl){const o=TIM,q=U[
    t.cyl(K2,-.24,-.18,0,.028,.24);t.cyl(K2,-.24,-.2,0,.08,.012);t.box(K2,-.24,.055,0,.13,.05,.05);for(const z of[-.028,.028]){t.box(K1,-.22,.075,z,.16,.04,.034);t.bar(K2,-.14,.096,z,.0165,.18,10);t.bar(K1,.04,.096,z,.0085,.24,8);t.bar(K2,.27,.096,z,.015,.05,8)}for(const s of[-1,1]){t.box(p.d,-.12,.0,s*.085,.01,.17,.1,s*.18);t.box('#4f5a3f',-.24,.07,s*.075,.09,.07,.045)}t.rod(K2,-.3,.07,-.03,-.4,.04,-.045,.008);t.rod(K2,-.3,.07,.03,-.4,.04,.045,.008);out.ty=.36}
   out.s=1.03}
  /* ana muharebe tankları: ortak alt gövde, ülkeye özgü üst gövde ve kule */
- if(k=='tan'){const L=f=='turk'?1.12:f=='atlas'?1.1:f=='demir'?1.04:1.0,e=L/2,yk=f=='golge'?.155:.175,Y=yk+.075;track(L,.135,.255,yk,f!='golge');
+ if(k=='tan'&&f=='turk')anaTank(f,p,b,t,out,{track,ant,canta,sis,parm,mk_,K1,K2,ST,GL});else if(k=='tan'){const L=f=='turk'?1.12:f=='atlas'?1.1:f=='demir'?1.04:1.0,e=L/2,yk=f=='golge'?.155:.175,Y=yk+.075;track(L,.135,.255,yk,f!='golge');
   /* gövde: alt tekne, eğimli ön zırh, yan çıkıntılar */
   kul(b,p.d,[[e-.1,.19,.05],[-e+.06,.19,.05]],[[e-.03,.19,.13],[-e+.01,.19,.16]]);
   if(f=='atlas')kul(b,p.h,[[e-.02,.3,yk-.01],[-e+.02,.3,yk+.0]],[[e-.36,.3,Y-.005],[-.02,.29,Y+.005],[-e+.05,.29,Y+.02]]);

@@ -98,7 +98,7 @@ function pickAt(sx,sy,tol){let b=null,bd=1e9;const g=ground(sx,sy);for(const e o
 const onScr=e=>{const p=proj(e.x,e.y,hAt(e.x,e.y)+(isB(e)?0:yuk(e)));return p[0]>0&&p[0]<vw&&p[1]>0&&p[1]<vh};
 /* çift dokunuş: o türün hepsi, tim üyesiyse bütün tim. İkinci dokunuşta birlik yürümüş olabilir, yere bakılır */
 let cft=null;
-function tap(sx,sy,touch,ek){const[x,y]=ground(sx,sy);if(!inn(x,y))return;if(mode?.t=='b'){const s=B[mode.k].s;mode.x=Math.round(x-s/2);mode.y=Math.round(y-s/2);if(!touch)build();return refresh()}
+function tap(sx,sy,touch,ek){const[x,y]=ground(sx,sy);if(!inn(x,y))return;if(mode?.t=='b'){const s=B[mode.k].s;mode.x=Math.round((x-s/2)*4)/4;mode.y=Math.round((y-s/2)*4)/4;if(!touch)build();return refresh()}
  if(mode?.t=='s'){const m=mode,X=x-(m.a[0]+m.b[0])/2,Y=y-(m.a[1]+m.b[1])/2;surBas_([m.a[0]+X,m.a[1]+Y],[m.b[0]+X,m.b[1]+Y],m.sk);return refresh()}
  if(mode?.t=='g'){mode=null;const L=selU().filter(u=>!SV[u.k]&&u.k!='kmk');if(L.length){bolge(L,x,y);AGB.emr('bolge',x,y);fx.push({k:'hl',x,y,r:2,t:0,d:.5});vo('Bölge korunuyor')}return refresh()}
  if(mode?.t=='y'){mode=null;const t=pickAt(sx,sy,touch?30:20);if(t&&t.o!=NU&&foe({o:0},t))order(x,y,t);else yerAtes(x,y);return refresh()}
@@ -125,7 +125,7 @@ layout();addEventListener('resize',layout);
 const zoom=(f,x,y)=>{const a=ground(x,y);cam.z=clamp(cam.z/f,5.5,ZMX);setCam();const b=ground(x,y);cam.x+=a[0]-b[0];cam.y+=a[1]-b[1]},grab=(x0,y0,x1,y1)=>{const a=ground(x0,y0),b=ground(x1,y1);cam.x+=clamp(a[0]-b[0],-4,4);cam.y+=clamp(a[1]-b[1],-4,4);setCam()};
 const two=()=>{const[a,b]=[...pts.values()];return{d:hyp(b[0]-a[0],b[1]-a[1]),a:Math.atan2(b[1]-a[1],b[0]-a[0]),x:(a[0]+b[0])/2,y:(a[1]+b[1])/2}};
 cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);const p=sp(e);pts.set(e.pointerId,p);if(pts.size==2){pinch={...two(),rot:0,on:false};drag=null;boxR=null;return}drag={p,mv:false,btn:e.button,touch:e.pointerType!='mouse'};drag.pan=drag.touch&&!boxM;if(mode?.t=='s'&&!e.button){const R=drag.touch?36:22;let b=null,bd=R;for(const[k,s]of surNok()){const d=hyp(s[0]-p[0],s[1]-p[1])-(k=='o'?0:6);if(d<bd){bd=d;b=k}}if(b){const g=ground(...p);drag.sr={k:b,g,a:[...mode.a],b:[...mode.b]}}}};
-const ghostTo=p=>{const s=B[mode.k].s,g=ground(...p);mode.x=Math.round(g[0]-s/2);mode.y=Math.round(g[1]-s/2)};
+const ghostTo=p=>{const s=B[mode.k].s,g=ground(...p);mode.x=Math.round((g[0]-s/2)*4)/4;mode.y=Math.round((g[1]-s/2)*4)/4};
 cv.onpointermove=e=>{const p=sp(e);hov=p;if(keys.tab){if(pts.has(e.pointerId))pts.set(e.pointerId,p);return}if(mode?.t=='b'&&e.pointerType=='mouse')ghostTo(p);if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId);pts.set(e.pointerId,p);
  if(pts.size==2&&pinch){const n=two();let da=n.a-pinch.a;if(da>Math.PI)da-=TAU;if(da<-Math.PI)da+=TAU;pinch.rot+=da;if(Math.abs(pinch.rot)>.2)pinch.on=true;if(pinch.on)cam.yaw+=da;grab(pinch.x,pinch.y,n.x,n.y);zoom(n.d/pinch.d,n.x,n.y);pinch={...n,rot:pinch.rot,on:pinch.on};return}
  if(!drag)return;if(!drag.mv&&hyp(p[0]-drag.p[0],p[1]-drag.p[1])>9)drag.mv=true;if(!drag.mv)return;if(drag.sr){if(mode?.t!='s')return;const q=drag.sr,g=ground(...p),X=g[0]-q.g[0],Y=g[1]-q.g[1],f=z=>[clamp(z[0]+X,.5,N-.5),clamp(z[1]+Y,.5,N-.5)];if(q.k!='b')mode.a=f(q.a);if(q.k!='a')mode.b=f(q.b);return}if(drag.btn==1)cam.yaw-=(p[0]-o[0])*.006;else if(drag.pan||drag.btn==2)grab(...o,...p);else boxR=[Math.min(p[0],drag.p[0]),Math.min(p[1],drag.p[1]),Math.max(p[0],drag.p[0]),Math.max(p[1],drag.p[1])]};

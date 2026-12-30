@@ -48,7 +48,7 @@ const OF=['inc','rt','rk','xp','pts','sc','up','kill','lost','lb','out'],oyn=p=>
 /* ---------- ev sahibi ---------- */
 let kay=new Map,sq=0,ack=0,son_=0,bnd='',mad=[],vur=new WeakSet,sus=0;
 function tam(){kay=new Map;sq=ack=0;vur=new WeakSet;mad=G.piles.map(p=>p.a);bnd='';for(const e of G.e)kaydet(e);for(const s of G.strikes)vur.add(s);
- yaz_({c:'basla',n:N,G:{v:G.v,yer:G.yer,n:N,th:G.th,seed:G.seed,lv:G.lv,t:G.t,hz:G.hz,om:G.om,ys:G.ys,mp:1,map:G.map,yl:G.yl,p:G.p,piles:G.piles,crates:G.crates||[],e:G.e.filter(e=>!e.dead).map(temiz)}})}
+ yaz_({c:'basla',n:N,G:{v:G.v,yer:G.yer,n:N,th:G.th,seed:G.seed,lv:G.lv,t:G.t,hz:G.hz,om:G.om,ys:G.ys,mp:1,map:G.map,yl:G.yl,p:G.p,piles:G.piles,dz:G.dz||[],crates:G.crates||[],e:G.e.filter(e=>!e.dead).map(temiz)}})}
 const kaydet=e=>{const r={e,v:AL_.map(f=>deg(e,f)),x:0,y:0,a:0,n:0};kay.set(e.id,r);return r};
 function gonder(){const t=performance.now();if(t-son_<95||sq-ack>15)return;son_=t;sq++;const P=[],Y=[],D=[],E={},m={c:'d',n:sq,t:y2(G.t)};
  for(const e of G.e){if(e.dead)continue;let r=kay.get(e.id);if(!r){kaydet(e);Y.push(temiz(e));continue}
@@ -62,7 +62,7 @@ function gonder(){const t=performance.now();if(t-son_<95||sq-ack>15)return;son_=
  m.b=Math.floor(G.p[1].m);if(sq%8==1||sq%2&&G.p[1].pts)m.o=G.p.map(oyn);yaz_(m)}
 /* misafirin emirleri; k: kendi birlikleri, b: kendi binası */
 const KOM={
- git:(k,x,y,t,f)=>emir(1,k,x,y,I.get(t),f),kur:(k,t,x,y)=>B[t]&&place(1,t,x|0,y|0),sur:(k,L)=>Array.isArray(L)&&surKur(1,L.slice(0,SURMAX).filter(q=>Array.isArray(q)&&(q[2]=='sur'||q[2]=='kap')).map(q=>[say(q[0])|0,say(q[1])|0,q[2]])),
+ git:(k,x,y,t,f)=>emir(1,k,x,y,I.get(t),f),kur:(k,t,x,y)=>B[t]&&place(1,t,Math.round(say(x)*4)/4,Math.round(say(y)*4)/4),sur:(k,L)=>Array.isArray(L)&&surKur(1,L.slice(0,SURMAX).filter(q=>Array.isArray(q)&&(q[2]=='sur'||q[2]=='kap')).map(q=>[say(q[0])|0,say(q[1])|0,q[2]])),
  kapi:(k,i)=>{const e=bn(i);if(e&&e.k=='sur')kapiYap(e)},uret:(k,t,i)=>UD[G.p[1].f][t]&&train(1,t,bn(i)),aras:(k,t,i)=>UP[t]&&bn(i)?.k==UP[t].from&&bn(i).pr>=1&&research(1,t,bn(i)),vaz:(k,i)=>bn(i)&&abort(bn(i)),iptal:(k,i)=>cancel(1,bn(i)),sat:(k,i)=>bn(i)&&bn(i).k!='ev'&&sat(1,bn(i)),
  bosalt:(k,i)=>{const e=bn(i);if(e&&e.k=='ev')evict(e)},in:(k,i)=>{const v=I.get(i);if(v&&v.o==1&&!isB(v)){inis(v);v.ord=null}},bin:(k,L)=>Array.isArray(L)&&binE(k,L.map(i=>I.get(i)).filter(v=>v&&v.o==1&&!isB(v)&&ud(v).yer)),
  guc:(k,t,x,y)=>(t=='sw'||PW[t])&&usePw(1,t,say(x,0,N),say(y,0,N)),gucAc:(k,t)=>PW[t]&&gucAc(1,t),topla:(k,i,x,y)=>{const e=bn(i);if(e){e.rx=say(x,0,N-.01);e.ry=say(y,0,N-.01)}},

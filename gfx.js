@@ -1243,8 +1243,8 @@ function setL(l){lvl=clamp(l,0,LVL.length-1);QL=LVL[lvl][4];const z=LVL[lvl][2];
 function setQ(q){const X=q<0;LVL[0]=X?[3,2,PCK?4096:2560,VS>=110?2:1,0]:[3,2,3072,1,0];if(X&&UN.ph.value&&!dkA)doku2();UN.hd.value=X&&UN.phD.value?1:0;if(G&&HG)dirty=dirty||terC.width!=TSZ()||ulB!=ult();if(PCK&&ult()&&FBZ<3060){FBZ=3060;fbT.setSize(FBZ,FBZ);bake()}lockL=false;cap=noGain=before=good=qa=qn=0;setL(q>1?6:q<0?0:lvl)}
 /* bilgisayarda çizim katı: savaş başında bir kez en yüksekten denenir, 90 karenin altına düşürmeyen en keskin ayar kalır. Uzun yavaşlıkta bir basamak iner, işe yaramazsa geri alır */
 function keskin(ms){if(!window.__doku||!$('veil').hidden||devicePixelRatio>=2)return;const B=[2,1.75,1.5,1.25,1],git=k=>{ssK=k;ssT=0;size()};if(++ssT<2)return;
- if(ssN==0){ssB=ms;ssN=1;return git(2)}const hed=Math.max(ssB*1.08,11.1);
- if(ssN==1){if(ms>hed&&ssK>1)return git(B[B.indexOf(ssK)+1]);ssN=2;ssYaz();return}
+ if(ssN==0){ssB=ms;ssN=1;return git(1.5)}/* 1.5'ten başlar: her değişim ekranı kısa süre dondurur, çoğu kart tek adımda yerini bulur */const hed=Math.max(ssB*1.08,ult()?9.5:11.1);
+ if(ssN==1){if(ms>hed&&ssK>1)return git(B[B.indexOf(ssK)+1]);if(ssK==1.5&&ms<hed*.55&&!ssW){ssW=-1;return git(2)}ssW=0;ssN=2;ssYaz();return}
  if(ssW){if(ssT<4)return;if(ms>ssW*.95){ssS=9;git(Math.min(2,ssK+.25))}ssW=0;ssYaz();return}
  if(ms>Math.max(hed,12.5)*1.1&&ssK>1&&ssS<4){if(ssT>=7){ssS++;ssW=ms;git(ssK-.25)}}else ssT=1}
 /* gr: açılıştaki derleme takılmaları sayılmaz; hz: ekranın en hızlı hali, 120 karelik ekranda hedef yükselir */

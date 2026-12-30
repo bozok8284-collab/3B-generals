@@ -1,7 +1,7 @@
 /* Son Karargâh: arayüz, girdi, kayıt ve ana döngü. */
 /* ---------- arayüz ---------- */
 /* komutan sesi: yalnız gerçek bir Türkçe ses varsa konuşur (yoksa yabancı ses Türkçeyi anlaşılmaz okur). Cümle yarıda kesilmez; "hazır" haberleri seyrektir */
-const SURUM='1.46';let voK=true;try{voK=localStorage.getItem('ko8-vo')!='0'}catch{}
+const SURUM='1.47';let voK=true;try{voK=localStorage.getItem('ko8-vo')!='0'}catch{}
 const vo=(()=>{let last=-1e9,kt=0,son=null,hz=-1e9;const S=window.speechSynthesis,ses=()=>{try{const L=S.getVoices().filter(v=>/^tr([-_]|$)/i.test(v.lang));return L.find(v=>v.localService)||L[0]}catch{}};try{S&&S.getVoices()}catch{}
  return(t,acil)=>{/* yalnız saldırı uyarıları konuşulur; birlik cevapları ve haberler yazıyla gelir */if(!acil||!ac||!S||!voK)return;const n=performance.now(),V=ses();if(!V||n-last<2500&&!acil)return;const uret=/ hazır$/.test(t);if(uret&&n-hz<12000)return;if(son){if(!acil||son.a)return;try{S.cancel()}catch{}}
   try{const u=new SpeechSynthesisUtterance(t);u.voice=V;u.lang=V.lang;u.rate=1.05;u.pitch=.95;u.volume=.7;u.a=acil?1:0;last=n;if(uret)hz=n;clearTimeout(kt);SES.konus(1);const bt=()=>{if(son!=u)return;son=null;clearTimeout(kt);SES.konus(0)};u.onend=u.onerror=bt;son=u;kt=setTimeout(bt,2500+t.length*110);S.speak(u)}catch{}}})();

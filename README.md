@@ -49,6 +49,15 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.47
+
+- Patlayan araçlar havaya savrulur, takla atar, yere vurunca toz kaldırır (`wreck`, `savrul`)
+- Patlama parçaları, enkaz ateşi ve patlama araç boyuna indi
+- Nükleer top ve altılı topun mermileri gerçek mermi olarak görünür; altılı top her mermiyi kendi namlusundan atar (`obM`)
+- Nükleer top ateş edince büyük duman bulutu; altılı topun dumanı roket rampası gibi
+- Çoklu roketatarların roketleri küçüldü
+- Kalabalık savaşta patlama ve silah sesleri tek tek duyulur; roket hışırtısı ve rüzgâr uğultusu kalktı (`GOV`, `CAT`)
+
 ## 1.46
 
 - Zırhlı araçlar yeniden çizildi: eğimli zırh, modüllü etek, uzun ince namlu (`agir.js`: `prz`, `govde`, `yuksek`, `yeniZirh`)

@@ -59,6 +59,7 @@ APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulu
 - Her haritanın yerleşimi kendine özgü: kasaba düzeni, ev türü, para ve kuyu yerleri (`YT`, `KOY`, `yerlesim`)
 - Zeminde kabartma ve doğal renk; yapı ve araçlarda daha güçlü kontrast
 - Yapılar, araçlar ve askerler bir tık daha küçük
+- Hasar alan bina önce delinip islenir, sonra hafif alevle yanar, yıkılınca yarım duvar ve moloz bırakır (`matH`, `hasL`, `yikEk`)
 - Uzun, ince, kuyruğu sönen mermi izi; seste duyulan her el için ayrı iz ve namlu alevi
 
 ## 1.44

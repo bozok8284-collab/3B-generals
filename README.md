@@ -49,6 +49,13 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.49
+
+- Her haritanın kendi üs dizilişi var (`DZL`, `DZN`, `usYer`); yollar, kasabalar, madenler ve kuyular buna göre dağılır
+- On bir harita kendi arazi biçimini aldı: tarla çitleri, donmuş ırmak, sıradağ, kanyon duvarları, büyük göller ve öbürleri (`arzS`)
+- Tepeler önce yerleşir, arazi çevresine çizilir
+- Eski kayıtlar eski yerleşimle açılır (`G.yer`)
+
 ## 1.48
 
 - Rakibin gücü seçilen kademeye göre değişir: savunma, ordu sınırı, kepçe, üretim, bina ve başlangıç parası (`KAD`, `planZ`)

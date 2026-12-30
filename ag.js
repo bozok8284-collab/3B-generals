@@ -42,7 +42,7 @@ const yeniKod=()=>String(1e5+crypto.getRandomValues(new Uint32Array(1))[0]%9e5);
 /* eşitlenen alanlar; dizi ve nesne olanlar yazı olarak karşılaştırılır */
 const AL_=['k','o','hp','ord','tg','kl','car','dl','pi','am','ld','hb','sl','gd','tn','yc','job','jl','hold','gn','pr','q','qp','rx','ry','rep','g','cs'],NS=new Set(['ord','gd','yc','jl','q','g']),y2=v=>Math.round(v*100)/100;
 const deg=(e,f)=>{const v=e[f];if(f=='hp')return Math.ceil(v);if(f=='pr')return v==null?null:v>=1?1:Math.floor(v*50)/50;if(f=='qp'||f=='rx'||f=='ry')return v==null?null:Math.round(v*20)/20;
- if(NS.has(f)){if(!v||Array.isArray(v)&&!v.length&&f!='q'&&f!='g')return null;if(f=='ord')return JSON.stringify([v.id||0,y2(v.x||0),y2(v.y||0),v.fx==null?null:y2(v.fx),v.fy==null?null:y2(v.fy),v.m||0,v.en||0,v.bin||0,v.gz||0,v.z||0,v.at||0]);if(f=='gd')return JSON.stringify(v.map(y2));if(f=='g')return JSON.stringify(v.map(q=>q.k));return JSON.stringify(v)}return v===undefined?null:v};
+ if(NS.has(f)){if(!v||Array.isArray(v)&&!v.length&&f!='q'&&f!='g')return null;if(f=='ord')return JSON.stringify([v.id||0,y2(v.x||0),y2(v.y||0),v.fx==null?null:y2(v.fx),v.fy==null?null:y2(v.fy),v.m||0,v.en||0,v.bin||0,v.gz||0,v.z||0,v.at||0,v.kv?v.kv.k:0,v.kv?v.kv.l:0]);if(f=='gd')return JSON.stringify(v.map(y2));if(f=='g')return JSON.stringify(v.map(q=>q.k));return JSON.stringify(v)}return v===undefined?null:v};
 const temiz=e=>{const q={};for(const k in e)if(k[0]!='_'&&k!='seen')q[k]=e[k];return q};
 const OF=['inc','rt','rk','xp','pts','sc','up','kill','lost','lb','out'],oyn=p=>{const q={pw:p.pw};for(const f of OF)if(p[f]!=null)q[f]=p[f];return q};
 /* ---------- ev sahibi ---------- */
@@ -84,7 +84,7 @@ function uyg(e,i,v){const f=AL_[i];if(!f)return 0;if(f=='o'||f=='cs')v=sw(v);
  if(f=='pr'){const o=e.pr;if(v>=1){if(o<1){finishB(e);if(!e.o&&e.k=='sup')tell('Süper silah kuruldu')}e.pr=1}else if(v!=null&&(o>=1||Math.abs(v-o)>.05))e.pr=v;return e.k=='kap'}
  if(f=='qp'){if(v!=null&&Math.abs(v-e.qp)>.09)e.qp=v;return 0}
  if(deg(e,f)===v)return 0;
- if(f=='ord'){if(!v){e.ord=null;return 0}const q=JSON.parse(v),o={x:q[1],y:q[2],bt:0};['id',0,0,'fx','fy','m','en','bin','gz','z','at'].forEach((k,j)=>{if(k&&q[j])o[k]=q[j]});if(o.id){delete o.x;delete o.y}e.ord=o;e.st=0;return 0}
+ if(f=='ord'){if(!v){e.ord=null;return 0}const q=JSON.parse(v),o={x:q[1],y:q[2],bt:0};['id',0,0,'fx','fy','m','en','bin','gz','z','at'].forEach((k,j)=>{if(k&&q[j])o[k]=q[j]});if(o.id){delete o.x;delete o.y}if(q[11])o.kv={k:q[11],l:q[12]};e.ord=o;e.st=0;return 0}
  if(f=='g'){e.g=JSON.parse(v||'[]').map(k=>({k,cd:0}));return 0}
  if(f=='k'){if(!B[v]&&!UD[G.p[e.o]?.f]?.[v])return 0;e.k=v;return 1}
  if(f=='o'&&v!=NU&&!G.p[v])return 0;

@@ -53,6 +53,10 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.61
+
+- Tablet ve telefonda oyun ağırlaşınca önce zeminin ince detayı kapanıyor, çözünürlük sonra ve kademeli düşüyor. FPS yazısında görüntü kademesi de görünüyor (0 en iyi).
+
 ## 1.60
 
 - 60 karelik ekranlarda (iPad ve bazı telefonlar) ağır savaştan sonra düşen görüntü kalitesi yeniden açılıyor; en düşük çözünürlük yükseltildi.

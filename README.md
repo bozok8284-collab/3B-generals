@@ -16,6 +16,10 @@ Adres: http://localhost:8123 (three.js internetten yüklenir; `index.html` doğr
 
 Hazır paket: [`apk/SonKarargah.apk`](apk/SonKarargah.apk). İnternetsiz çalışır, Android 7.0 ve üstü gerekir. Yeniden üretmek için `android/yap.sh` (gerekenler dosyanın başında yazar). İmza anahtarı depoda tutulmaz.
 
+## iPad ve iPhone
+
+Safari'de https://3b-generals.bozok8284.workers.dev adresini aç, Paylaş > Ana Ekrana Ekle. Oyun kendi penceresinde açılır, internet gerekir. Sunulan dosyaların listesi `.assetsignore` içindedir.
+
 ## PC (exe)
 
 `pc/SonKarargah.exe`: çift tıkla, oyun kendi penceresinde açılır. Kurulum ve internet gerekmez. Exe oyunu `%LOCALAPPDATA%\KizilOva3B` klasörüne açar ve Windows'taki Edge'i (yoksa Chrome) oyun penceresi olarak başlatır. `pc/SonKarargah-PC.zip` içinde exe, kullanım notu ve yedek `OYNA.html` bulunur. İkisini de `araclar/pc.sh` üretir, exe'nin kaynağı `araclar/exe/main.go`.
@@ -48,6 +52,11 @@ Hazır paket: [`apk/SonKarargah.apk`](apk/SonKarargah.apk). İnternetsiz çalı�
 Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının kaynakları `ses-kayit.js` dosyasının başında yazar.
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
+
+## 1.59
+
+- Önceki savaştaki binaların altındaki toprak lekesi yeni savaşta yerde kalmıyor; leke, araç gölgesi ve tekerlek izi yamaca yatıyor.
+- Oyun kendi adresinden açılıyor ve iPad, iPhone ile Android'de ana ekrana eklenip kendi penceresinde çalışıyor.
 
 ## 1.58
 

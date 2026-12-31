@@ -103,6 +103,8 @@ const BM_={turk:{fuz:{n:'Hisar',ra:1.25,i:'Seri ateşli hava savunma füzesi'},l
  atlas:{fuz:{n:'Patriot',dm:62,i:'Uçağa ve tanka karşı güçlü füze'},laz:{n:'Lazer kulesi',r:7.6}},
  demir:{fuz:{n:'S-400',r:10.5,ra:.8,dm:52,i:'En uzun menzilli hava savunması'},top:{n:'Malka topu',dm:115},laz:{n:'Peresvet',dm:42,ra:1.7}}},BD={};
 for(const f in F){BD[f]={};for(const k in B)BD[f][k]={...B[k],...(BM_[F[f].m?'-':f]?.[k]||{})}}
+/* 1.53 denge: savunma silahları %35 sert vurur ve %30 dayanıklıdır, birliklerin vuruşu %7 hafifler */
+const SVG_=q=>{if(q.w){q.dm=Math.round(q.dm*1.35);q.hp=Math.round(q.hp*1.3/10)*10}};for(const f in F){for(const k in BD[f])SVG_(BD[f][k]);for(const k in UD[f])if(UD[f][k].dm)UD[f][k].dm*=.93}for(const k in B)SVG_(B[k]);
 /* mermi türleri: dik atış ve roket */
 const ARC={nks:1,nkk:1,art:1,him:1,ter:1,hvn:1,gl:1,bal:1},RK={bal:1,rkt:1,tur:1,him:1,ter:1,mam:1,sam:1},SPL={nks:2.5,nkk:1.3,gl:.8,bal:2.3,hvn:1.1,art:1.4,him:1.25,ter:1.55,mam:.8};
 const W={nks:{inf:1.3,veh:1,bld:1.5,air:0},nkk:{inf:1.2,veh:1,bld:1.4,air:0},ray:{inf:.4,veh:1.25,bld:.5,air:0},gl:{inf:1.15,veh:.55,bld:.9,air:0},bal:{inf:1,veh:1,bld:1.6,air:0},tes:{inf:1.2,veh:1.05,bld:.4,air:.9},snp:{inf:1,veh:.12,bld:.05,air:.1},hvn:{inf:1.1,veh:.5,bld:1.25,air:0},alv:{inf:1.6,veh:.6,bld:1.3,air:0},ot:{inf:.8,veh:.85,bld:.45,air:.8},sam:{inf:0,veh:0,bld:0,air:1.5},emp:{inf:.05,veh:1,bld:.5,air:1},kmz:{inf:1,veh:1.5,bld:1.3,air:0},mg:{inf:1,veh:.35,bld:.25,air:.5},rkt:{inf:.35,veh:1,bld:.8,air:1.2},sh:{inf:.55,veh:1,bld:1,air:0},art:{inf:1,veh:.8,bld:1.7,air:0},las:{inf:1,veh:1.1,bld:.8,air:1},flak:{inf:1.1,veh:.55,bld:.35,air:1.9},mam:{inf:.7,veh:1.35,bld:.9,air:0},him:{inf:.9,veh:1,bld:1.4,air:0},ter:{inf:1.7,veh:.85,bld:1.3,air:0},tur:{inf:.8,veh:1,bld:.5,air:1.1}};

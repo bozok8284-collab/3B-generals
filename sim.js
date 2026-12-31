@@ -363,7 +363,7 @@ function unit(u,dt){const D=ud(u);u.cd-=dt;u.shot=Math.max(0,u.shot-dt);u.rec=Ma
  /* varınca gövde grubun baktığı yöne döner */if(!u.ord&&!t&&!u.yl&&u.yn!=null&&D.q=='veh'&&!biner(u)){const k=turn(0,u.yn-u.a,9),w=Math.min(1.3-.6*agr_(D),Math.abs(k)*3+.15)*dt;u.a+=clamp(k,-w,w);if(Math.abs(k)<.03)u.yn=null}else if(u.mv)u.yn=null}
 function cekil(u,dt){const q=u.yl;if(u.ord||G.t>q.t||G.t<q.t-9||hyp(q.x-u.x,q.y-u.y)<.14){u.yl=null;if(u.gd)u.gd=[u.x,u.y];return}const a=u.a;go(u,q.x,q.y,dt);q.dv=(q.dv||0)+Math.abs(turn(0,u.a-a,9));if(q.dv>1.8)q.t=0}
 /* dozer: şantiyeye gider, kurar ya da onarır */
-function finishB(e){e.pr=1;fc.clear();KPT=-2;if(!e.o&&isS(e.k)){if(!G.e.some(q=>!q.o&&isS(q.k)&&q.pr<1)){sfx('ok');vo('Surlar hazır')}}else if(!e.o){sfx('ok');vo(ud(e).n+' hazır')}if(e.k=='ikm'&&!MIS)addU(e.o,'kam',...exit(e))}
+function finishB(e){e.pr=1;fc.clear();KPT=-2;if(!e.o&&isS(e.k)){if(!G.e.some(q=>!q.o&&isS(q.k)&&q.pr<1)){sfx('bitti');vo('Surlar hazır')}}else if(!e.o){sfx('bitti');vo(ud(e).n+' hazır')}if(e.k=='ikm'&&!MIS)addU(e.o,'kam',...exit(e))}
 const jobOf=(u,id)=>{const j=I.get(id);return j&&!j.dead&&j.o==u.o&&(j.pr<1||j.hp<maxhp(j))?j:null},jobs=u=>(u.job?1:0)+(u.jl?u.jl.length:0),taken=(u,id)=>G.e.some(q=>q.k=='doz'&&q.o==u.o&&q!=u&&!q.dead&&(q.job==id||q.jl&&q.jl.includes(id)));
 function dozer(u,dt){if(u.job&&!u.ord){const j=I.get(u.job);if(j&&(isS(j.k)||dist(u,j)<3.2)&&G.t-(u.wk||0)>.5){u.jt=(u.jt||0)+dt;if(u.jt>14){u.jt=0;if(u.jl&&u.jl.length)u.jl.push(u.job);u.job=0}}else u.jt=0}if(u.ord){const o=u.ord;if(hyp(o.x-u.x,o.y-u.y)<.35)u.ord=null;else{go(u,o.x,o.y,dt,o);u.st+=dt;if(u.st>N){u.st=0;u.ord=null}}return}u.st=0;let j=jobOf(u,u.job);
  if(!j){u.job=0;while(!j&&u.jl&&u.jl.length){j=jobOf(u,u.jl.shift());if(j)u.job=j.id}}

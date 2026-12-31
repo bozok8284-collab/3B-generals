@@ -19,6 +19,10 @@ function tel(o,mx=.5){const n=o.length;let pk=0,a=0,b=0;for(const v of o)pk=Math
 function fin(o,dr=1.5,pk=.95){tel(o);let m=0,y=0;for(let i=0;i<o.length;i++){y+=(o[i]-y)*.0025;o[i]=Math.tanh((o[i]-y)*dr);m=Math.max(m,Math.abs(o[i]))}const f=Math.min(o.length,.04*SR|0);for(let i=0;i<o.length;i++)o[i]*=pk/m*Math.min(1,(o.length-i)/f);return o}
 const shot=(o,t,a,w=1)=>{nz(o,t,.012,1.1*a,.0016,'h',1800);nz(o,t,.12,1.5*a,.013*w,'l',5200/w,700/w,.012);sn(o,t,.16,.9*a,.028*w,210/w,75/w,.018);nz(o,t+.012,.3,.3*a,.075*w,'l',1500/w,450/w,.05)};
 const patla=(o,k)=>{/* k ölçek */nz(o,0,.03,1.3,.004,'h',1500);nz(o,0,.5*k,2.2,.07*k,'l',4200,260,.035*k);sn(o,0,.9*k,1.7,.2*k,115/k**.6,30/k**.3,.07*k);nz(o,.03,2.6*k,1.5,.42*k,'l',900,85,.22*k,.8,.02,t=>.72+.28*Math.sin(t*47+3*Math.sin(t*19)));nz(o,.06,1.6*k,.3,.34*k,'b',1500,380,.3*k,.6,.03)};
+/* cırcır dişi, çelik kilit ve bozmadan seviye verme */
+const cit=(o,t,a,f)=>{nz(o,t,.02,a*1.6,.0022,'b',f,undefined,1,2.2);nz(o,t+.004,.03,a*.5,.005,'b',f*1.7,undefined,1,3)},
+kilit=(o,t,a)=>{nz(o,t,.012,a*1.2,.0018,'h',2200);nz(o,t,.09,a*1.5,.014,'b',780,420,.02,1.1);nz(o,t+.002,.12,a*.8,.018,'b',1850,undefined,1,4);nz(o,t+.003,.12,a*.5,.024,'b',3350,undefined,1,6)},
+yum=(o,pk)=>{const H=hp(o,170);let m=0;for(const v of H)m=Math.max(m,Math.abs(v));const f=.03*SR|0;for(let i=0;i<o.length;i++)o[i]=H[i]*pk/m*Math.min(1,(o.length-i)/f);return o};
 const RCP={
  tuf:[3,()=>{const o=buf(.75);let t=0;for(let i=0;i<3;i++){shot(o,t,.85+R()*.3,.9);t+=.088+R()*.01}ech(o,[[.09,.2,1500],[.17,.13,900],[.29,.08,600]]);return fin(o,1.4)}],
  mgv:[3,()=>{const o=buf(.95);let t=0;for(let i=0;i<4;i++){shot(o,t,.9+R()*.2,1.55);ring(o,t+.03,[2300,3400],.03,.02);t+=.105+R()*.008}ech(o,[[.11,.24,1200],[.23,.16,700],[.37,.09,450]]);return fin(o,1.8)}],
@@ -39,7 +43,9 @@ const RCP={
  dus:[2,()=>{const o=buf(1.5);let p=0;for(let i=0;i<o.length;i++){const t=i/SR;p+=(1500-820*t)/SR;o[i]=Math.sin(p*P2)*.4*Math.min(1,t/.5)*Math.min(1,(1.5-t)/.05)}nz(o,0,1.5,.8,9,'b',1900,900,1,4,.5);return fin(o,1,.7)}],
  siren:[1,()=>{const o=buf(5.5);let p=0,q=0;for(let i=0;i<o.length;i++){const t=i/SR,f=190+290*(t<2.2?1-E(-t/.7):E(-(t-2.2)/1.5));p+=f/SR;q+=f*1.335/SR;const s=x=>Math.tanh(2.2*Math.sin(x*P2));o[i]=(s(p)+s(q)*.6)*.3*Math.min(1,t/.3)*Math.min(1,(5.5-t)/1.2)}return fin(ech(o,[[.24,.35,1400],[.55,.25,900]]),1.1,.75)}],
  ucak:[1,()=>{const o=buf(4);const g=t=>E(-(((t-1.7)/.62)**2))+.12*E(-(((t-2.3)/1)**2));nz(o,0,4,2.2,99,'l',2600,300,1.5,.7,.01,g);nz(o,0,4,1.2,99,'b',3300,700,1.7,1.2,.01,g);return fin(o,1.5,.9)}],
- insa:[2,()=>{const o=buf(.8);for(const t of[0,.21,.43]){nz(o,t,.06,.8,.008,'l',1800,300,.01);ring(o,t,[910,1540,2380,3610],.2,.045)}return fin(o,1.2,.7)}],
+ /* inşaat başı ve sonu: ezgisiz, uğultusuz, kısa ve kuru metal sesleri */
+ insa:[2,()=>{const o=buf(.62);let t=0;for(let i=0;i<5;i++){cit(o,t,.42+i*.05,2700+i*90+R()*150);t+=.052+R()*.006}kilit(o,t+.05,.95);return yum(o,.75)}],
+ bitti:[2,()=>{const o=buf(.6);kilit(o,0,.6);kilit(o,.125+R()*.01,1.1);nz(o,.17,.3,.16,.075,'h',2600,undefined,1,.7,.02);return yum(o,.75)}],
  para:[1,()=>{const o=buf(.6);for(const t of[0,.07,.16])ring(o,t,[3150,4720,6890],.3,.05);return fin(o,1,.5)}],
  tik:[2,()=>{const o=buf(.09);nz(o,0,.03,1,.0025,'b',2600,undefined,1,1.2);nz(o,.035,.03,.6,.003,'b',1500,undefined,1,1.2);return fin(o,1,.5)}],
  ok:[1,()=>{const o=buf(.5);nz(o,0,.05,.8,.01,'l',1200,200,.01);ring(o,.02,[523,1046],.3,.07);ring(o,.13,[784,1568],.3,.09);return fin(o,1,.55)}],
@@ -51,14 +57,14 @@ const LPS={
 return{SR,RCP,LPS,hp}};const{SR,RCP,LPS,hp}=MK(),R=Math.random,E=Math.exp;
 /* çalma: kaç ses üst üste binebilir, en kısa ara, ana ses düzeyi */
 /* sırasıyla: en çok kaç ses, en kısa ara, düzey, kalabalıkta kaç saniyede sönmeye başlar, aynı birlik en az kaç saniyede bir çalar (kayıt birkaç mermilik seridir) */
-const CFG={tuf:[4,.12,.55,.42,.5],mgv:[4,.14,.6,.65,.75],flak:[3,.18,.6,.45,.6],snp:[2,.2,.6,.5],hav:[2,.18,.5,.25],alv:[2,.3,.2,.6,.75],tank:[3,.13,1.05,.4],obus:[2,.18,1.3,.5],rok:[2,.45,.4,.3],las:[2,.12,.3,.3],pk:[3,.15,.6,.3],po:[3,.17,1.6,.5],pb:[2,.3,1.63,1.5],yik:[2,.3,0.80],nuk:[1,1,1.93],sek:[2,.18,.2],dus:[2,.35,.3],siren:[1,3,.4],ucak:[1,1,.7],insa:[2,.1,.35],para:[1,.15,.2],tik:[2,.05,.25],ok:[1,.12,.3],tel:[1,.3,.16]};
+const CFG={tuf:[4,.12,.55,.42,.5],mgv:[4,.14,.6,.65,.75],flak:[3,.18,.6,.45,.6],snp:[2,.2,.6,.5],hav:[2,.18,.5,.25],alv:[2,.3,.2,.6,.75],tank:[3,.13,1.05,.4],obus:[2,.18,1.3,.5],rok:[2,.45,.4,.3],las:[2,.12,.3,.3],pk:[3,.15,.6,.3],po:[3,.17,1.6,.5],pb:[2,.3,1.63,1.5],yik:[2,.3,0.80],nuk:[1,1,1.93],sek:[2,.18,.2],dus:[2,.35,.3],siren:[1,3,.4],ucak:[1,1,.7],insa:[2,.1,.6],bitti:[2,.1,.65],para:[1,.15,.2],tik:[2,.05,.25],ok:[1,.12,.3],tel:[1,.3,.16]};
 /* kalabalıkta her vuruşun gövdesi kaç saniye tam duyulur; sonra kuyruğu hızla söner ki sonraki vuruş ayrı duyulsun */
 const GOV={tank:.07,obus:.1,po:.13,pb:.3,pk:.055,flak:.2,tuf:.24,mgv:.42,rok:.1,hav:.08},/* vuruşun ucuna eklenen keskin çatırtı: [miktar, süre] */CAT={tank:[.55,.0035],obus:[.5,.005],po:[.6,.006],pb:[.55,.009],pk:[.5,.003]};
 const KUC={tuf:1,mgv:1,flak:1,snp:1,hav:1,alv:1,las:1,sek:1,pk:1},BUY={po:.14,pb:.45,nuk:1.4,yik:.3};let ac=null,out=null,sav=null,kuc=null,duT=0,kon=0,B={},A={},live=0;const V={},last={},bir=new Map;
 const toB=a=>{const b=ac.createBuffer(1,a.length,SR);b.copyToChannel(a,0);return b},RAW={};
 /* sesler sayfa açılınca hesaplanır; önce sık duyulanlar. Worker yasaksa ana iş parçacığında küçük parçalarla */
 const KY=typeof KAY=='undefined'?{}:KAY,DC={};
-const J=[];for(const k of['tik','ok','tuf','tank','pk','po','mgv','rok','insa','pb','tel','sek','las','flak','obus','yik','para','ucak','dus','siren','nuk'])if(!KY[k])for(let i=0;i<RCP[k][0];i++)J.push(k+i);for(const k in LPS)if(!KY['~'+k])J.push('~'+k);
+const J=[];for(const k of['tik','ok','tuf','tank','pk','po','mgv','rok','insa','bitti','pb','tel','sek','las','flak','obus','yik','para','ucak','dus','siren','nuk'])if(!KY[k])for(let i=0;i<RCP[k][0];i++)J.push(k+i);for(const k in LPS)if(!KY['~'+k])J.push('~'+k);
 const mk=q=>q[0]=='~'?LPS[q.slice(1)]():RCP[q.slice(0,-1)][1]();
 /* kayıtlar: mp3 çözülür, baştaki boşluk kırpılır; çözülemezse hesaplanan ses devreye girer */
 function rec(k){if(DC[k])return DC[k].forEach(b=>use(k,b));DC[k]=[];KY[k].forEach((t,i)=>{const C=ac,bad=()=>{const q=k[0]=='~'?k:k+i;got(q,mk(q))};try{C.decodeAudioData(Uint8Array.from(atob(t),c=>c.charCodeAt(0)).buffer,b=>{const x=b.getChannelData(0);let n=0;if(k[0]!='~')while(n<x.length&&Math.abs(x[n])<.03)n++;n=Math.max(0,n-24);const y=C.createBuffer(1,x.length-n,b.sampleRate);y.copyToChannel(x.subarray(n),0);const Ct=CAT[k];if(Ct){const w=y.getChannelData(0),sr=b.sampleRate;let p=0;for(let i=0;i<Ct[1]*8*sr&&i+n<x.length;i++){const q=R()*2-1,z=q-p*.75;p=q;w[i]=Math.tanh((w[i]+z*Ct[0]*E(-i/sr/Ct[1]))*1.25)}}DC[k].push(y);if(ac==C)use(k,y)},bad)}catch{bad()}})}

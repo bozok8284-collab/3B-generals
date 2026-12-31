@@ -49,6 +49,14 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.53
+
+- Bayraklar kumaş gibi: koyu ve mat renk, iplik dokusu, derin kıvrım, uçta sarkma. Araç flamaları küçüldü.
+- Uçak ve helikopterler küçüldü, akıcı uçar: hızlanma, fren, yatış ve burun eğimi gerçek hızdan çıkar. SİHA havada durmaz, çevrede döner.
+- Savaş uçağı havadayken çizimin hata vermesi giderildi.
+- Yedi savunma silahı yeniden modellendi; %35 sert vurur, %30 dayanıklıdır. Birliklerin vuruşu %7 azaldı.
+- Bilgisayar ordularının sınırı genişledi, daha çok bina ve asker üretirler.
+
 ## 1.52
 
 - Bilgisayar için yeni **Ultra** görüntü kalitesi (menüde "Görüntü kalitesi"): yumuşak gölge, sık çimen, daha ayrıntılı zemin. Çözünürlük ekran kartının gücüne göre ayarlanır.

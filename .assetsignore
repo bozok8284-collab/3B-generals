@@ -1,0 +1,19 @@
+# Oyunun kendi adresinden sunulacak dosyalar: yalnız aşağıdakiler, gerisi asla
+/*
+!/index.html
+!/uygulama.webmanifest
+!/simge-*.png
+!/ag.js
+!/agir.js
+!/asker.js
+!/bolum.js
+!/dunya.js
+!/gfx.js
+!/muzik.js
+!/ses-kayit.js
+!/ses.js
+!/sim.js
+!/tim.js
+!/ui.js
+!/yapi.js
+!/doku/

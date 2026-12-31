@@ -4,6 +4,8 @@
   "main": "sunucu/src/index.js",
   "compatibility_date": "2026-01-01",
   "workers_dev": true,
+  // oyunun kendisi: hangi dosyaların sunulacağı .assetsignore içinde
+  "assets": { "directory": "." },
   "durable_objects": { "bindings": [{ "name": "ODA", "class_name": "Oda" }, { "name": "HESAP", "class_name": "Hesap" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Oda", "Hesap"] }]
 }

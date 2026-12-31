@@ -49,6 +49,13 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.57
+
+- Fırtına obüsü yeniden çizildi. Obüslerin namlusu ateş ederken kalkar, geri teper, iş bitince iner.
+- Helikopter kanat altından sağlı sollu dörtlü roket atar. Uçak ve SİHA füzesi önce düşer, sonra motoru yanıp hızlanır.
+- Hava araçlarının canı yaklaşık %60 arttı (kamikaze dronlar aynı).
+- Aynı yere art arda düşen füzelerin tozu artık birikmez.
+
 ## 1.56
 
 - Alttaki komut paneli yalnız değişen parçasını yeniler, oyun daha akıcı.

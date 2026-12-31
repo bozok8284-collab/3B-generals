@@ -49,6 +49,13 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.54
+
+- Kalabalık savaş hızlandı: birlikler yalnız yakınlarına bakar, oyun ağırlaşınca görüntü yükü ve yeni bot askerleri geçici azalır.
+- Hava birlikleri daha güçlü ve dayanıklı.
+- Vurulan uçak, helikopter ve SİHA yanarak düşer, yere çakılınca patlar.
+- İnşaat başlama ve bitme sesleri kısa, kuru metal sesi oldu.
+
 ## 1.53
 
 - Bayraklar kumaş gibi: koyu ve mat renk, iplik dokusu, derin kıvrım, uçta sarkma. Araç flamaları küçüldü.

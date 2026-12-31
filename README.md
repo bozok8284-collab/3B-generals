@@ -49,6 +49,12 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.58
+
+- Uçak basıldığı hava üssüne ait olur, oraya iner ve orada yüklenir. Üs başına 4 uçak.
+- Alan koruyan uçaklar hedefleri paylaşır, hepsi aynı hedefe atmaz.
+- Savunma silahları %50 sert vurur, %75 dayanıklıdır; kısa menzillilerin erişimi biraz arttı.
+
 ## 1.57
 
 - Fırtına obüsü yeniden çizildi. Obüslerin namlusu ateş ederken kalkar, geri teper, iş bitince iner.

@@ -53,6 +53,10 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.60
+
+- 60 karelik ekranlarda (iPad ve bazı telefonlar) ağır savaştan sonra düşen görüntü kalitesi yeniden açılıyor; en düşük çözünürlük yükseltildi.
+
 ## 1.59
 
 - Önceki savaştaki binaların altındaki toprak lekesi yeni savaşta yerde kalmıyor; leke, araç gölgesi ve tekerlek izi yamaca yatıyor.

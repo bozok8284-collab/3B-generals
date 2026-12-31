@@ -49,6 +49,12 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.55
+
+- Bilgisayarda savaş kızışınca görüntü yükü birkaç saniyede hafifler, ortalık sakinleşince tam kalite geri gelir.
+- Çok birlik aynı anda yürürken oluşan ani takılmalar azaldı.
+- Bilgisayarda FPS yazısı işlemci ve ekran kartı süresini de gösterir.
+
 ## 1.54
 
 - Kalabalık savaş hızlandı: birlikler yalnız yakınlarına bakar, oyun ağırlaşınca görüntü yükü ve yeni bot askerleri geçici azalır.

@@ -49,6 +49,10 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.56
+
+- Alttaki komut paneli yalnız değişen parçasını yeniler, oyun daha akıcı.
+
 ## 1.55
 
 - Bilgisayarda savaş kızışınca görüntü yükü birkaç saniyede hafifler, ortalık sakinleşince tam kalite geri gelir.

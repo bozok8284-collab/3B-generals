@@ -53,6 +53,12 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.69
+
+- Üssüm: üs e-posta hesabına kaydedilir, aynı hesapla başka cihazda açılır (sunucuda `/us`). Ağ yoksa yerel kayıtla sürer.
+- Üssüm: basılı tutup taşıma, hepsini topla, iki parmakla çevirme, baskında bütün birliklere hedef gösterme.
+- Üssüm: yollar kaldırıldı; kurma düğmelerinin ekranda kalması düzeltildi.
+
 ## 1.68
 
 - Yeni mod: **Üssüm**. Kalıcı üs kurma modu; ana menüde ayrı düğmesi, ayrı kaydı (`ko10-us`) var. Savaş modu ve kayıtları değişmedi.

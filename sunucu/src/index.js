@@ -1,7 +1,7 @@
 // Son Karargâh oda sunucusu: farklı ağdaki iki oyuncuyu 6 haneli kodla buluşturur, iletileri birinden öbürüne taşır.
 // Oda açmak ve katılmak için e-postayla oturum gerekir: adrese 6 haneli giriş kodu gider, doğruysa oyunun
 // sahibine (GONDEREN) onay postası düşer. Sahibi onaylayınca imzalı anahtar verilir; onay aynı linkten geri alınabilir.
-// E-posta adresi saklanmaz, onay kaydı adresin özetiyle durur. Savaş kaydedilmez. Cloudflare Workers + Durable Objects (ücretsiz plan yeter).
+// E-posta adresi saklanmaz, onay kaydı ve Üssüm modunun üssü adresin özetiyle durur. Savaş kaydedilmez. Cloudflare Workers + Durable Objects (ücretsiz plan yeter).
 import { DurableObject } from "cloudflare:workers";
 
 const EN = 4 << 20; // bir iletinin en büyük boyu
@@ -94,6 +94,23 @@ async function giris(istek, ortam, yol) {
   return h ? { hata: h } : { tamam: 1 };
 }
 
+// Üssüm kaydı: {t} okur, {t,v,d} yazar. v, istemcinin elindeki son sürüm; başka cihaz arada yazdıysa ezilmez, yenisi geri verilir
+const US_EN = 9e4;
+function usDogru(d) {
+  const o = (x) => x && typeof x === "object" && !Array.isArray(x), s = (x, a, b) => Number.isInteger(x) && x >= a && x <= b, yer = (q) => o(q) && s(q.x, 0, 47) && s(q.y, 0, 47);
+  return o(d) && d.v === 1 && Array.isArray(d.b) && d.b.length < 80 && d.b.every((b) => yer(b) && /^[a-z]{2,3}$/.test(b.k) && s(b.l, 0, 99)) && d.b.some((b) => b.k === "hq") && Array.isArray(d.s) && d.s.length <= 200 && d.s.every((q) => yer(q) && s(q.l, 1, 99)) && o(d.or) && o(d.bl) && Array.isArray(d.kuy) && d.kuy.length < 500 && ["p", "y", "ku", "z"].every((k) => Number.isFinite(d[k]) && d[k] >= 0);
+}
+async function usKayit(istek, ortam) {
+  let q;
+  try { const m = await istek.text(); if (m.length > US_EN) throw 0; q = JSON.parse(m); } catch { return { hata: "Kayıt anlaşılamadı" }; }
+  const e = await belgeBak(ortam, "o", q && q.t);
+  if (!e || !(await onayli(ortam, e))) return { oturum: 1, hata: "Oturumun kapanmış" };
+  const kim = await kisi(ortam, e);
+  if (q.d === undefined) return kim.usOku();
+  if (!usDogru(q.d) || !Number.isInteger(q.v)) return { hata: "Kayıt bozuk" };
+  return kim.usYaz(q.v, JSON.stringify(q.d));
+}
+
 // Sahibin onay sayfası. Karar yalnız düğmeyle (POST) verilir: posta programları linki kendiliğinden açabilir.
 async function onaySayfa(istek, ortam, u) {
   const y = u.searchParams.get("y"), e = await belgeBak(ortam, "y", y);
@@ -118,6 +135,11 @@ export default {
       const bas = { "access-control-allow-origin": "*", "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
       if (istek.method !== "POST") return new Response("{}", { status: 405, headers: bas });
       return new Response(JSON.stringify(await giris(istek, ortam, u.pathname)), { headers: bas });
+    }
+    if (u.pathname === "/us") {
+      const bas = { "access-control-allow-origin": "*", "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
+      if (istek.method !== "POST") return new Response("{}", { status: 405, headers: bas });
+      return new Response(JSON.stringify(await usKayit(istek, ortam)), { headers: bas });
     }
     if (u.pathname !== "/oda") return new Response("Son Karargah oda sunucusu calisiyor");
     if (istek.headers.get("Upgrade") !== "websocket") return new Response("websocket gerek", { status: 426 });
@@ -169,6 +191,16 @@ export class Hesap extends DurableObject {
     if ((await this.ctx.storage.get("soruldu")) > Date.now() - GUN) return false;
     await this.ctx.storage.put("soruldu", Date.now());
     return true;
+  }
+  async usOku() {
+    const u = await this.ctx.storage.get("us");
+    return u ? { v: u.v, d: JSON.parse(u.d) } : { v: 0 };
+  }
+  async usYaz(v, d) {
+    const u = (await this.ctx.storage.get("us")) || { v: 0 };
+    if (u.v !== v) return { v: u.v, d: u.d ? JSON.parse(u.d) : undefined, cakisma: 1 };
+    await this.ctx.storage.put("us", { v: v + 1, d, t: Date.now() });
+    return { v: v + 1, tamam: 1 };
   }
   async sorulmadi() { await this.ctx.storage.delete("soruldu"); }
   async alarm() { await this.ctx.storage.delete(["kod", "sayac"]); }

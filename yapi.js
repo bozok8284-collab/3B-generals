@@ -59,7 +59,17 @@ function kepKol(e,I2,m,x,h,y,ea,s,d,T){const wk=T-(e.wk||-9)<.25,h_=wk?kazi((e._
 /* sur parçaları örnekli çizilir: P panel, T burç, K kapı, W kanat */
 const lo_=g=>low(g,.075),SRM=(()=>{const f=(g,n,z)=>{const h=g();return lodOf(inst(h,mat(h),n,1),h,lo_(g),z)};return{P:f(surModel,900,11),T:f(burcModel,420,11),K:f(kapiModel,90,13),W:f(kanatModel,90,13)}})();
 const sGm=()=>new THREE.MeshLambertMaterial({color:'#fff',transparent:true,opacity:.72}),SRG={P:inst(SRM.P.userData.lo,sGm(),900),T:inst(SRM.T.userData.lo,sGm(),420),K:inst(SRM.K.userData.lo,sGm(),90),W:inst(SRM.W.userData.lo,sGm(),90)};
-const surBas=()=>{for(const k in SRM)SRM[k].count=SRG[k].count=0;SURL.clear()},SURL=new Map;
+/* Üssüm modunda surun görünüşü seviyeyle değişir: kum torbası, beton, çelik, zırhlı çelik, kale duvarı. Takımlar ilk gerektiğinde kurulur */
+const SRL=[];function surSet(i){if(i==2)return SRM;if(SRL[i])return SRL[i];const f=(g,n)=>lodOf(inst(g,mat(g),n,1),g,g,99),P=mb(),T=mb();
+ const C=[['#a48e62','#857148'],['#b4b0a4','#918d82'],0,['#5d6971','#3c464d'],['#454d57','#2a3037']][i],H=[.5,.66,0,.86,1.0][i];
+ if(!i){for(let y=0;y<4;y++)for(let x=0;x<3;x++){const k=-.36+x*.34+(y%2)*.1;P.box(C[(x+y)%2],k>.4?.38:k,y*.12-.05,0,.31,.115,.3-y*.035)}T.cyl(C[1],0,-.1,0,.24,.34,.22,9);T.cyl(C[0],0,.2,0,.21,.3,.15,9)}
+ else{P.box(C[0],0,-.12,0,1.01,H+.1,.2);P.box(C[1],0,-.12,0,1.01,.26,.32);P.box(C[1],0,H-.04,0,1.01,.07,.26);for(const s of[-1,1]){P.box(C[1],-.44,-.1,s*.12,.07,H+.06,.05);if(i>1)P.box(C[1],.06,.1,s*.115,.07,H-.12,.05)}
+  if(i>1){for(const x of[-.3,.1])P.box(C[0],x,H+.02,0,.22,.13,.22);for(const s of[-1,1])for(let x=0;x<4;x++)P.box(x%2?'#d9a92c':'#1f201e',-.375+x*.25,.16,s*.167,.25,.075,.012)}
+  if(i>3)for(const s of[-1,1])for(const x of[-.25,.25])P.box('#e0562c',x,.62,s*.12,.09,.05,.03);
+  T.cyl(C[1],0,-.12,0,.32,.3,.29,8);T.cyl(C[0],0,0,0,.25,H+.12,.23,8);T.cyl(C[1],0,H+.08,0,.29,.1,.29,8);if(i>3){T.cyl(C[0],0,H+.18,0,.2,.2,.1,8);T.sph('#ffd9a0',0,H+.44,0,.06)}}
+ return SRL[i]={P:f(P.geo(),900),T:f(T.geo(),420),K:SRM.K,W:SRM.W}}
+const surTemiz=()=>{for(const M of SRL)if(M){M.P.count=M.T.count=0;M.P.visible=M.T.visible=false}};
+const surBas=()=>{for(const M of SRL)if(M)M.P.count=M.T.count=0;for(const k in SRM)SRM[k].count=SRG[k].count=0;SURL.clear()},SURL=new Map;
 function surBld(k){const b=k=='sur'?surModel():kapiModel();b.translate(.5,0,.5);return{g:b,A:k=='kap'?[{g:kanatModel(),x:.5,y:0,z:.5}]:[{g:burcModel().scale(.98,.98,.98),x:0,y:0,z:.5}]}}
 /* ince uzun parça: x0,y0 ile x1,y1 arası */
 function surPar(M,x0,y0,x1,y1,h0,h1,c){if(M.count>=M.instanceMatrix.count)return;const L=hyp(x1-x0,y1-y0);O.position.set((x0+x1)/2,(h0+h1)/2,(y0+y1)/2);O.rotation.set(0,-Math.atan2(y1-y0,x1-x0),Math.atan2(h1-h0,L),'YZX');O.scale.set(L,1,1);O.updateMatrix();M.setMatrixAt(M.count,O.matrix);if(c)M.setColorAt(M.count,c);M.count++}
@@ -75,8 +85,8 @@ function surUzat(M,L,X,Y,a,b,g,p,C,bag,bas){const l=a&&b?Math.SQRT2:1,x=X+.5,y=Y
 const surCiz=(e,d,S)=>SURL.set((e.y|0)*N+(e.x|0),{e,k:e.k,p:e.pr,o:e.o,sec:S.has(e.id)});
 const YON8=[[1,0],[0,1],[-1,0],[0,-1],[1,1],[-1,1],[-1,-1],[1,-1]];
 /* komşu parçalar birleşir; çapraz bağ yalnız arada dik bağ yoksa kurulur */
-function surOr(L,M,d,gh){const bag=new Set;const al_=(a,b)=>a.o==null||b.o==null||al(a.o,b.o),var_=(i,j,q)=>{const n=i>=0&&j>=0&&i<N&&j<N&&(L.get(j*N+i)||gh&&SURL.get(j*N+i));return n&&al_(q,n)?n:null};
- for(const[c,q]of L){const X=c%N,Y=c/N|0,x=X+.5,y=Y+.5;if(!gh&&hyp(x-cuX,y-cuY)>cuR+1)continue;const nb=[];for(let i=0;i<8;i++){const[a,b]=YON8[i],n=var_(X+a,Y+b,q);if(n&&(i<4||!var_(X+a,Y,q)&&!var_(X,Y+b,q)))nb.push([a,b,n])}
+function surOr(L,M0,d,gh){let M=M0;const bag=new Set;const al_=(a,b)=>a.o==null||b.o==null||al(a.o,b.o),var_=(i,j,q)=>{const n=i>=0&&j>=0&&i<N&&j<N&&(L.get(j*N+i)||gh&&SURL.get(j*N+i));return n&&al_(q,n)?n:null};
+ for(const[c,q]of L){if(G.us&&!gh){const l=q.e.lv||1;M=surSet(l>=99?4:seT(l))}const X=c%N,Y=c/N|0,x=X+.5,y=Y+.5;if(!gh&&hyp(x-cuX,y-cuY)>cuR+1)continue;const nb=[];for(let i=0;i<8;i++){const[a,b]=YON8[i],n=var_(X+a,Y+b,q);if(n&&(i<4||!var_(X+a,Y,q)&&!var_(X,Y+b,q)))nb.push([a,b,n])}
   const ds=p=>p<1?-(1-p)*.85:0,g=hAt(x,y)+ds(q.p),kap=q.k=='kap',C=gh?q.c:null,ko=(M_)=>{if(C)M_.setColorAt(M_.count-1,C)};
   let yon=0;if(kap){const a=nb.find(z=>z[2].k!='kap')||nb[0];yon=a?Math.atan2(a[1],a[0]):q.yon||0;const Q=-yon;put(M.K,x,g,y,Q);ko(M.K);let ac=0;if(!gh){const e=q.e;ac=e._ka||0;const yak=G.e.some(u=>!isB(u)&&Math.abs(u.x-x)<1.7&&Math.abs(u.y-y)<1.7&&al(u.o,e.o)&&ud(u).q!='air')&&q.p>=1;e._ka=ac=clamp(ac+(yak?2.6:-1.6)*d,0,1)}put(M.W,x,g+ac*.5,y,Q);ko(M.W)}
   for(const[a,b,n]of nb){const l=a&&b?Math.SQRT2:1,kb=n.k=='kap';if(kap)continue;/* her parça kendi yarısını çizer; iki sur arası tek parça */const nx=x+a,ny=y+b;if(kb){const t=(l-.45)/l;surBag(M.P,x,y,x+a*t,y+b*t,g,hAt(x+a*t,y+b*t)+ds(q.p),C,ds(q.p));continue}if(b>0||!b&&a>0||gh&&!L.has((Y+b)*N+X+a))surBag(M.P,x,y,nx,ny,g,hAt(nx,ny)+ds(Math.min(q.p,n.p)),C,ds(Math.min(q.p,n.p)));}
@@ -86,7 +96,7 @@ function surOr(L,M,d,gh){const bag=new Set;const al_=(a,b)=>a.o==null||b.o==null
   if(!kap){const duz=nb.length==2&&nb[0][0]==-nb[1][0]&&nb[0][1]==-nb[1][1];if(!duz||(X+Y*3)%6==0&&nb[0][2].k!='kap'&&nb[1][2].k!='kap'){put(M.T,x,g,y,Math.PI/8);ko(M.T)}}
   if(gh)continue;const e=q.e,f=e.hp/maxhp(e);if(q.p<1&&q.p>0&&Math.random()<d*7)part('d',x+Math.random()*.8-.4,y+Math.random()*.8-.4,hAt(x,y)+.1,.4,.8,0,0,.4);if(q.p>=1&&(q.sec||f<.995))bars.push([x,y,hAt(x,y)+1.15,.3,f,0]);if(f<.4&&q.p>=1&&Math.random()<d*5)part('s',x,y,hAt(x,y)+.5,.4,1.6,.12,0,.7)}}
 const RYES=new THREE.Color('#58ff86'),RYOK=new THREE.Color('#ff5a44');
-function surSon(d){surOr(SURL,SRM,d);if(mode?.t=='s'){const L=new Map,H=surHuc(mode);let n=surN(0),m=G.p[0].m,top=0,ad=0;for(const[x,y,k]of H){const ok=surOk(0,x,y)&&n<SURMAX&&m>=B[k].c;if(ok){n++;m-=B[k].c;top+=B[k].c;ad++}if(inn(x,y)&&(ok||blk[ix(x,y)]>=0||blk[ix(x,y)]==-2))L.set(y*N+x,{k,p:1,c:ok?RYES:RYOK})}/* var olan sura bağlandığı görünsün */mode.top=top;mode.ad=ad;surOr(L,SRG,d,1)}for(const Q of[SRM,SRG])for(const k in Q){Q[k].visible=Q[k].count>0;upM(Q[k]);if(Q==SRG&&Q[k].instanceColor)Q[k].instanceColor.needsUpdate=true}}
+function surSon(d){surOr(SURL,SRM,d);if(mode?.t=='s'){const L=new Map,H=surHuc(mode);let n=surN(0),m=G.p[0].m,top=0,ad=0;for(const[x,y,k]of H){const ok=surOk(0,x,y)&&n<SURMAX&&m>=B[k].c;if(ok){n++;m-=B[k].c;top+=B[k].c;ad++}if(inn(x,y)&&(ok||blk[ix(x,y)]>=0||blk[ix(x,y)]==-2))L.set(y*N+x,{k,p:1,c:ok?RYES:RYOK})}/* var olan sura bağlandığı görünsün */mode.top=top;mode.ad=ad;surOr(L,SRG,d,1)}for(const M of SRL)if(M)for(const k of['P','T']){M[k].visible=M[k].count>0;upM(M[k])}for(const Q of[SRM,SRG])for(const k in Q){Q[k].visible=Q[k].count>0;upM(Q[k]);if(Q==SRG&&Q[k].instanceColor)Q[k].instanceColor.needsUpdate=true}}
 /* tutamaçlar: iki uç boyu ve yönü, ortadaki yeri değiştirir */
 const surNok=()=>{const{a,b}=mode;return[['a',a],['b',b],['o',[(a[0]+b[0])/2,(a[1]+b[1])/2]]].map(([k,p])=>[k,proj(p[0],p[1],hAt(p[0],p[1])+1)])};
 function surTutac(){for(const[k,s]of surNok()){if(!s[2])continue;const R=k=='o'?17:15;o2.beginPath();o2.arc(s[0],s[1],R,0,TAU);o2.fillStyle=k=='o'?'rgba(20,30,34,.82)':'rgba(255,196,40,.92)';o2.fill();o2.lineWidth=2.5;o2.strokeStyle=k=='o'?'#ffc428':'#1b1608';o2.stroke();o2.strokeStyle=o2.fillStyle=k=='o'?'#ffc428':'#1b1608';o2.lineWidth=2.4;const L=k=='o'?[[1,0],[-1,0],[0,1],[0,-1]]:[[.8,-.6],[-.8,.6]];for(const[u,v]of L){const X=s[0]+u*9,Y=s[1]+v*9;o2.beginPath();o2.moveTo(s[0],s[1]);o2.lineTo(X,Y);o2.moveTo(X-u*4-v*3.5,Y-v*4+u*3.5);o2.lineTo(X,Y);o2.lineTo(X-u*4+v*3.5,Y-v*4-u*3.5);o2.stroke()}}}

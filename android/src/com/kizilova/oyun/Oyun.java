@@ -80,11 +80,22 @@ public class Oyun extends Activity {
     }
 
     /** Sayfanın ağ parçasına açılan tek kapısı (çok oyunculu savaş). */
-    static class Kopru {
+    class Kopru {
         final Ag ag;
         Kopru(Ag a) { ag = a; }
         @android.webkit.JavascriptInterface
         public void ag(String op, String v) { if (op != null) ag.komut(op, v == null ? "" : v); }
+        /** Yasaklanan oyuncu oyunu silip kursa da tanınsın: cihaz numarasının geri çevrilemez özeti. */
+        @android.webkit.JavascriptInterface
+        public String kimlik() {
+            try {
+                String a = android.provider.Settings.Secure.getString(getContentResolver(), android.provider.Settings.Secure.ANDROID_ID);
+                if (a == null || a.length() < 8) return "";
+                StringBuilder s = new StringBuilder("a");
+                for (byte x : java.security.MessageDigest.getInstance("SHA-256").digest(("son-karargah:" + a).getBytes("UTF-8"))) s.append(String.format("%02x", x & 255));
+                return s.toString();
+            } catch (Exception e) { return ""; }
+        }
     }
 
     class Istemci extends WebViewClient {

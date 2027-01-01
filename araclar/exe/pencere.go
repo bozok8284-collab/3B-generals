@@ -1,7 +1,9 @@
 package main
 
 import (
+	"crypto/sha256"
 	"encoding/json"
+	"fmt"
 	"io"
 	"log"
 	"os"
@@ -13,6 +15,7 @@ import (
 
 	webview2 "github.com/jchv/go-webview2"
 	"github.com/jchv/go-webview2/webviewloader"
+	"golang.org/x/sys/windows/registry"
 )
 
 var (
@@ -156,6 +159,13 @@ func pencere(kok, adres string, yedek func()) (oldu bool) {
 	w.Bind("agN", func(op, v string) { n.komut(op, v) })
 	/* tarayıcı kısayolları oyunu yenilemesin, büyütmesin */
 	w.Init(`addEventListener('keydown',e=>{const k=e.key;if(k=='F11'||k=='Enter'&&e.altKey){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)pcTam()}else if(k=='F5'||k=='F3'||k=='F7'||e.ctrlKey&&/^[rpfgjuo+=0-]$/i.test(k)&&!/^(Digit|Numpad)[1-9]$/.test(e.code))e.preventDefault()},true);addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{capture:true,passive:false})`)
+	/* yasaklanan oyuncu tanınsın: Windows kurulum numarasının geri çevrilemez özeti */
+	if k, e := registry.OpenKey(registry.LOCAL_MACHINE, `SOFTWARE\Microsoft\Cryptography`, registry.QUERY_VALUE|registry.WOW64_64KEY); e == nil {
+		if g, _, e := k.GetStringValue("MachineGuid"); e == nil && len(g) > 8 {
+			w.Init(fmt.Sprintf("window.__cih='p%x'", sha256.Sum256([]byte("son-karargah:"+g))))
+		}
+		k.Close()
+	}
 	w.Navigate(adres)
 	oneAl.Call(h)
 	w.Run()

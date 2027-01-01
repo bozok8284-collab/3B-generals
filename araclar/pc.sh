@@ -6,6 +6,7 @@ K="$T/Son-Karargah"; mkdir -p "$K/oyun/doku" "$(dirname "$OUT")"; cp *.js androi
 python3 - "$K" <<'P'
 import sys,base64,glob,os,re
 K=sys.argv[1];s=open('index.html',encoding='utf8').read()
+s=re.sub(r' integrity="[^"]*" crossorigin="anonymous"','',s)
 s=s.replace('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','three.min.js')
 s=re.sub(r'https://fonts\.googleapis\.com/css2[^"]*','oyun/yazi.css',s)
 # tarayıcı diskten açılan sayfada fetch'e izin vermez: dokular betik olarak gelir

@@ -53,6 +53,14 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.73
+
+- Üssüm: klan kurulur, klana katılınır, klan arkadaşları birbirinden asker ister ve gönderir. Klanların da kupa sıralaması var.
+- Üssüm: oyuncu ve klan adı sonradan üç kez değiştirilebilir.
+- Oyunun sahibi sıralamadan oyuncu yasaklayabilir, Banlılar listesinden geri açabilir. Yasak hesabı ve kullandığı cihazları kapsar; cihaz, geri çevrilemeyen bir özetle tanınır.
+- Sunucu gelen her üssü oyunun kurallarıyla denetler: seviye, adet, süre, para ve kupa uydurulamaz.
+- Site güvenlik başlıkları ve kitaplık bütünlük denetimi eklendi.
+
 ## 1.72
 
 - Üssüm: her birlik türünün kendi kampı var (ordugâh, araç parkı, helikopter pisti). Yetişen birlik oraya yürür; kamp taşınabilir.

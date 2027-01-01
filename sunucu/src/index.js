@@ -1,7 +1,7 @@
 // Son Karargâh oda sunucusu: farklı ağdaki iki oyuncuyu 6 haneli kodla buluşturur, iletileri birinden öbürüne taşır.
 // Oda açmak ve katılmak için e-postayla oturum gerekir: adrese 6 haneli giriş kodu gider, doğruysa oyunun
 // sahibine (GONDEREN) onay postası düşer. Sahibi onaylayınca imzalı anahtar verilir; onay aynı linkten geri alınabilir.
-// E-posta adresi saklanmaz, onay kaydı ve Üssüm modunun üssü adresin özetiyle durur. Savaş kaydedilmez. Cloudflare Workers + Durable Objects (ücretsiz plan yeter).
+// E-posta adresi saklanmaz, onay kaydı ve Üssüm modunun üssü adresin özetiyle durur; sıralamaya katılan yalnız seçtiği takma adla görünür. Savaş kaydedilmez. Cloudflare Workers + Durable Objects (ücretsiz plan yeter).
 import { DurableObject } from "cloudflare:workers";
 
 const EN = 4 << 20; // bir iletinin en büyük boyu
@@ -108,7 +108,58 @@ async function usKayit(istek, ortam) {
   const kim = await kisi(ortam, e);
   if (q.d === undefined) return kim.usOku();
   if (!usDogru(q.d) || !Number.isInteger(q.v)) return { hata: "Kayıt bozuk" };
-  return kim.usYaz(q.v, JSON.stringify(q.d));
+  const r = await kim.usYaz(q.v, JSON.stringify(q.d), Number.isInteger(q.d.gs) ? q.d.gs : 0);
+  // sıralamaya katılmış oyuncunun üssü listede de tazelenir
+  if (r.tamam) { const o = await kim.oyuncu(); if (o) await liste(ortam).koy(o.id, ozetU(q.d)); }
+  return r;
+}
+
+/* ---------- oyuncular arası baskın ----------
+   Katılan oyuncu takma adıyla görünür; adresi, adresin özeti ve hesabın yeri dışarı verilmez, oyuncular birbirini rastgele bir numarayla tanır.
+   Savunanın kaydına dokunulmaz: sonuç onun gelen kutusuna (usGel) yazılır, oyunu açınca kendi cihazı işler. */
+const SAAT = 36e5, KALKAN = 12 * SAAT, ARA = 6 * SAAT, PAY = 0.12;
+const liste = (ortam) => hesap(ortam, "us-liste");
+const ozetU = (d) => ({ hq: d.b.find((b) => b.k === "hq").l, ku: Math.round(d.ku), p: d.p, y: d.y, f: /^[a-z]{2,9}$/.test(d.f) ? d.f : "turk", b: d.b.filter((b) => b.l > 0).map(({ k, x, y, l }) => ({ k, x, y, l })), s: d.s.map(({ x, y, l }) => ({ x, y, l })) });
+const AD = /^[\p{L}\d][\p{L}\d _.-]{1,13}$/u;
+async function oyuncular(istek, ortam) {
+  let q;
+  try { const m = await istek.text(); if (m.length > 2000) throw 0; q = JSON.parse(m); } catch { return { hata: "İstek anlaşılamadı" }; }
+  const e = await belgeBak(ortam, "o", q && q.t);
+  if (!e || !(await onayli(ortam, e))) return { oturum: 1, hata: "Oturumun kapanmış" };
+  const yer = "e:" + (await ozet(e)), kim = hesap(ortam, yer), L = liste(ortam), ben = await kim.oyuncu();
+  if (q.i === "liste") return { ben: ben && ben.id, ad: ben && ben.ad, l: ben ? await L.hepsi(ben.id) : [] };
+  if (q.i === "ad") {
+    const ad = String(q.ad || "").trim().replace(/\s+/g, " ");
+    if (!AD.test(ad)) return { hata: "Ad 2 ile 14 harf arası olsun, yalnız harf ve rakam" };
+    const k = await kim.usOku();
+    if (!k.d) return { hata: "Üssün henüz kaydedilmemiş, birazdan yeniden dene" };
+    const id = (ben && ben.id) || b64(crypto.getRandomValues(new Uint8Array(9)));
+    if (!(await L.adBos(ad, id))) return { hata: "Bu ad alınmış, başka bir ad yaz" };
+    await kim.oyuncuYaz({ id, ad });
+    await L.koy(id, { ...ozetU(k.d), ad, yer });
+    return { ben: id, ad, l: await L.hepsi(id) };
+  }
+  if (!ben) return { hata: "Önce sıralamaya katıl" };
+  if (q.i === "cik") { await L.sil(ben.id); await kim.oyuncuYaz(null); return { tamam: 1 }; }
+  const id = String(q.id || "");
+  if (q.i === "gor" || q.i === "basla") {
+    const r = await L.saldir(ben.id, id, q.i === "basla");
+    if (r.hata || q.i === "gor") return r;
+    await kim.baskinYaz({ r: r.r, id, p: r.p, y: r.y, ku: r.ku, kay: r.kay, t: Date.now() });
+    return { r: r.r, p: r.p, y: r.y, ku: r.ku };
+  }
+  if (q.i === "bitir") {
+    const a = await kim.baskinAl(String(q.r || ""));
+    if (!a) return { hata: "Bu baskın bulunamadı", yok: 1 };
+    let y = Number(q.y), z = Number(q.z);
+    if (!(y >= 0 && y <= 1) || ![0, 1, 2, 3].includes(z) || Date.now() - a.t < 3000) y = z = 0;
+    if (z === 3 && y < 0.999) z = 2;
+    const pay = Math.min(1, y * 0.8 + z * 0.0667), p = Math.round(a.p * pay), g = Math.round(a.y * pay), ku = z ? Math.round((a.ku * z) / 3) : -a.kay;
+    const k = await L.sonuc(ben.id, a.id, z, ku, p, g);
+    if (k) await hesap(ortam, k).gelEkle({ ad: ben.ad, y: Math.round(y * 100), z, p, g, ku: -ku, t: Date.now() });
+    return { tamam: 1, p, y: g, ku };
+  }
+  return { hata: "İstek anlaşılamadı" };
 }
 
 // Sahibin onay sayfası. Karar yalnız düğmeyle (POST) verilir: posta programları linki kendiliğinden açabilir.
@@ -122,6 +173,8 @@ async function onaySayfa(istek, ortam, u) {
   if (istek.method === "POST") {
     const k = new URLSearchParams((await istek.text()).slice(0, 200)).get("k");
     if (k === "evet" || k === "hayir") await kim.onayVer(k);
+    // onayı geri alınan oyuncu sıralamadan da düşer
+    if (k === "hayir") { const o = await kim.oyuncu(); if (o) { await liste(ortam).sil(o.id); await kim.oyuncuYaz(null); } }
   }
   const d = await kim.onay();
   return yap("<h1>" + (d === "evet" ? "Onaylandı" : d === "hayir" ? "Reddedildi" : "Kayıt isteği") + "</h1><p><b>" + kac(e) + "</b> " + (d === "evet" ? "internetten oynayabilir." : d === "hayir" ? "internetten oynayamaz." : "internetten oynamak istiyor.") + '</p><form method="post">' + (d === "evet" ? "" : '<button name="k" value="evet">Onayla</button>') + (d === "hayir" ? "" : '<button class="h" name="k" value="hayir">' + (d === "evet" ? "Onayı geri al" : "Reddet") + "</button>") + "</form>");
@@ -136,10 +189,10 @@ export default {
       if (istek.method !== "POST") return new Response("{}", { status: 405, headers: bas });
       return new Response(JSON.stringify(await giris(istek, ortam, u.pathname)), { headers: bas });
     }
-    if (u.pathname === "/us") {
+    if (u.pathname === "/us" || u.pathname === "/us-oyuncu") {
       const bas = { "access-control-allow-origin": "*", "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
       if (istek.method !== "POST") return new Response("{}", { status: 405, headers: bas });
-      return new Response(JSON.stringify(await usKayit(istek, ortam)), { headers: bas });
+      return new Response(JSON.stringify(await (u.pathname === "/us" ? usKayit : oyuncular)(istek, ortam)), { headers: bas });
     }
     if (u.pathname !== "/oda") return new Response("Son Karargah oda sunucusu calisiyor");
     if (istek.headers.get("Upgrade") !== "websocket") return new Response("websocket gerek", { status: 426 });
@@ -194,13 +247,78 @@ export class Hesap extends DurableObject {
   }
   async usOku() {
     const u = await this.ctx.storage.get("us");
-    return u ? { v: u.v, d: JSON.parse(u.d) } : { v: 0 };
+    const g = (await this.ctx.storage.get("gelen")) || [];
+    return u ? { v: u.v, d: JSON.parse(u.d), g } : { v: 0, g };
   }
-  async usYaz(v, d) {
+  async usYaz(v, d, gs = 0) {
     const u = (await this.ctx.storage.get("us")) || { v: 0 };
     if (u.v !== v) return { v: u.v, d: u.d ? JSON.parse(u.d) : undefined, cakisma: 1 };
     await this.ctx.storage.put("us", { v: v + 1, d, t: Date.now() });
-    return { v: v + 1, tamam: 1 };
+    // oyuncunun işlediği baskın haberleri kutudan düşer
+    const g = ((await this.ctx.storage.get("gelen")) || []), k = g.filter((x) => x.n > gs);
+    if (k.length !== g.length) await this.ctx.storage.put("gelen", k);
+    return { v: v + 1, tamam: 1, g: k };
+  }
+  async gelEkle(x) {
+    const n = ((await this.ctx.storage.get("gelNo")) || 0) + 1, g = (await this.ctx.storage.get("gelen")) || [];
+    await this.ctx.storage.put("gelNo", n);
+    await this.ctx.storage.put("gelen", [...g, { n, ...x }].slice(-30));
+  }
+  async oyuncu() { return (await this.ctx.storage.get("oyuncu")) || null; }
+  async oyuncuYaz(o) { o ? await this.ctx.storage.put("oyuncu", o) : await this.ctx.storage.delete("oyuncu"); }
+  async baskinYaz(a) { await this.ctx.storage.put("baskin", a); }
+  // her baskının sonucu bir kez alınır
+  async baskinAl(r) {
+    const a = await this.ctx.storage.get("baskin");
+    if (!a || a.r !== r || Date.now() - a.t > 2 * GUN) return null;
+    await this.ctx.storage.delete("baskin");
+    return a;
+  }
+
+  /* --- aşağısı yalnız "us-liste" adlı tek nesnede: "p:" oyuncunun künyesi, "b:" üssü --- */
+  async koy(id, o) {
+    const { b, s, f, ...k } = o, e = await this.ctx.storage.get("p:" + id);
+    if (!e && !k.yer) return;
+    await this.ctx.storage.put({ ["p:" + id]: { ...e, ...k, z: Date.now() }, ["b:" + id]: { b, s, f } });
+  }
+  async sil(id) { await this.ctx.storage.delete(["p:" + id, "b:" + id]); }
+  async adBos(ad, id) {
+    const a = ad.toLocaleLowerCase("tr");
+    for (const [k, o] of await this.ctx.storage.list({ prefix: "p:" })) if (k !== "p:" + id && o.ad.toLocaleLowerCase("tr") === a) return false;
+    return true;
+  }
+  neden(o, ben) {
+    const t = Date.now();
+    if (o.kal > t) return { n: "kalkan", s: o.kal };
+    const s = ((o.son || {})[ben] || 0) + ARA;
+    return s > t ? { n: "ara", s } : null;
+  }
+  async hepsi(ben) {
+    const L = [];
+    for (const [k, o] of await this.ctx.storage.list({ prefix: "p:" })) { const id = k.slice(2), e = id === ben ? null : this.neden(o, ben); L.push({ id, ad: o.ad, hq: o.hq, ku: o.ku, z: o.z, e }); }
+    return L.sort((a, b) => b.ku - a.ku || b.hq - a.hq).slice(0, 100);
+  }
+  async saldir(ben, id, basla) {
+    const o = id !== ben && (await this.ctx.storage.get("p:" + id)), a = await this.ctx.storage.get("p:" + ben);
+    if (!o || !a) return { hata: "Bu oyuncu artık listede değil" };
+    const e = this.neden(o, ben);
+    if (e) return { hata: e.n === "kalkan" ? "Bu üs az önce saldırıya uğradı, kalkanı var" : "Bu oyuncuya kısa süre önce saldırdın" };
+    // kendinden çok zayıfa saldıran az kazanır
+    const fark = a.hq - o.hq, c = (fark >= 20 ? 0.15 : fark >= 10 ? 0.4 : 1), r = {
+      p: Math.floor(o.p * PAY * c), y: Math.floor(o.y * PAY * c),
+      ku: Math.max(3, Math.round((20 + Math.max(-12, Math.min(16, (o.ku - a.ku) / 20))) * c)), kay: Math.min(a.ku, 12),
+    };
+    if (!basla) return { ad: o.ad, hq: o.hq, ...r, ...(await this.ctx.storage.get("b:" + id)) };
+    const t = Date.now(), son = Object.fromEntries(Object.entries(o.son || {}).filter(([, z]) => z + ARA > t));
+    await this.ctx.storage.put("p:" + id, { ...o, son: { ...son, [ben]: t } });
+    return { ...r, r: b64(crypto.getRandomValues(new Uint8Array(12))) };
+  }
+  async sonuc(ben, id, z, ku, p, y) {
+    const o = await this.ctx.storage.get("p:" + id), a = await this.ctx.storage.get("p:" + ben);
+    if (a) await this.ctx.storage.put("p:" + ben, { ...a, ku: Math.max(0, a.ku + ku) });
+    if (!o) return null;
+    await this.ctx.storage.put("p:" + id, { ...o, ku: Math.max(0, o.ku - ku), p: Math.max(0, o.p - p), y: Math.max(0, o.y - y), ...(z ? { kal: Date.now() + KALKAN } : {}) });
+    return o.yer;
   }
   async sorulmadi() { await this.ctx.storage.delete("soruldu"); }
   async alarm() { await this.ctx.storage.delete(["kod", "sayac"]); }

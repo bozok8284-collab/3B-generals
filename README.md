@@ -53,6 +53,11 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.67
+- Savaş hesabı ve çizim hazırlığı hafifledi (kalabalık savaşta kare süresi yaklaşık dörtte bir kısa)
+- Android'de birlik çizim yolu telefonun kendi ölçümüyle seçilir
+- FPS yazısında işlemci süresinin dağılımı
+
 ## 1.66
 - Android yeniden örnekli çizim kullanır; tek emirli çizim yalnız iPad ve iPhone'da
 

@@ -53,6 +53,9 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.66
+- Android yeniden örnekli çizim kullanır; tek emirli çizim yalnız iPad ve iPhone'da
+
 ## 1.65
 - Dokunmatik cihazda en sade araç modeli; iPad ve iPhone'da üçgen bütçesi (kalabalık savaşta 889 binden 379 bine)
 - Hız testi düğmesi kaldırıldı

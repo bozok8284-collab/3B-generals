@@ -27,6 +27,10 @@ const B={
  laz:{n:'Lazer kulesi',c:1800,hp:800,s:1,p:-5,t:14,req:['hav'],see:8,r:7,dm:34,ra:2,w:'las',mh:1.2,i:'Her hedefe anında, en güçlü yakın savunma'},
  tes:{n:'Elektrik kulesi',c:1400,hp:760,s:1,p:-5,t:13,req:['fab'],see:7,r:5.8,dm:46,ra:.8,w:'tes',mh:1.45,i:'Yıldırım çarpar, yanındaki iki düşmana da sıçrar'},
  rmp:{n:'Roket rampası',c:1700,hp:720,s:2,p:-4,t:15,req:['hav'],see:9,r:13,dm:48,ra:.1,w:'him',vol:5,mh:.95,i:'Çok uzağa beşli roket atar, havayı vuramaz'},
+ /* yalnız Üssüm modunda kurulan savunmalar */
+ alk:{n:'Alev kulesi',c:1000,hp:900,s:1,p:0,t:10,ul:'us',see:6,r:3.6,dm:5,ra:6,w:'alv',mh:1.22,ml:.34,i:'Yakına gelen herkesi yakar'},
+ hvk:{n:'Havan mevzii',c:900,hp:620,s:1,p:0,t:10,ul:'us',see:9,r:10.5,dm:62,ra:.42,w:'hvn',mh:.62,ml:.2,i:'Çok uzağa mermi düşürür, kalabalığı dağıtır. Havayı vuramaz'},
+ ryt:{n:'Ray topu',c:2200,hp:1000,s:2,p:0,t:16,ul:'us',see:10,r:12.5,dm:150,ra:.26,w:'ray',mh:.95,ml:1.5,i:'Tankı tek atışta ağır yaralar. Havayı vuramaz'},
  hav:{n:'Hava üssü',c:1000,hp:1100,s:4,p:-3,t:13,req:['fab']},
  sup:{n:'Süper silah',c:3000,hp:1200,s:2,p:-6,t:28,req:['hav']},
  okk:{n:'Özel Kuvvetler',c:2500,hp:1400,s:3,p:-2,t:16,req:['kis'],ul:'turk',i:'Bordo bereli 17 kişilik timler çıkarır, iki zırhlı araçla gelirler'},

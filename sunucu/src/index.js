@@ -98,7 +98,7 @@ async function giris(istek, ortam, yol) {
 const US_EN = 9e4;
 function usDogru(d) {
   const o = (x) => x && typeof x === "object" && !Array.isArray(x), s = (x, a, b) => Number.isInteger(x) && x >= a && x <= b, yer = (q) => o(q) && s(q.x, 0, 47) && s(q.y, 0, 47);
-  return o(d) && d.v === 1 && Array.isArray(d.b) && d.b.length < 80 && d.b.every((b) => yer(b) && /^[a-z]{2,3}$/.test(b.k) && s(b.l, 0, 99)) && d.b.some((b) => b.k === "hq") && Array.isArray(d.s) && d.s.length <= 200 && d.s.every((q) => yer(q) && s(q.l, 1, 99)) && o(d.or) && o(d.bl) && Array.isArray(d.kuy) && d.kuy.length < 500 && ["p", "y", "ku", "z"].every((k) => Number.isFinite(d[k]) && d[k] >= 0);
+  return o(d) && d.v === 1 && Array.isArray(d.b) && d.b.length < 80 && d.b.every((b) => yer(b) && /^[a-z]{2,3}$/.test(b.k) && s(b.l, 0, 99)) && d.b.some((b) => b.k === "hq") && Array.isArray(d.s) && d.s.length <= 300 && d.s.every((q) => yer(q) && s(q.l, 1, 99)) && o(d.or) && o(d.bl) && Array.isArray(d.kuy) && d.kuy.length < 500 && ["p", "y", "ku", "z"].every((k) => Number.isFinite(d[k]) && d[k] >= 0);
 }
 async function usKayit(istek, ortam) {
   let q;

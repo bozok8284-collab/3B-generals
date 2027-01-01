@@ -53,6 +53,13 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.68
+
+- Yeni mod: **Üssüm**. Kalıcı üs kurma modu; ana menüde ayrı düğmesi, ayrı kaydı (`ko10-us`) var. Savaş modu ve kayıtları değişmedi.
+- 14 çeşit bina, seviyeyle görünüşü değişen surlar, 10 çeşit birlik; hepsinin üst sınırı 99. Süreler gerçek saatle, oyun kapalıyken de işler.
+- Bilgisayarın hazırladığı üslere 3 dakikalık baskın: yıldız, ganimet, kupa.
+- Modun kodu `us.js` içindedir; öbür dosyalarda yalnız küçük bağlantılar vardır.
+
 ## 1.67
 - Savaş hesabı ve çizim hazırlığı hafifledi (kalabalık savaşta kare süresi yaklaşık dörtte bir kısa)
 - Android'de birlik çizim yolu telefonun kendi ölçümüyle seçilir

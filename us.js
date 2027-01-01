@@ -6,7 +6,8 @@ const SON=99,OR=23,KAY='ko10-us',R_=Math.round;
 /* L. seviyeye çıkma süresi (saniye): iki nokta arası üstel artar. 99 tek başına 30 gün, karargâhın 1'den 99'a toplamı bir yıl */
 const SUR_=[[2,10],[10,1200],[11,1800],[30,43200],[31,43200],[60,345600],[61,345600],[98,1062000],[99,2592000]];
 const sureH=L=>{if(L<=2)return 10;for(let i=1;i<SUR_.length;i++){const[a,x]=SUR_[i-1],[b,y]=SUR_[i];if(L<=b)return x*Math.pow(y/x,(L-a)/(b-a))}return 2592000};
-const TUR={hq:[1.6,1],tic:[.7,.6],ikm:[.7,.6],san:[.8,.6],kis:[1,.7],fab:[1,.7],hav:[1.1,.7],tar:[.8,.6],mak:[.7,.55],top:[1.2,.7],fuz:[1,.65],tes:[1.1,.7],laz:[1.2,.7],rmp:[1.3,.75]};
+/* [maliyet, süre] çarpanı. Süreler: karargâh tek başına 1 yıl, 48 binanın ve 10 birliğin hepsi 99 yaklaşık 3 yıl */
+const TUR={hq:[1.6,1],tic:[.7,.24],ikm:[.7,.24],san:[.8,.24],kis:[1,.28],fab:[1,.28],hav:[1.1,.28],tar:[.8,.24],mak:[.7,.22],top:[1.2,.28],fuz:[1,.26],tes:[1.1,.28],laz:[1.2,.28],rmp:[1.3,.3]};
 const gelir=L=>900*Math.pow(L,1.45),/* saatlik */sure=(k,L)=>L<2?k=='hq'?10:12:sureH(L)*(TUR[k]||[1,.5])[1],
  mal=(k,L)=>{const f=(TUR[k]||[1])[0];return yuv(f*(250*Math.pow(L,1.6)+.5*gelir(L)*(L<2?0:sureH(L))/3600))},surMal=L=>yuv(60*Math.pow(L,1.6)+.004*gelir(L)*(L<2?0:sureH(L))/3600),
  yuv=n=>{const b=Math.pow(10,Math.max(0,Math.floor(Math.log10(n))-2));return R_(n/b)*b};

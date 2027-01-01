@@ -120,7 +120,7 @@ async function usKayit(istek, ortam) {
 const SAAT = 36e5, KALKAN = 12 * SAAT, ARA = 6 * SAAT, PAY = 0.12;
 const liste = (ortam) => hesap(ortam, "us-liste");
 const ozetU = (d) => ({ hq: d.b.find((b) => b.k === "hq").l, ku: Math.round(d.ku), p: d.p, y: d.y, f: /^[a-z]{2,9}$/.test(d.f) ? d.f : "turk", b: d.b.filter((b) => b.l > 0).map(({ k, x, y, l }) => ({ k, x, y, l })), s: d.s.map(({ x, y, l }) => ({ x, y, l })) });
-const AD = /^[\p{L}\d][\p{L}\d _.-]{1,13}$/u;
+const HAK = 3, AD = /^[\p{L}\d][\p{L}\d _.-]{1,13}$/u;
 /* klan: bütün klanlar tek nesnede durur. Üye, oyuncu numarasıyla ve takma adıyla yazılır; "yer" dışarı verilmez */
 const klanlar = (ortam) => hesap(ortam, "us-klan");
 const UYE = 30, ISTE = 2 * SAAT, AGIR = { er: 1, rok: 1, cip: 3, mkn: 2, oz: 4, tan: 5, hvn: 2, hel: 6, obu: 6, agr: 8 };
@@ -133,7 +133,7 @@ async function klanIs(q, ortam, kim, ben, yer) {
     if (ben.kl && !H.some((k) => k.id === ben.kl && k.u.some((u) => u.id === ben.id))) await git(null);
     const S = H.map((k) => ({ id: k.id, ad: k.ad, n: k.u.length, ku: k.u.reduce((n, u) => n + (P[u.id] ? P[u.id].ku : 0), 0) })).sort((a, b) => b.ku - a.ku || b.n - a.n).slice(0, 100);
     const k = H.find((x) => x.id === ben.kl);
-    return { ben: ben.id, S, g: await kim.gelenler(), k: k && { id: k.id, ad: k.ad, bas: k.bas, u: k.u.map((u) => ({ id: u.id, ad: u.ad, b: u.b, ku: P[u.id] ? P[u.id].ku : 0, hq: P[u.id] ? P[u.id].hq : 1 })), is: k.is.filter((x) => x.t + ISTE > Date.now()).map(({ id, kap, dol, t }) => ({ id, kap, dol, t, s: t + ISTE })) } };
+    return { ben: ben.id, S, g: await kim.gelenler(), k: k && { id: k.id, ad: k.ad, hak: HAK - (k.adn || 0), bas: k.bas, u: k.u.map((u) => ({ id: u.id, ad: u.ad, b: u.b, ku: P[u.id] ? P[u.id].ku : 0, hq: P[u.id] ? P[u.id].hq : 1 })), is: k.is.filter((x) => x.t + ISTE > Date.now()).map(({ id, kap, dol, t }) => ({ id, kap, dol, t, s: t + ISTE })) } };
   };
   let r = null;
   if (q.i === "kkur" || q.i === "kgir") {
@@ -148,7 +148,11 @@ async function klanIs(q, ortam, kim, ben, yer) {
   } else if (q.i === "klan") r = {};
   else if (!ben.kl) return { hata: "Bir klanda değilsin" };
   else if (q.i === "kcik") { await K.cik(ben.kl, ben.id); await git(null); r = {}; }
-  else if (q.i === "kat") r = await K.at(ben.kl, ben.id, id);
+  else if (q.i === "kad") {
+    const ad = String(q.ad || "").trim().replace(/\s+/g, " ");
+    if (!AD.test(ad)) return { hata: "Klan adı 2 ile 14 harf arası olsun, yalnız harf ve rakam" };
+    r = await K.adDeg(ben.kl, ben.id, ad);
+  } else if (q.i === "kat") r = await K.at(ben.kl, ben.id, id);
   else if (q.i === "kiste") { const P = await L.kupalar(); r = await K.iste(ben.kl, ben.id, 4 + Math.floor(((P[ben.id] || {}).hq || 1) / 4)); }
   else if (q.i === "kver") {
     if (!Object.hasOwn(AGIR, String(q.k))) return { hata: "Bu birlik gönderilemez" };
@@ -166,17 +170,23 @@ async function oyuncular(istek, ortam) {
   const e = await belgeBak(ortam, "o", q && q.t);
   if (!e || !(await onayli(ortam, e))) return { oturum: 1, hata: "Oturumun kapanmış" };
   const yer = "e:" + (await ozet(e)), kim = hesap(ortam, yer), L = liste(ortam), ben = await kim.oyuncu();
-  if (q.i === "liste") return { ben: ben && ben.id, ad: ben && ben.ad, l: ben ? await L.hepsi(ben.id) : [] };
+  if (q.i === "liste") return { ben: ben && ben.id, ad: ben && ben.ad, hak: HAK - (await kim.adSay()), l: ben ? await L.hepsi(ben.id) : [] };
   if (q.i === "ad") {
     const ad = String(q.ad || "").trim().replace(/\s+/g, " ");
     if (!AD.test(ad)) return { hata: "Ad 2 ile 14 harf arası olsun, yalnız harf ve rakam" };
     const k = await kim.usOku();
     if (!k.d) return { hata: "Üssün henüz kaydedilmemiş, birazdan yeniden dene" };
     const id = (ben && ben.id) || b64(crypto.getRandomValues(new Uint8Array(9)));
+    // ilk ad sayılmaz; sonradan değiştirmek için üç hak vardır, sıralamadan çıkıp girmek hakkı yenilemez
+    const once = await kim.adOnce(), yeni = once && once !== ad;
+    // hakkı bitmişken eski adını başkası almışsa yenisini seçebilir
+    if (yeni && (await kim.adSay()) >= HAK && (ben || (await L.adBos(once, id)))) return { hata: "Ad değiştirme hakkın bitti" + (ben ? "" : ", eski adını yaz: " + once) };
     if (!(await L.adBos(ad, id))) return { hata: "Bu ad alınmış, başka bir ad yaz" };
     await kim.oyuncuYaz({ ...ben, id, ad });
+    await kim.adYaz(ad, yeni);
+    if (ben && ben.kl && yeni) await klanlar(ortam).uyeAd(ben.kl, id, ad);
     await L.koy(id, { ...ozetU(k.d), ad, yer });
-    return { ben: id, ad, l: await L.hepsi(id) };
+    return { ben: id, ad, hak: HAK - (await kim.adSay()), l: await L.hepsi(id) };
   }
   if (!ben) return { hata: "Önce sıralamaya katıl" };
   if (q.i === "cik") { if (ben.kl) await klanlar(ortam).cik(ben.kl, ben.id); await L.sil(ben.id); await kim.oyuncuYaz(null); return { tamam: 1 }; }
@@ -305,6 +315,9 @@ export class Hesap extends DurableObject {
     await this.ctx.storage.put("gelen", [...g, { n, ...x }].slice(-60));
   }
   async gelenler() { return (await this.ctx.storage.get("gelen")) || []; }
+  async adSay() { return (await this.ctx.storage.get("adn")) || 0; }
+  async adOnce() { return (await this.ctx.storage.get("adOnce")) || ((await this.oyuncu()) || {}).ad || ""; }
+  async adYaz(ad, say) { const n = await this.adSay(); await this.ctx.storage.put({ adOnce: ad, adn: n + (say ? 1 : 0) }); }
   async oyuncu() { return (await this.ctx.storage.get("oyuncu")) || null; }
   async oyuncuYaz(o) { o ? await this.ctx.storage.put("oyuncu", o) : await this.ctx.storage.delete("oyuncu"); }
   async baskinYaz(a) { await this.ctx.storage.put("baskin", a); }
@@ -375,6 +388,19 @@ export class Hesap extends DurableObject {
     if (H.some((k) => k.ad.toLocaleLowerCase("tr") === a)) return { hata: "Bu klan adı alınmış, başka bir ad yaz" };
     await this.ctx.storage.put("k:" + id, { id, ad, bas: u.id, u: [u], is: [], at: [] });
     return { id };
+  }
+  async adDeg(kl, ben, ad) {
+    const H = await this.hepsiK(), k = H.find((x) => x.id === kl), a = ad.toLocaleLowerCase("tr");
+    if (!k || k.bas !== ben) return { hata: "Klan adını yalnız lider değiştirebilir" };
+    if (k.ad === ad) return {};
+    if ((k.adn || 0) >= HAK) return { hata: "Klanın ad değiştirme hakkı bitti" };
+    if (H.some((x) => x !== k && x.ad.toLocaleLowerCase("tr") === a)) return { hata: "Bu klan adı alınmış, başka bir ad yaz" };
+    await this.ctx.storage.put("k:" + kl, { ...k, ad, adn: (k.adn || 0) + 1 });
+    return {};
+  }
+  async uyeAd(kl, id, ad) {
+    const k = await this.ctx.storage.get("k:" + kl);
+    if (k) await this.ctx.storage.put("k:" + kl, { ...k, u: k.u.map((u) => (u.id === id ? { ...u, ad } : u)) });
   }
   async gir(id, u) {
     const k = await this.ctx.storage.get("k:" + id);

@@ -53,6 +53,10 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.64
+- Tablet ve telefonda Hız testi düğmesi: bölümleri sırayla kapatıp kareyi neyin uzattığını cihazda ölçer
+- Savaş sisi dokusu yalnız değişince gönderilir, dokunmatik cihazda panelin gölge süzgeci kalktı
+
 ## 1.63
 - Cihaz kareyi kendisi sınırlıyorsa (Düşük Güç Modu) kalite boşuna düşmez, oyun bunu bildirir; FPS yazısı işlemci süresini ve sınırı gösterir
 - Düşük kademede ot ve çalılar daha doğal renkte

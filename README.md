@@ -53,6 +53,10 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.62
+- Tablet ve telefonda bütün birlikler ve yanık araçlar tek emirle çizilir: kalabalık savaşta çizim emri 614'ten 71'e iner. Desteklemeyen cihaz eski yolla çizer
+- Yok edilen araçlar simsiyah değil, isli ve paslı görünür; düşük kademede otlar fosforlu durmaz
+
 ## 1.61
 
 - Tablet ve telefonda oyun ağırlaşınca önce zeminin ince detayı kapanıyor, çözünürlük sonra ve kademeli düşüyor. FPS yazısında görüntü kademesi de görünüyor (0 en iyi).

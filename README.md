@@ -53,6 +53,13 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.72
+
+- Üssüm: her birlik türünün kendi kampı var (ordugâh, araç parkı, helikopter pisti). Yetişen birlik oraya yürür; kamp taşınabilir.
+- Üssüm: kepçeye dokununca inşa listesi altta açılır, seçilen bina kepçenin yanında belirir.
+- Baskın: asker indirilemeyen alan kırmızı çizgiyle görünür, basılı tutup sürükleyince askerler sıra sıra iner, savaştan önce 30 saniye inceleme süresi vardır.
+- Baskın: inen birlikler dokunarak ya da kutuyla seçilir, seçilenlere ayrı emir verilir.
+
 ## 1.71
 
 - Üssüm: sıralama. Hesabıyla giren oyuncu takma adla katılır, gerçek oyuncuların üssüne baskın yapar, kupa kazanır ya da kaybeder. Saldırıya uğrayan haberini oyunu açınca görür.

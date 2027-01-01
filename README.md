@@ -53,6 +53,12 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.71
+
+- Üssüm: sıralama. Hesabıyla giren oyuncu takma adla katılır, gerçek oyuncuların üssüne baskın yapar, kupa kazanır ya da kaybeder. Saldırıya uğrayan haberini oyunu açınca görür.
+- Kayıp en fazla deponun %12'si, binalar zarar görmez, yıldız alınan üs 12 saat kalkanlı kalır.
+- Kapalı surun içine asker indirilemez.
+
 ## 1.70
 
 - Üssüm: sur parçasına dokununca seçilir; sürüklenir, sıra seçilip taşınır ve çevrilir, sökülen parça seviyesini korur. Yaparken sıradaki parça yanına gelir.

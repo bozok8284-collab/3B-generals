@@ -59,7 +59,7 @@ function isle(){const t=simdi();let d=0;for(const b of U.b)if(b.up&&t>=b.up){con
 const UN=k=>UD[U.f][k].n,DN=k=>BD[U.f][k].n;
 /* ---------- sahne ---------- */
 function sahne(us,th,seed,f1){if(!eskiTh)eskiTh=[theme];usCik=null;theme=th;newGame(U.f,1,seed,48,1,0,null,[{z:0,f:U.f,c:0,m:1,p:-1},{z:1,f:f1,c:1,m:2,p:-1}],{hz:1,om:3});theme=eskiTh[0];
- G.us=us;G.e=[];G.piles=[];G.crates=[];G.ai=[];G.map='0'.repeat(N*N);G.p[1].out=0;sel=[];mode=null;fx=[];usCik=birak;init();live=true;paused=false;$('veil').hidden=true;cam.x=cam.y=24;cam.z=17;cam.yaw=.78}
+ G.us=us;G.e=[];G.piles=[];G.crates=[];G.ai=[];G.map='0'.repeat(N*N);G.yl={a:[],t:[]};/* bu modda yol yok */G.p[1].out=0;sel=[];mode=null;fx=[];usCik=birak;init();live=true;paused=false;$('veil').hidden=true;cam.x=cam.y=24;cam.z=17;cam.yaw=.78}
 const koy=(o,k,x,y,l)=>{const e=addB(o,k,x,y,1);e.lv=l;e.hp=maxhp(e);return e};
 function kur1(b){let e=I.get(b.e);if(e){const a=BM.get(e.id);if(a){a.a.traverse(m=>LODS.delete(m));scene.remove(a.g);BM.delete(e.id)}G.e=G.e.filter(q=>q!=e);I.delete(e.id)}e=koy(0,b.k,b.x,b.y,Math.max(1,b.l));b.e=e.id;if(!b.l)e.pr=.3}
 function eve(){kip=bsk=null;sahne(1,'orman',7,U.f=='rus'?'abd':'rus');acikM=1;for(const b of U.b)kur1(b);for(const s of U.s)s.e=koy(0,'sur',s.x,s.y,s.l).id;reblock();const n=kepS(hqL());for(let i=0;i<n;i++)addU(0,'doz',25.2+i*.9,25.6);askerler();arayuz();isle();panel1()}

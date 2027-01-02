@@ -53,6 +53,11 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.78
+
+- Üssüm kalabalık köylerde çok daha akıcı: surlar ve araçlar uzaktan sade modelle çizilir (üçgen sayısı 2,3 milyondan 0,7 milyona), duran surlar ve birlikler her karede yeniden hesaplanmaz (işlemci yükü yarıya iner).
+- 120 karelik Android'de köy 120'nin altında kalırsa oyun sırayla üç küçük hafifletme dener, işe yaramayanı geri alır.
+
 ## 1.77
 
 - Oyunun tek müziği var: açılışta başlar, menüde ve savaşta aynı parça çalar. Ülke marşları ve kendi marşını seçme kaldırıldı.

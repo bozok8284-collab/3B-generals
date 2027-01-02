@@ -49,9 +49,14 @@ Safari'de https://3b-generals.bozok8284.workers.dev adresini aç, Paylaş > Ana 
 
 ## Kaynaklar
 
-Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının kaynakları `ses-kayit.js` dosyasının başında yazar.
+Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının kaynakları `ses-kayit.js` dosyasının başında yazar. Müzik: "Clash Defiant", Kevin MacLeod (incompetech.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); kayıt `muzik-kayit.js` içinde.
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
+
+## 1.77
+
+- Oyunun tek müziği var: açılışta başlar, menüde ve savaşta aynı parça çalar. Ülke marşları ve kendi marşını seçme kaldırıldı.
+- Yeni tanıtım filmi bu müzikle çıktı.
 
 ## 1.76
 
@@ -479,7 +484,7 @@ APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulu
 
 - 31 harita çeşidi (`dunya.js` içindeki `HAR`): çöl, çayır, nehir, göller, kar, volkan, kanyon, bataklık, takımada, gece ve diğerleri. Su, lav ve buzdan kara birlikleri geçemez, yollar geçit olur
 - Harita boyutları 72, 96, 120 ve 144
-- 10 ülke (`ULK`): Türkiye, ABD, Rusya, Çin, Almanya, İngiltere, Fransa, Azerbaycan, Pakistan, Güney Kore. Her birinin bayrağı, boyası, birlik adları, üstünlüğü ve bu oyun için yazılmış marşı var
+- 10 ülke (`ULK`): Türkiye, ABD, Rusya, Çin, Almanya, İngiltere, Fransa, Azerbaycan, Pakistan, Güney Kore. Her birinin bayrağı, boyası, birlik adları ve üstünlüğü var
 - 8 yeni birlik: hafif tank, ağır tank, tank avcısı, alev tankı, robot araç, balistik füze, makineli, bombacı
 - 2 yeni savunma: elektrik kulesi, roket rampası
 

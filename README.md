@@ -58,6 +58,8 @@ APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulu
 - Üssüm: üs yeniden açılınca bazı kampların zemini ve çadırları kaybolmuyor.
 - Birliklerin ordugâhına ya da kışlasına dokununca dışarıdaki birlikler yerine dönüyor.
 - Yönetici hesabıyla saldırıya basınca oyun kilitlenmiyor.
+- Binalar seviye yükseldikçe 12 kez görünüş değiştiriyor: kum torbasından betona, çeliğe, zırha ve altına.
+- Seviye yazıları haritada sürekli durmuyor, binaya dokununca görünüyor.
 
 ## 1.73
 

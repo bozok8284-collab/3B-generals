@@ -55,7 +55,7 @@ public class Oyun extends Activity {
 
     void kur() {
         w = new WebView(this);
-        w.setBackgroundColor(0xff1a1610);
+        w.setBackgroundColor(0xff000000);
         w.setOverScrollMode(View.OVER_SCROLL_NEVER);
         WebSettings s = w.getSettings();
         s.setJavaScriptEnabled(true);

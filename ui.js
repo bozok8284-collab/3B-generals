@@ -284,7 +284,7 @@ addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 if(!PCK)$('root').classList.add('dok');
 function boot(d){size();if(pq!='oto')applyQ();const ro=new ResizeObserver(size);ro.observe($('stage'));
  if(d&&d.s){unpack(d.s)}else{newGame(pf,1,7,48,1);for(const[k,x,y]of[['san',4,40],['kis',11,38],['fab',7,34],['tar',13,35],['ikm',11,41],['hav',2,32]]){if(okSpot(0,k,x,y))addB(0,k,x,y,1)}for(const[k,x,y]of[['tan',12,33],['tan',13.3,33.6],['oz',11.4,31.9],['hel',9,32],['er',14.4,37],['er',15,37.5],['rok',14.6,38]])addU(0,k,x,y);fog();cam.x=10;cam.y=37;cam.z=14;panel(1);menu();AGB.ilk()}tusCiz();
- requestAnimationFrame(frame)}
+ requestAnimationFrame(frame);/* açılış logosu: menü çizildikten sonra silinir, çok hızlı açılışta da bir an görünür */const A=$('acl');if(A)setTimeout(()=>requestAnimationFrame(()=>{A.className='git';setTimeout(()=>A.remove(),550)}),Math.max(60,1500-performance.now()))}
 window.__ko={BOL,setN,jobs,abort,LAY,get N(){return N},set msz(v){msz=v},fogStep,mini,boom,mush,scene,quality,setL,get lvl(){return lvl},get G(){return G},newGame,step,set live(v){live=v},cam,fog,panel,think,place,findSpot,train,usePw,addU,okSpot,evict,research,cancel,I,get sel(){return sel},set sel(v){sel=v;panel(1)},proj,hAt,ground,setCam,R3,step3:d=>draw(d)};
 const hot=window.claude?.hot;hot?.snapshot(()=>live&&!G.over?{s:pack()}:{});
 if(hot?.ready)hot.ready(boot);else boot(hot?.data??{});

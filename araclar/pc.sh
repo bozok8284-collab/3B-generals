@@ -2,11 +2,12 @@
 # PC paketi: internetsiz, kurulumsuz tek exe ve onu taşıyan zip. Kullanım: araclar/pc.sh pc/SonKarargah-PC.zip
 set -e
 cd "$(dirname "$0")/.."; OUT=$(realpath -m "${1:?çıktı yolu}"); T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-K="$T/Son-Karargah"; mkdir -p "$K/oyun/doku" "$(dirname "$OUT")"; cp *.js android/ek/* "$K/oyun"
+K="$T/Son-Karargah"; mkdir -p "$K/oyun/doku" "$(dirname "$OUT")"; cp *.js simge-512.png android/ek/* "$K/oyun"
 python3 - "$K" <<'P'
 import sys,base64,glob,os,re
 K=sys.argv[1];s=open('index.html',encoding='utf8').read()
 s=re.sub(r' integrity="[^"]*" crossorigin="anonymous"','',s)
+s=s.replace('<img src="simge-512.png"','<img src="oyun/simge-512.png"')
 s=s.replace('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','three.min.js')
 s=re.sub(r'https://fonts\.googleapis\.com/css2[^"]*','oyun/yazi.css',s)
 # tarayıcı diskten açılan sayfada fetch'e izin vermez: dokular betik olarak gelir

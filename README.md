@@ -57,6 +57,7 @@ APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulu
 
 - Üssüm: devriye oyun kapalıyken de sürüyor. Üsse saldıran oyuncu devriyeyi karşısında buluyor (en çok 40 birlik); orada vurulanlar sahibinden eksilmiyor.
 - Klan savaşı: lider başka bir klana meydan okur ya da bilgisayar klanıyla savaş açar. 24 saat sürer, herkesin 2 saldırısı vardır, üs başına en iyi yıldız sayılır, kazanan klanda saldıranlar ödül alır.
+- Açılışta siyah ekranda oyunun logosu görünüyor.
 - İzleyici: sıralamadaki ve klandaki her oyuncunun üssü **Bak** düğmesiyle gezilebiliyor.
 
 ## 1.74

@@ -63,6 +63,8 @@ APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulu
 - Ordundaki bütün birlikler haritada görünüyor; ordugâhın içine sıkı düzende diziliyor ve dışarı taşmıyor, kalabalıkta ordugâh bir kare genişliyor.
 - Devriye: birlikleri seç, Devriye de, alanı parmağınla çiz; birlikler o alanın çevresinde dolaşıyor.
 - Kışla, fabrika ve hava üssüne dokununca kendi birlikleri o pencereden basılıyor.
+- Her birliğe en çok 4 ordugâh: biri dolunca sıradakine yerleşiyor, her birinin seviyesi ayrı, seviye yükseldikçe daha çok birlik sığıyor.
+- Haritada bir yapıya dokununca açılan penceredeki düğme aynı dokunuşla kendiliğinden basılmıyor.
 
 ## 1.73
 

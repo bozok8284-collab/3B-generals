@@ -12,6 +12,8 @@ export const AGIR = { er: 1, rok: 1, cip: 3, mkn: 2, oz: 4, tan: 5, hvn: 2, hel:
 export const sure = (k, L) => (L < 2 ? (k === "hq" ? 10 : 12) : sureH(L) * SC[k]), say = (k, L) => (k === "sur" ? Math.min(230, 40 + L * 2) : AC[k].filter((q) => L >= q).length);
 const kepS = (L) => 2 + (L >= 15) + (L >= 35) + (L >= 60), yuv = (n) => { const b = Math.pow(10, Math.max(0, Math.floor(Math.log10(n)) - 2)); return Math.round(n / b) * b; };
 const malHq = (L) => yuv(1.6 * (250 * Math.pow(L, 1.6) + (.5 * 900 * Math.pow(L, 1.45) * (L < 2 ? 0 : sureH(L))) / 3600));
+// klan savaşının ödülü: karargâh seviyesine göre; bilgisayar klanına karşı yarısı
+export const odul = (L, so, bot) => yuv(malHq(Math.min(99, L + 1)) * (so > 0 ? 0.4 : so ? 0.06 : 0.2) * (bot ? 0.5 : 1));
 const hqL = (d) => d.b.find((b) => b.k === "hq").l;
 export const kap = (d) => yuv(Math.max(25000, 3 * malHq(Math.min(99, hqL(d) + 1))) * (1 + d.b.reduce((n, b) => n + (b.k === "san" ? b.l * .004 : 0), 0)));
 

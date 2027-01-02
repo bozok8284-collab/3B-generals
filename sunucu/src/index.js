@@ -3,7 +3,7 @@
 // sahibine (GONDEREN) onay postası düşer. Sahibi onaylayınca imzalı anahtar verilir; onay aynı linkten geri alınabilir.
 // E-posta adresi saklanmaz, onay kaydı ve Üssüm modunun üssü adresin özetiyle durur; sıralamaya katılan yalnız seçtiği takma adla görünür. Savaş kaydedilmez. Cloudflare Workers + Durable Objects (ücretsiz plan yeter).
 import { DurableObject } from "cloudflare:workers";
-import { AGIR, bicim, kirp, vakit } from "./kural.js";
+import { AGIR, odul, bicim, kirp, vakit } from "./kural.js";
 
 const EN = 4 << 20; // bir iletinin en büyük boyu
 
@@ -173,21 +173,53 @@ async function usKayit(istek, ortam) {
    Savunanın kaydına dokunulmaz: sonuç onun gelen kutusuna (usGel) yazılır, oyunu açınca kendi cihazı işler. */
 const SAAT = 36e5, KALKAN = 12 * SAAT, ARA = 6 * SAAT, PAY = 0.12;
 const liste = (ortam) => hesap(ortam, "us-liste");
-const ozetU = (d) => ({ hq: d.b.find((b) => b.k === "hq").l, ku: Math.round(d.ku), p: d.p, y: d.y, f: /^[a-z]{2,9}$/.test(d.f) ? d.f : "turk", b: d.b.filter((b) => b.l > 0).map(({ k, x, y, l }) => ({ k, x, y, l })), s: d.s.map(({ x, y, l }) => ({ x, y, l })) });
+const ozetU = (d) => ({ hq: d.b.find((b) => b.k === "hq").l, ku: Math.round(d.ku), p: d.p, y: d.y, f: /^[a-z]{2,9}$/.test(d.f) ? d.f : "turk", b: d.b.filter((b) => b.l > 0).map(({ k, x, y, l }) => ({ k, x, y, l })), s: d.s.map(({ x, y, l }) => ({ x, y, l })), dv: devriye(d), ...ordugah(d) });
+/* devriye: oyuncu yokken de üssünde gezer, saldırana karşı savaşır. Elindeki birlikten fazlası yazılamaz, en çok DEV birlik */
+const DEV = 40, tam = (x, a, b) => Number.isInteger(x) && x >= a && x <= b, sayi = (x, a, b) => Number.isFinite(x) && x >= a && x <= b;
+function devriye(d) {
+  const A = [], kal = { ...d.or };
+  let n = DEV;
+  for (const g of Array.isArray(d.dv) ? d.dv.slice(0, 20) : []) {
+    if (!g || !sayi(g.x, 0, 48) || !sayi(g.y, 0, 48) || !sayi(g.r, 0, 20) || !g.n || typeof g.n !== "object") continue;
+    const q = {};
+    for (const k in g.n) { if (!Object.hasOwn(AGIR, k) || !tam(g.n[k], 1, 1e5)) continue; const c = Math.min(g.n[k], kal[k] || 0, n); if (c > 0) { q[k] = c; kal[k] -= c; n -= c; } }
+    if (Object.keys(q).length) A.push({ x: +g.x.toFixed(2), y: +g.y.toFixed(2), r: +g.r.toFixed(2), n: q });
+  }
+  return A;
+}
+/* izleyicinin gördüğü ordugâhlar, birlik sayıları ve seviyeleri */
+function ordugah(d) {
+  const or = {}, bl = {}, og = [];
+  for (const k in AGIR) { if (tam(d.or[k], 1, 1e6)) or[k] = d.or[k]; if (tam(d.bl[k], 1, 99)) bl[k] = d.bl[k]; }
+  if (d.og && typeof d.og === "object") for (const o of Object.values(d.og).slice(0, 60)) if (o && Object.hasOwn(AGIR, String(o.u)) && /^og[abcABC]$/.test(o.k) && tam(o.x, 0, 47) && tam(o.y, 0, 47)) og.push({ u: o.u, k: o.k, x: o.x, y: o.y, l: tam(o.l, 1, 99) ? o.l : 1 });
+  return { or, bl, og };
+}
 const HAK = 3, SINIRSIZ = 999, AD = /^[\p{L}\d][\p{L}\d _.-]{1,13}$/u;
 /* klan: bütün klanlar tek nesnede durur. Üye, oyuncu numarasıyla ve takma adıyla yazılır; "yer" dışarı verilmez */
 const klanlar = (ortam) => hesap(ortam, "us-klan");
 const UYE = 30, ISTE = 2 * SAAT;
+/* klan savaşı: liderlerden biri meydan okur, öbürü kabul edince başlar. İki yandan eşit sayıda oyuncu katılır, herkesin SVH saldırısı vardır,
+   her üsten alınan en iyi yıldız sayılır. Savaş baskını kimseden ganimet, kupa ya da kalkan götürmez. Rakip bilgisayar klanı da olabilir */
+const SVS = 24 * SAAT, SVH = 2;
+const puan = (w, n) => { const E = {}; for (const v of w.v) if (v.yan === n && v.t <= Date.now() && v.z !== undefined) { const e = E[v.h]; if (!e || v.z > e.z || (v.z === e.z && v.y > e.y)) E[v.h] = { z: v.z, y: v.y }; } return E; };
+const topla = (E) => { const L = Object.values(E); return { z: L.reduce((a, e) => a + e.z, 0), y: L.reduce((a, e) => a + e.y, 0) }; };
+/* dışarı verilen savaş: hesap yeri (yer) ve bilgisayarın ileride yapacağı saldırılar çıkarılır */
+const savasG = (w, kl) => {
+  const n = w.k[0].id === kl ? 0 : 1, t = Date.now(), yan = (i) => { const E = puan(w, 1 - i), T = topla(puan(w, i)), N = w.k[1 - i].u.length; return { id: w.k[i].id, ad: w.k[i].ad, z: T.z, y: Math.round((T.y / N) * 100), u: w.k[i].u.map((u) => ({ id: u.id, ad: u.ad, hq: u.hq, kal: Math.max(0, SVH - w.v.filter((v) => v.a === u.id && v.t <= t).length), e: E[u.id] ? { z: E[u.id].z, y: Math.round(E[u.id].y * 100) } : null })) }; };
+  return { id: w.id, s: w.s, bot: w.bot, biz: yan(n), on: yan(1 - n) };
+};
 async function klanIs(q, ortam, kim, ben, yer, yon) {
   const K = klanlar(ortam), L = liste(ortam), id = String(q.id || "");
   const git = async (kl) => { const { kl: _, ...o } = ben; await kim.oyuncuYaz(kl ? { ...o, kl } : o); ben = kl ? { ...o, kl } : o; };
   // kupalar sıralamadan gelir, klanın kupası üyelerinin toplamıdır
   const durum = async () => {
+    for (const o of await K.svBit()) await hesap(ortam, o.yer).gelEkle(o.g);
     const [H, P] = await Promise.all([K.hepsiK(), L.kupalar()]);
     if (ben.kl && !H.some((k) => k.id === ben.kl && k.u.some((u) => u.id === ben.id))) await git(null);
-    const S = H.map((k) => ({ id: k.id, ad: k.ad, n: k.u.length, ku: k.u.reduce((n, u) => n + (P[u.id] ? P[u.id].ku : 0), 0) })).sort((a, b) => b.ku - a.ku || b.n - a.n).slice(0, 100);
-    const k = H.find((x) => x.id === ben.kl);
-    return { ben: ben.id, S, g: await kim.gelenler(), k: k && { id: k.id, ad: k.ad, hak: yon ? SINIRSIZ : HAK - (k.adn || 0), bas: k.bas, u: k.u.map((u) => ({ id: u.id, ad: u.ad, b: u.b, ku: P[u.id] ? P[u.id].ku : 0, hq: P[u.id] ? P[u.id].hq : 1 })), is: k.is.filter((x) => x.t + ISTE > Date.now()).map(({ id, kap, dol, t }) => ({ id, kap, dol, t, s: t + ISTE })) } };
+    const ad_ = (i) => (H.find((x) => x.id === i) || {}).ad, TK = (x) => (x.tk || []).filter((m) => m.t + SVS > Date.now() && ad_(m.id));
+    const S = H.map((k) => ({ id: k.id, ad: k.ad, gz: k.gz || 0, sv: k.sv ? 1 : 0, mey: TK(k).some((m) => m.id === ben.kl) ? 1 : 0, n: k.u.length, ku: k.u.reduce((n, u) => n + (P[u.id] ? P[u.id].ku : 0), 0) })).sort((a, b) => b.ku - a.ku || b.n - a.n).slice(0, 100);
+    const k = H.find((x) => x.id === ben.kl), w = k && k.sv ? await K.savas(k.sv) : null;
+    return { ben: ben.id, S, g: await kim.gelenler(), k: k && { id: k.id, ad: k.ad, hak: yon ? SINIRSIZ : HAK - (k.adn || 0), bas: k.bas, gz: k.gz || 0, son: k.son || null, tk: TK(k).map((m) => ({ id: m.id, ad: ad_(m.id), n: H.find((x) => x.id === m.id).u.length })), sv: w && savasG(w, k.id), u: k.u.map((u) => ({ id: u.id, ad: u.ad, b: u.b, ku: P[u.id] ? P[u.id].ku : 0, hq: P[u.id] ? P[u.id].hq : 1 })), is: k.is.filter((x) => x.t + ISTE > Date.now()).map(({ id, kap, dol, t }) => ({ id, kap, dol, t, s: t + ISTE })) } };
   };
   let r = null;
   if (q.i === "kkur" || q.i === "kgir") {
@@ -215,6 +247,23 @@ async function klanIs(q, ortam, kim, ben, yer, yon) {
     r = await K.ver(ben.kl, ben.id, id, AGIR[q.k]);
     // p, g, ku, y, z: 1.71 ve 1.72 haberi baskın sanıp kaydı bozmasın
     if (!r.hata) await hesap(ortam, r.yer).gelEkle({ as: q.k, ad: ben.ad, p: 0, g: 0, ku: 0, y: 0, z: 0, t: Date.now() });
+  } else if (q.i === "kmey") r = await K.meydan(ben.kl, ben.id, id);
+  else if (q.i === "kred") r = await K.meyRed(ben.kl, ben.id, id);
+  else if (q.i === "kkab" || q.i === "kbot") {
+    await durum(); // biten savaş varsa önce kapanır
+    r = await K.svKur(ben.kl, ben.id, q.i === "kbot" ? null : id, await L.kupalar());
+  } else if (q.i === "ksor" || q.i === "ksav") {
+    await durum();
+    const h = await K.svHedef(ben.kl, ben.id, id, q.i === "ksav");
+    if (h.hata) return h;
+    const o = h.bot ? { ad: h.ad, hq: h.hq, bot: h.bot } : await L.ussu(id);
+    if (!o) return { hata: "Bu oyuncu sıralamadan ayrılmış, üssü görünmüyor" };
+    if (q.i === "ksor") return { ...o, kal: h.kal };
+    const no = b64(crypto.getRandomValues(new Uint8Array(12)));
+    const s = await K.svBasla(ben.kl, ben.id, id, no);
+    if (s.hata) return s;
+    await kim.baskinYaz({ r: no, id, sv: h.w, p: 0, y: 0, ku: 0, kay: 0, t: Date.now() });
+    return { r: no, p: 0, y: 0, ku: 0 };
   } else return { hata: "İstek anlaşılamadı" };
   return r.hata ? r : durum();
 }
@@ -254,6 +303,8 @@ async function oyuncular(istek, ortam) {
   if (q.i === "cik") { if (ben.kl) await klanlar(ortam).cik(ben.kl, ben.id); await L.sil(ben.id); await kim.oyuncuYaz(null); return { tamam: 1 }; }
   if (String(q.i)[0] === "k") return klanIs(q, ortam, kim, ben, yer, yon);
   const id = String(q.id || "");
+  // izleyici: kalkan ve bekleme süresi aranmaz, üsse dokunulmaz
+  if (q.i === "izle") return (await L.ussu(id)) || { hata: "Bu oyuncu artık listede değil" };
   if (q.i === "gor" || q.i === "basla") {
     const r = await L.saldir(ben.id, id, q.i === "basla", yon);
     if (r.hata || q.i === "gor") return r;
@@ -268,6 +319,7 @@ async function oyuncular(istek, ortam) {
     // koca üs birkaç saniyede yıkılamaz
     if (y > (Date.now() - a.t) / 1e4) { y = Math.max(0, (Date.now() - a.t) / 1e4); if (z > 1) z = 1; }
     if (z === 3 && y < 0.999) z = 2;
+    if (a.sv) { await klanlar(ortam).svSonuc(a.sv, a.r, z, y); return { tamam: 1, p: 0, y: 0, ku: 0 }; }
     const pay = Math.min(1, y * 0.8 + z * 0.0667), p = Math.round(a.p * pay), g = Math.round(a.y * pay), ku = z ? Math.round((a.ku * z) / 3) : -a.kay;
     const k = await L.sonuc(ben.id, a.id, z, ku, p, g);
     if (k) await hesap(ortam, k).gelEkle({ ad: ben.ad, y: Math.round(y * 100), z, p, g, ku: -ku, t: Date.now() });
@@ -416,9 +468,13 @@ export class Hesap extends DurableObject {
 
   /* --- aşağısı yalnız "us-liste" adlı tek nesnede: "p:" oyuncunun künyesi, "b:" üssü --- */
   async koy(id, o) {
-    const { b, s, f, ...k } = o, e = await this.ctx.storage.get("p:" + id);
+    const { b, s, f, dv, or, bl, og, ...k } = o, e = await this.ctx.storage.get("p:" + id);
     if (!e && !k.yer) return;
-    await this.ctx.storage.put({ ["p:" + id]: { ...e, ...k, z: Date.now() }, ["b:" + id]: { b, s, f } });
+    await this.ctx.storage.put({ ["p:" + id]: { ...e, ...k, z: Date.now() }, ["b:" + id]: { b, s, f, dv, or, bl, og } });
+  }
+  async ussu(id) {
+    const o = await this.ctx.storage.get("p:" + id);
+    return o ? { id, ad: o.ad, hq: o.hq, ku: o.ku, ...(await this.ctx.storage.get("b:" + id)) } : null;
   }
   async sil(id) { await this.ctx.storage.delete(["p:" + id, "b:" + id]); }
   async adBos(ad, id) {
@@ -438,6 +494,8 @@ export class Hesap extends DurableObject {
     for (const [k, o] of await this.ctx.storage.list({ prefix: "p:" })) { const id = k.slice(2), e = id === ben ? null : this.neden(o, ben, yon); L.push({ id, ad: o.ad, hq: o.hq, ku: o.ku, z: o.z, e }); }
     return L.sort((a, b) => b.ku - a.ku || b.hq - a.hq).slice(0, 100);
   }
+  // saldıran yalnız binaları, surları ve devriyeyi görür; elde kaç birlik olduğunu görmez
+  async baskinU(id) { const { or, og, ...o } = (await this.ctx.storage.get("b:" + id)) || {}; return o; }
   async saldir(ben, id, basla, yon) {
     const o = id !== ben && (await this.ctx.storage.get("p:" + id)), a = await this.ctx.storage.get("p:" + ben);
     if (!o || !a) return { hata: "Bu oyuncu artık listede değil" };
@@ -448,7 +506,7 @@ export class Hesap extends DurableObject {
       p: Math.floor(o.p * PAY * c), y: Math.floor(o.y * PAY * c),
       ku: Math.max(3, Math.round((20 + Math.max(-12, Math.min(16, (o.ku - a.ku) / 20))) * c)), kay: Math.min(a.ku, 12),
     };
-    if (!basla) return { ad: o.ad, hq: o.hq, ...r, ...(await this.ctx.storage.get("b:" + id)) };
+    if (!basla) return { ad: o.ad, hq: o.hq, ...r, ...(await this.baskinU(id)) };
     const t = Date.now(), son = Object.fromEntries(Object.entries(o.son || {}).filter(([, z]) => z + ARA > t));
     await this.ctx.storage.put("p:" + id, { ...o, son: { ...son, [ben]: t } });
     return { ...r, r: b64(crypto.getRandomValues(new Uint8Array(12))) };
@@ -523,6 +581,96 @@ export class Hesap extends DurableObject {
     if (x.dol + w > x.kap) return { hata: "Bu birlik isteğe sığmıyor" };
     await this.ctx.storage.put("k:" + kl, { ...k, is: k.is.map((y) => (y === x ? { ...y, dol: y.dol + w } : y)), u: k.u.map((u) => (u.id === ben ? { ...u, b: u.b + 1 } : u)) });
     return { yer: a.yer };
+  }
+  /* --- klan savaşı: "s:" savaş {id, t, s bitiş, bot, k: [iki klan {id, ad, u}], v: saldırılar {no, yan, a saldıran, h hedef, z, y, t}} --- */
+  async savas(id) { return (await this.ctx.storage.get("s:" + id)) || null; }
+  async meydan(kl, ben, h) {
+    const k = await this.ctx.storage.get("k:" + kl), o = h !== kl && (await this.ctx.storage.get("k:" + h)), t = Date.now();
+    if (!k || k.bas !== ben) return { hata: "Savaşı yalnız klanın lideri açabilir" };
+    if (!o) return { hata: "Bu klan artık yok" };
+    if (k.sv) return { hata: "Klanın zaten savaşta" };
+    if (o.sv) return { hata: "Bu klan şu an başka bir savaşta" };
+    await this.ctx.storage.put("k:" + h, { ...o, tk: [...(o.tk || []).filter((m) => m.id !== kl && m.t + SVS > t), { id: kl, t }].slice(-20) });
+    return {};
+  }
+  async meyRed(kl, ben, h) {
+    const k = await this.ctx.storage.get("k:" + kl);
+    if (!k || k.bas !== ben) return { hata: "Buna yalnız klanın lideri karar verir" };
+    await this.ctx.storage.put("k:" + kl, { ...k, tk: (k.tk || []).filter((m) => m.id !== h) });
+    return {};
+  }
+  // h yoksa rakip bilgisayar klanıdır
+  async svKur(kl, ben, h, P) {
+    const k = await this.ctx.storage.get("k:" + kl), t = Date.now(), sr = Number(this.env.SVS) || SVS, R = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+    if (!k || k.bas !== ben) return { hata: "Savaşı yalnız klanın lideri açabilir" };
+    if (k.sv) return { hata: "Klanın zaten savaşta" };
+    const sira = (x) => x.u.filter((u) => P[u.id]).map(({ id, ad, yer }) => ({ id, ad, yer, hq: P[id].hq })).sort((a, b) => b.hq - a.hq);
+    let A = sira(k), B, ad, v = [];
+    if (!A.length) return { hata: "Savaşacak üye yok" };
+    if (h) {
+      const o = await this.ctx.storage.get("k:" + h);
+      if (!(k.tk || []).some((m) => m.id === h && m.t + SVS > t) || !o) return { hata: "Bu meydan okuma kapanmış" };
+      if (o.sv) return { hata: "Bu klan şu an başka bir savaşta" };
+      B = sira(o); ad = o.ad;
+      const n = Math.min(A.length, B.length);
+      if (!n) return { hata: "Karşı klanda savaşacak üye yok" };
+      A = A.slice(0, n); B = B.slice(0, n);
+    } else {
+      const sec = (L) => L[Math.floor(R() * L.length)], N = ["Kaya", "Poyraz", "Sancak", "Tipi", "Akrep", "Yıldırım", "Duman", "Pusat", "Çakal", "Kalkan", "Burç", "Tufan", "Pala", "Doruk", "Keskin", "Batur", "Gölge", "Şimşek", "Atmaca", "Tunç", "Sarp", "Hisar", "Barut", "Kılıç", "Boran", "Çelik", "Kartal", "Alp", "Ejder", "Börü"];
+      for (let i = N.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [N[i], N[j]] = [N[j], N[i]]; }
+      ad = sec(["Demir", "Kara", "Gri", "Kızıl", "Sessiz", "Çelik"]) + " " + sec(["Bölük", "Tabur", "Alay", "Tugay"]);
+      B = A.map((u, i) => ({ id: "bot" + i, ad: N[i], hq: Math.max(1, Math.min(99, u.hq + Math.floor(R() * 5) - 2)), bot: 1 + Math.floor(R() * 1e9) }));
+      // bilgisayarın saldırıları baştan çekilir, saati gelince görünür
+      for (const b of B) for (let i = 0; i < SVH; i++) { const q = R(), z = q < 0.2 ? 0 : q < 0.58 ? 1 : q < 0.88 ? 2 : 3; v.push({ yan: 1, a: b.id, h: sec(A).id, z, y: +(z === 3 ? 1 : z === 2 ? 0.6 + R() * 0.35 : z ? 0.5 + R() * 0.2 : R() * 0.45).toFixed(3), t: t + Math.floor((0.04 + 0.92 * R()) * sr) }); }
+    }
+    const id = b64(crypto.getRandomValues(new Uint8Array(9)));
+    await this.ctx.storage.put("s:" + id, { id, t, s: t + sr, bot: h ? 0 : 1, k: [{ id: kl, ad: k.ad, u: A }, { id: h || "bot", ad, u: B }], v });
+    await this.ctx.storage.put("k:" + kl, { ...k, sv: id, tk: [] });
+    if (h) await this.ctx.storage.put("k:" + h, { ...(await this.ctx.storage.get("k:" + h)), sv: id, tk: [] });
+    return {};
+  }
+  async svHedef(kl, ben, h, sal) {
+    const k = await this.ctx.storage.get("k:" + kl), w = k && k.sv && (await this.savas(k.sv));
+    if (!w || w.s <= Date.now()) return { hata: "Klanın şu an savaşta değil" };
+    const n = w.k[0].id === kl ? 0 : 1, u = w.k[1 - n].u.find((x) => x.id === h), kal = w.k[n].u.some((x) => x.id === ben) ? SVH - w.v.filter((v) => v.a === ben).length : 0;
+    if (!u) return { hata: "Bu oyuncu karşı klanın savaşçısı değil" };
+    if (sal && !w.k[n].u.some((x) => x.id === ben)) return { hata: "Bu savaşın kadrosunda değilsin, sonraki savaşa katılabilirsin" };
+    if (sal && kal < 1) return { hata: "Bu savaştaki saldırı hakkın bitti" };
+    return { w: w.id, yan: n, kal, ad: u.ad, hq: u.hq, bot: u.bot };
+  }
+  // hak, saldırı başlarken harcanır: sonucu beğenmeyen oyunu kapatıp yeniden deneyemez
+  async svBasla(kl, ben, h, no) {
+    const q = await this.svHedef(kl, ben, h, 1);
+    if (q.hata) return q;
+    const w = await this.savas(q.w);
+    w.v.push({ no, yan: q.yan, a: ben, h, z: 0, y: 0, t: Date.now() });
+    await this.ctx.storage.put("s:" + w.id, w);
+    return {};
+  }
+  async svSonuc(id, no, z, y) {
+    const w = await this.savas(id), v = w && w.v.find((x) => x.no === no);
+    if (!v) return;
+    v.z = z; v.y = +y.toFixed(4);
+    await this.ctx.storage.put("s:" + id, w);
+  }
+  // süresi dolan savaşlar kapanır; saldırı yapanların ödülü gelen kutularına yazılmak üzere döner
+  async svBit() {
+    const O = [], t = Date.now();
+    for (const [anah, w] of await this.ctx.storage.list({ prefix: "s:" })) {
+      if (w.s > t) continue;
+      const T = [0, 1].map((i) => topla(puan(w, i))), f = T[0].z - T[1].z || Math.round((T[0].y - T[1].y) * 1000);
+      for (const i of [0, 1]) {
+        const so = f === 0 ? 0 : (f > 0) === (i === 0) ? 1 : -1, o = w.k[1 - i], k = await this.ctx.storage.get("k:" + w.k[i].id);
+        if (k && k.sv === w.id) { const { sv, ...q } = k; await this.ctx.storage.put("k:" + k.id, { ...q, gz: (k.gz || 0) + (so > 0 && !w.bot ? 1 : 0), son: { ad: o.ad, so, biz: T[i].z, on: T[1 - i].z, t: w.s } }); }
+        for (const u of w.k[i].u) {
+          if (!u.yer || !w.v.some((v) => v.a === u.id)) continue;
+          const p = odul(u.hq, so, w.bot);
+          O.push({ yer: u.yer, g: { sv: 1, so, ad: o.ad, biz: T[i].z, on: T[1 - i].z, op: p, oy: Math.round(p * 0.7), p: 0, g: 0, ku: 0, y: 0, z: 0, t: w.s } });
+        }
+      }
+      await this.ctx.storage.delete(anah);
+    }
+    return O;
   }
   async sorulmadi() { await this.ctx.storage.delete("soruldu"); }
   async alarm() { await this.ctx.storage.delete(["kod", "sayac"]); }

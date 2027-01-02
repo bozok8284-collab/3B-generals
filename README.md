@@ -53,6 +53,12 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.74
+
+- Üssüm: üs yeniden açılınca bazı kampların zemini ve çadırları kaybolmuyor.
+- Birliklerin ordugâhına ya da kışlasına dokununca dışarıdaki birlikler yerine dönüyor.
+- Yönetici hesabıyla saldırıya basınca oyun kilitlenmiyor.
+
 ## 1.73
 
 - Üssüm: klan kurulur, klana katılınır, klan arkadaşları birbirinden asker ister ve gönderir. Klanların da kupa sıralaması var.

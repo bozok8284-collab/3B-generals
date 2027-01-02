@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 	"syscall"
 	"unsafe"
@@ -84,7 +85,7 @@ func tasi(eski, yeni string) {
 }
 
 /* oyunun kendi penceresi: tarayıcı açılmaz, sayfayı Windows'un hazır WebView2 parçası bu pencerenin içine çizer */
-func pencere(kok, adres string, yedek func()) (oldu bool) {
+func pencere(kok, adres string, yedek func(), gu *guncel) (oldu bool) {
 	runtime.LockOSThread()
 	acik := false
 	defer func() { /* parça pencereyi kuramazsa çökmek yerine yedek yola dön */
@@ -157,6 +158,25 @@ func pencere(kok, adres string, yedek func()) (oldu bool) {
 	}}
 	defer n.kapat()
 	w.Bind("agN", func(op, v string) { n.komut(op, v) })
+	/* oyun menüye ulaşınca yeni sürüm aranır, inince sayfaya haber verilir */
+	w.Bind("pcHazir", func() {
+		gu.saglam()
+		go func() {
+			if v := gu.bak(); v != "" {
+				b, _ := json.Marshal(v)
+				w.Dispatch(func() { w.Eval("window.gunHazir&&gunHazir(" + string(b) + ")") })
+			}
+		}()
+	})
+	w.Bind("pcYenile", func() {
+		w.Dispatch(func() {
+			if gu.uygula() {
+				gu.say()
+				n.komut("kapat", "")
+				w.Navigate(adres + "?" + strconv.Itoa(gu.simdi()))
+			}
+		})
+	})
 	/* tarayıcı kısayolları oyunu yenilemesin, büyütmesin */
 	w.Init(`addEventListener('keydown',e=>{const k=e.key;if(k=='F11'||k=='Enter'&&e.altKey){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)pcTam()}else if(k=='F5'||k=='F3'||k=='F7'||e.ctrlKey&&/^[rpfgjuo+=0-]$/i.test(k)&&!/^(Digit|Numpad)[1-9]$/.test(e.code))e.preventDefault()},true);addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{capture:true,passive:false})`)
 	/* yasaklanan oyuncu tanınsın: Windows kurulum numarasının geri çevrilemez özeti */

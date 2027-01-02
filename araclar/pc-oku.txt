@@ -1,7 +1,8 @@
-SON KARARGÂH - PC sürümü 1.75
+SON KARARGÂH - PC sürümü 1.76
 
 NASIL AÇILIR
-SonKarargah.exe dosyasına çift tıkla. Kurulum ve internet gerekmez.
+SonKarargah.exe dosyasına çift tıkla. Kurulum gerekmez. İnternet varsa oyun
+kendini günceller, exe'yi yeniden indirmezsin.
 Windows "bilgisayarınızı korudu" derse: Ek bilgi, sonra Yine de çalıştır.
 (Exe'nin ücretli yayıncı imzası olmadığı için sorar.)
 Oyun kendi penceresinde, tam ekran açılır. F11 pencereye küçültür ve geri büyütür.

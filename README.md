@@ -53,6 +53,14 @@ Dokular Poly Haven ve ambientCG kaynaklı, CC0 (kamu malı). Ses kayıtlarının
 
 APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulunur.
 
+## 1.76
+
+- Üssüm: kampta duran birliğe dokununca yalnız o birlik seçilir, başka birliğe dokunmak ekler. Çift dokunuş o kamptaki aynı türden birlikleri alır.
+- Üssüm: son bina ve sur kademeleri koyu siyah yerine açık zırh ve altın renginde.
+- Üssüm: birliklerin 8, 20, 35, 50, 70 ve 90. seviyelerde değişen altı görünüşü var.
+- Kamp zemininden ot çıkmaz.
+- Android ve Windows uygulaması kendini günceller. Değişen dosyaları indirir, imzasını ve özetini denetler, menüdeyken yeni sürüme geçer. Yeni sürüm üç kez açılamazsa paketteki oyuna döner. Liste `araclar/guncel.sh` ile üretilir.
+
 ## 1.75
 
 - Üssüm: devriye oyun kapalıyken de sürüyor. Üsse saldıran oyuncu devriyeyi karşısında buluyor (en çok 40 birlik); orada vurulanlar sahibinden eksilmiyor.

@@ -61,11 +61,11 @@ const lo_=g=>low(g,.075),SRM=(()=>{const f=(g,n,z)=>{const h=g();return lodOf(in
 const sGm=()=>new THREE.MeshLambertMaterial({color:'#fff',transparent:true,opacity:.72}),SRG={P:inst(SRM.P.userData.lo,sGm(),900),T:inst(SRM.T.userData.lo,sGm(),420),K:inst(SRM.K.userData.lo,sGm(),90),W:inst(SRM.W.userData.lo,sGm(),90)};
 /* Üssüm modunda surun görünüşü seviyeyle değişir: kum torbası, beton, çelik, zırhlı çelik, kale duvarı. Takımlar ilk gerektiğinde kurulur */
 const SRL=[];function surSet(i){if(i==2)return SRM;if(SRL[i])return SRL[i];const f=(g,n)=>lodOf(inst(g,mat(g),n,1),g,g,99),P=mb(),T=mb();
- const C=[['#a48e62','#857148'],['#b4b0a4','#918d82'],0,['#5d6971','#3c464d'],['#454d57','#2a3037']][i],H=[.5,.66,0,.86,1.0][i];
+ const C=[['#a48e62','#857148'],['#b4b0a4','#918d82'],0,['#7d888e','#566168'],['#c9bd9c','#8c7c56']][i],H=[.5,.66,0,.86,1.0][i];
  if(!i){for(let y=0;y<4;y++)for(let x=0;x<3;x++){const k=-.36+x*.34+(y%2)*.1;P.box(C[(x+y)%2],k>.4?.38:k,y*.12-.05,0,.31,.115,.3-y*.035)}T.cyl(C[1],0,-.1,0,.24,.34,.22,9);T.cyl(C[0],0,.2,0,.21,.3,.15,9)}
  else{P.box(C[0],0,-.12,0,1.01,H+.1,.2);P.box(C[1],0,-.12,0,1.01,.26,.32);P.box(C[1],0,H-.04,0,1.01,.07,.26);for(const s of[-1,1]){P.box(C[1],-.44,-.1,s*.12,.07,H+.06,.05);if(i>1)P.box(C[1],.06,.1,s*.115,.07,H-.12,.05)}
-  if(i>1){for(const x of[-.3,.1])P.box(C[0],x,H+.02,0,.22,.13,.22);for(const s of[-1,1])for(let x=0;x<4;x++)P.box(x%2?'#d9a92c':'#1f201e',-.375+x*.25,.16,s*.167,.25,.075,.012)}
-  if(i>3)for(const s of[-1,1])for(const x of[-.25,.25])P.box('#e0562c',x,.62,s*.12,.09,.05,.03);
+  if(i>1){for(const x of[-.3,.1])P.box(C[0],x,H+.02,0,.22,.13,.22);for(const s of[-1,1])for(let x=0;x<4;x++)P.box(i>3?(x%2?'#a8853a':'#6d5c3a'):x%2?'#d9a92c':'#1f201e',-.375+x*.25,.16,s*.167,.25,.075,.012)}
+  if(i>3)for(const s of[-1,1])for(const x of[-.25,.25])P.box('#a8853a',x,.62,s*.12,.09,.05,.03);
   T.cyl(C[1],0,-.12,0,.32,.3,.29,8);T.cyl(C[0],0,0,0,.25,H+.12,.23,8);T.cyl(C[1],0,H+.08,0,.29,.1,.29,8);if(i>3){T.cyl(C[0],0,H+.18,0,.2,.2,.1,8);T.sph('#ffd9a0',0,H+.44,0,.06)}}
  return SRL[i]={P:f(P.geo(),900),T:f(T.geo(),420),K:SRM.K,W:SRM.W}}
 const surTemiz=()=>{for(const M of SRL)if(M){M.P.count=M.T.count=0;M.P.visible=M.T.visible=false}};

@@ -22,9 +22,10 @@ open(K+'/OYNA.html','w',encoding='utf8').write(s)
 open(K+'/OKU.txt','w',encoding='utf-8-sig').write(open('araclar/pc-oku.txt',encoding='utf8').read().replace('\n','\r\n'))
 P
 # tek dosyalık exe: oyun içine gömülür (gerekenler: go, go-winres)
-SUR=$(grep -oP 'versionName="\K[^"]+' android/AndroidManifest.xml); E="$T/exe"; cp -r araclar/exe "$E"
+KOD=$(grep -oP 'versionCode="\K[^"]+' android/AndroidManifest.xml); SUR=$(grep -oP 'versionName="\K[^"]+' android/AndroidManifest.xml); E="$T/exe"; cp -r araclar/exe "$E"
+[ -z "$PCHTML" ] || cp "$K/OYNA.html" "$PCHTML" # kendini güncelleme listesi için (guncel.sh)
 (cd "$K" && zip -qr9 "$E/paket.zip" OYNA.html oyun)
-(cd "$E" && "${WINRES:-go-winres}" simply --arch amd64 --icon "$OLDPWD/android/res/mipmap-xxxhdpi/simge.png" --manifest gui --product-name "Son Karargah" --file-description "Son Karargah" --product-version "$SUR" --file-version "$SUR" && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui -s -w" -o "$T/SonKarargah.exe" .)
+(cd "$E" && "${WINRES:-go-winres}" simply --arch amd64 --icon "$OLDPWD/android/res/mipmap-xxxhdpi/simge.png" --manifest gui --product-name "Son Karargah" --file-description "Son Karargah" --product-version "$SUR" --file-version "$SUR" && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui -s -w -X main.surumKod=$KOD" -o "$T/SonKarargah.exe" .)
 cp "$T/SonKarargah.exe" "$(dirname "$OUT")/SonKarargah.exe"
 P="$T/paket/Son-Karargah"; mkdir -p "$P/exe acilmazsa"; cp "$T/SonKarargah.exe" "$K/OKU.txt" "$P/"; cp -r "$K/OYNA.html" "$K/oyun" "$P/exe acilmazsa/"
 rm -f "$OUT"; (cd "$T/paket" && zip -qr9 "$OUT" Son-Karargah); ls -la "$(dirname "$OUT")"

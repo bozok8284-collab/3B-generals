@@ -1,7 +1,7 @@
 /* Son Karargâh: arayüz, girdi, kayıt ve ana döngü. */
 /* ---------- arayüz ---------- */
 /* komutan sesi: yalnız gerçek bir Türkçe ses varsa konuşur (yoksa yabancı ses Türkçeyi anlaşılmaz okur). Cümle yarıda kesilmez; "hazır" haberleri seyrektir */
-const SURUM='1.75';let voK=true;try{voK=localStorage.getItem('ko8-vo')!='0'}catch{}
+const SURUM='1.76';let voK=true;try{voK=localStorage.getItem('ko8-vo')!='0'}catch{}
 const vo=(()=>{let last=-1e9,kt=0,son=null,hz=-1e9;const S=window.speechSynthesis,ses=()=>{try{const L=S.getVoices().filter(v=>/^tr([-_]|$)/i.test(v.lang));return L.find(v=>v.localService)||L[0]}catch{}};try{S&&S.getVoices()}catch{}
  return(t,acil)=>{/* yalnız saldırı uyarıları konuşulur; birlik cevapları ve haberler yazıyla gelir */if(!acil||!ac||!S||!voK)return;const n=performance.now(),V=ses();if(!V||n-last<2500&&!acil)return;const uret=/ hazır$/.test(t);if(uret&&n-hz<12000)return;if(son){if(!acil||son.a)return;try{S.cancel()}catch{}}
   try{const u=new SpeechSynthesisUtterance(t);u.voice=V;u.lang=V.lang;u.rate=1.05;u.pitch=.95;u.volume=.7;u.a=acil?1:0;last=n;if(uret)hz=n;clearTimeout(kt);SES.konus(1);const bt=()=>{if(son!=u)return;son=null;clearTimeout(kt);SES.konus(0)};u.onend=u.onerror=bt;son=u;kt=setTimeout(bt,2500+t.length*110);S.speak(u)}catch{}}})();
@@ -284,7 +284,13 @@ addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 if(!PCK)$('root').classList.add('dok');
 function boot(d){size();if(pq!='oto')applyQ();const ro=new ResizeObserver(size);ro.observe($('stage'));
  if(d&&d.s){unpack(d.s)}else{newGame(pf,1,7,48,1);for(const[k,x,y]of[['san',4,40],['kis',11,38],['fab',7,34],['tar',13,35],['ikm',11,41],['hav',2,32]]){if(okSpot(0,k,x,y))addB(0,k,x,y,1)}for(const[k,x,y]of[['tan',12,33],['tan',13.3,33.6],['oz',11.4,31.9],['hel',9,32],['er',14.4,37],['er',15,37.5],['rok',14.6,38]])addU(0,k,x,y);fog();cam.x=10;cam.y=37;cam.z=14;panel(1);menu();AGB.ilk()}tusCiz();
- requestAnimationFrame(frame);/* açılış logosu: menü çizildikten sonra silinir, çok hızlı açılışta da bir an görünür */const A=$('acl');if(A)setTimeout(()=>requestAnimationFrame(()=>{A.className='git';setTimeout(()=>A.remove(),550)}),Math.max(60,1500-performance.now()))}
+ requestAnimationFrame(frame);try{window.AGN&&AGN.hazir?AGN.hazir():window.pcHazir&&pcHazir()}catch{}setTimeout(gunSor,4000);/* açılış logosu: menü çizildikten sonra silinir, çok hızlı açılışta da bir an görünür */const A=$('acl');if(A)setTimeout(()=>requestAnimationFrame(()=>{A.className='git';setTimeout(()=>A.remove(),550)}),Math.max(60,1500-performance.now()))}
+/* kendini güncelleme: uygulamada dosyaları kabuk indirir, tarayıcıda site yeniden açılır. Yalnız ana menüde, savaş yokken geçer */
+let gunV='',gunT=0;const gunSy=s=>{const a=String(s).split('.');return a[0]*1e4+ +(a[1]||0)},gunNat=()=>window.AGN&&AGN.yenile?()=>AGN.yenile():window.pcYenile?()=>pcYenile():null;
+window.gunHazir=v=>{if(gunSy(v)>gunSy(SURUM)){gunV=v;gunGec()}};
+function gunGec(){if(!gunV||live||ekr!==menu||$('veil').hidden||AGB.mp||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return;const v=gunV;gunV='';const d=document.createElement('div');d.id='acl';d.innerHTML='<img src="'+($('box').querySelector('.lg img')?.src||'')+'" alt=""><p>Yeni sürüm açılıyor</p>';document.body.append(d);setTimeout(()=>{const f=gunNat();if(f)f();else{try{sessionStorage.setItem('ko-gun',v)}catch{}location.reload()}},500)}
+function gunSor(){if(gunNat()||!/workers\.dev$/.test(location.hostname)||Date.now()-gunT<6e5)return;gunT=Date.now();fetch('guncel/liste.json',{cache:'no-store'}).then(r=>r.json()).then(o=>{let s='';try{s=sessionStorage.getItem('ko-gun')}catch{}if(s!=o.v)gunHazir(o.v)}).catch(()=>{})}
+document.addEventListener('visibilitychange',()=>document.hidden||gunSor());setInterval(gunGec,3000);
 window.__ko={BOL,setN,jobs,abort,LAY,get N(){return N},set msz(v){msz=v},fogStep,mini,boom,mush,scene,quality,setL,get lvl(){return lvl},get G(){return G},newGame,step,set live(v){live=v},cam,fog,panel,think,place,findSpot,train,usePw,addU,okSpot,evict,research,cancel,I,get sel(){return sel},set sel(v){sel=v;panel(1)},proj,hAt,ground,setCam,R3,step3:d=>draw(d)};
 const hot=window.claude?.hot;hot?.snapshot(()=>live&&!G.over?{s:pack()}:{});
 if(hot?.ready)hot.ready(boot);else boot(hot?.data??{});

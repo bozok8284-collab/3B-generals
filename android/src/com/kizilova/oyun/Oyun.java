@@ -18,13 +18,14 @@ import android.webkit.WebViewClient;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 
-/** Oyunu APK içindeki dosyalardan tam ekran açar; internet gerekmez. */
+/** Oyunu uygulamanın içindeki dosyalardan tam ekran açar; internet gerekmez, varsa kendini günceller. */
 public class Oyun extends Activity {
     static final String ALAN = "oyun.kizilova.invalid", KOK = "https://" + ALAN + "/";
     WebView w;
     ValueCallback<Uri[]> dosya;
     int hz = 60;
     Ag ag;
+    Guncel gun;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -38,6 +39,7 @@ public class Oyun extends Activity {
             } catch (Exception e) { }
         }
         hizliEkran();
+        gun = new Guncel(getApplicationContext());
         kur();
     }
 
@@ -79,12 +81,31 @@ public class Oyun extends Activity {
         w.loadUrl(KOK + "index.html?hz=" + hz);
     }
 
+    void bak() {
+        gun.bak(new Guncel.Haber() { public void hazir(final String v) {
+            runOnUiThread(new Runnable() { public void run() {
+                if (w != null) w.evaluateJavascript("window.gunHazir&&gunHazir(" + org.json.JSONObject.quote(v) + ")", null);
+            } });
+        } });
+    }
+
     /** Sayfanın ağ parçasına açılan tek kapısı (çok oyunculu savaş). */
     class Kopru {
         final Ag ag;
         Kopru(Ag a) { ag = a; }
         @android.webkit.JavascriptInterface
         public void ag(String op, String v) { if (op != null) ag.komut(op, v == null ? "" : v); }
+        /** Oyun menüye ulaştı; yeni sürüm aranır. */
+        @android.webkit.JavascriptInterface
+        public void hazir() { gun.saglam(); bak(); }
+        /** İnen sürüme geç: sayfa yeni dosyalarla baştan açılır. */
+        @android.webkit.JavascriptInterface
+        public void yenile() {
+            runOnUiThread(new Runnable() { public void run() {
+                if (w == null) return;
+                ag.komut("kapat", ""); gun.sec(); w.clearCache(true); w.loadUrl(KOK + "index.html?hz=" + hz);
+            } });
+        }
         /** Yasaklanan oyuncu oyunu silip kursa da tanınsın: cihaz numarasının geri çevrilemez özeti. */
         @android.webkit.JavascriptInterface
         public String kimlik() {
@@ -105,7 +126,7 @@ public class Oyun extends Activity {
             if (!ALAN.equals(u.getHost())) return null;
             String y = u.getPath() == null ? "" : u.getPath().replaceFirst("^/+", "");
             try {
-                return new WebResourceResponse(tur(y), tur(y).startsWith("text") ? "utf-8" : null, getAssets().open("oyun/" + y));
+                return new WebResourceResponse(tur(y), tur(y).startsWith("text") ? "utf-8" : null, gun.ac(y));
             } catch (IOException e) {
                 return new WebResourceResponse("text/plain", "utf-8", 404, "Yok", null, new ByteArrayInputStream(new byte[0]));
             }
@@ -162,7 +183,7 @@ public class Oyun extends Activity {
 
     @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) tamEkran(); }
     @Override protected void onPause() { w.onPause(); w.pauseTimers(); super.onPause(); }
-    @Override protected void onResume() { super.onResume(); w.resumeTimers(); w.onResume(); tamEkran(); }
+    @Override protected void onResume() { super.onResume(); w.resumeTimers(); w.onResume(); tamEkran(); bak(); }
     @Override protected void onDestroy() { ag.komut("kapat", ""); w.destroy(); w = null; super.onDestroy(); }
 
     /** Geri tuşu: savaştayken menüyü açar, menüdeyken uygulamayı arkaya alır. */

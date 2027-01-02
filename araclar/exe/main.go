@@ -1,6 +1,6 @@
 // Son Karargâh, Windows: tek dosyalık exe. Gömülü oyunu kullanıcının kendi klasörüne açar
 // ve kendi tam ekran penceresinde gösterir (pencere.go). WebView2 yoksa Edge ya da Chrome'u oyun penceresi olarak başlatır.
-// İnternet, kurulum ve yönetici izni gerekmez.
+// İnternet, kurulum ve yönetici izni gerekmez; internet varsa oyun kendini günceller (guncel.go).
 package main
 
 import (
@@ -86,18 +86,24 @@ func main() {
 		yerel = os.TempDir()
 	}
 	kok := filepath.Join(yerel, "KizilOva3B")
+	g := &guncel{kok: kok}
+	if g.basla() {
+		os.Remove(filepath.Join(kok, "surum.txt"))
+	}
 	sayfa, e := ac(kok)
 	if e != nil {
 		ileti(fmt.Sprintf("Oyun dosyaları açılamadı. Diskte en az 100 MB boş yer olmalı.\n\n%v", e))
 		return
 	}
+	g.uygula()
+	g.say()
 	p := filepath.ToSlash(sayfa)
 	if !strings.HasPrefix(p, "/") {
 		p = "/" + p
 	}
 	adres := (&url.URL{Scheme: "file", Path: p}).String()
-	eski := func() { tarayici(kok, adres, sayfa) }
-	if !pencere(kok, adres, eski) {
+	eski := func() { g.saglam(); tarayici(kok, adres, sayfa) }
+	if !pencere(kok, adres, eski, g) {
 		eski()
 	}
 }

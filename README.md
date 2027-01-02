@@ -60,6 +60,7 @@ APK içinde three.js (MIT) ve Saira Semi Condensed yazı tipi (SIL OFL 1.1) bulu
 - Yönetici hesabıyla saldırıya basınca oyun kilitlenmiyor.
 - Binalar seviye yükseldikçe 12 kez görünüş değiştiriyor: kum torbasından betona, çeliğe, zırha ve altına.
 - Seviye yazıları haritada sürekli durmuyor, binaya dokununca görünüyor.
+- Ordundaki bütün birlikler haritada görünüyor; ordugâha sığmayanlar çevresine diziliyor.
 
 ## 1.73
 
